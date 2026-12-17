@@ -38,7 +38,18 @@ In den **Einstellungen** wählst du, wie viel du siehst:
 
 ## Diese Seite
 
-Öffne eine Suche oder einen Kleiderschrank. Tippe einen Namen ein oder sieh dir die Tipps an. Jeder Tipp hat eine Farbe:
+Öffne eine Suche oder einen Kleiderschrank. Tippe einen Namen ein oder sieh dir die Tipps an.
+
+<p align="center"><img src="images/de-page.png" width="480" alt="Diese Seite: Screenshot mit Beispieldaten"></p>
+
+1. Seite neu lesen, Einstellungen öffnen oder das Fenster minimieren.
+2. Tippe einen Namen ein, um auf dieser Seite zu suchen.
+3. Wie viel von der Seite geladen ist. Scrolle in einem Kleiderschrank, bis alles da ist.
+4. Was die Farben bedeuten und wie viele es gibt. Klicke darauf, um nur diese zu sehen.
+5. Ein Tipp: Titel, Preis, CD oder Vinyl und warum er zu dir passt. Ein Herz heißt, dass du ihn favorisiert hast.
+6. Öffne die Anzeige auf Vinted oder sieh dir die Platte auf Discogs an.
+
+Jeder Tipp hat eine Farbe:
 
 | Farbe | Tipp | Bedeutung |
 | :---: | --- | --- |
@@ -57,6 +68,13 @@ Klicke auf eine Farbe, um nur diese Platten zu sehen. Ein Kleiderschrank lädt b
 ## Wantlist
 
 Der große Knopf sucht auf Vinted nach dem nächsten Künstler deiner Wantlist. Klicke noch einmal für den nächsten, oder auf **Überspringen**. Ein erledigter Name kommt nach einer Woche zurück, denn es gibt ständig neue Platten. Du kannst auch nach Stil suchen.
+
+<p align="center"><img src="images/de-wantlist.png" width="480" alt="Wantlist: Screenshot mit Beispieldaten"></p>
+
+1. Öffnet auf Vinted eine Suche nach diesem Künstler.
+2. Wie weit du bist. **Überspringen** geht ohne Suche zum nächsten.
+3. Wer danach kommt. Klicke auf einen Namen, um ihn vorzuziehen.
+4. Suche nach einem Stil statt nach einem Namen.
 
 ## Verkäufer
 
@@ -79,6 +97,15 @@ Je mehr du suchst, desto mehr Verkäufer bekommst du. Wer nie auf deinem Bildsch
 
 Um **Meine Favoriten** zu füllen, klicke auf **Meine Favoriten öffnen** und scrolle ganz nach unten. Verkauftes zählt nicht.
 
+<p align="center"><img src="images/de-sellers.png" width="480" alt="Verkäufer: Screenshot mit Beispieldaten"></p>
+
+1. Wechsle zwischen Verkäufern für dein Discogs und Verkäufern deiner Favoriten.
+2. Wie viele Favoriten Sleeves kennt. **Aktualisieren** öffnet deine Favoriten, um sie neu zu lesen.
+3. Der Verkäufer, wie viele deiner Favoriten er hat und was sie zusammen kosten, mit dem Bundle-Rabatt.
+4. Deine Favoriten bei diesem Verkäufer.
+5. Andere Platten von ihm, die zu deinem Discogs passen. Praktisch, um ein Bundle zu ergänzen.
+6. Öffne die Bundle-Seite von Vinted oder den ganzen Kleiderschrank. **Ausblenden** nimmt den Verkäufer aus der Liste.
+
 ### Ein Bundle erstellen
 
 1. Wähle einen Verkäufer oben unter **Meine Favoriten**.
@@ -89,9 +116,12 @@ Einen Bundle-Rabatt siehst du, sobald du den Kleiderschrank oder eine Platte des
 
 ## Einstellungen
 
-- **Immer suchen**: Künstler oder Platten, die oben stehen, auch wenn sie nicht auf deiner Wantlist sind.
-- **Stile, die du magst**: Platten in diesen Stilen werden dir eher empfohlen.
-- **Sprache**: Deutsch, Englisch, Niederländisch oder Französisch.
+<p align="center"><img src="images/de-settings.png" width="480" alt="Einstellungen: Screenshot mit Beispieldaten"></p>
+
+1. Dein Discogs-Konto. Mit **Ändern** fügst du einen anderen Token ein.
+2. Ein einfacher Bildschirm oder alles.
+3. Künstler oder Platten, die immer oben stehen, auch wenn sie nicht auf deiner Wantlist sind.
+4. Platten in diesen Stilen werden dir eher empfohlen. Darunter steht die Sprache. Änderungen werden von selbst gespeichert.
 
 ## Gut zu wissen
 
@@ -101,6 +131,7 @@ Einen Bundle-Rabatt siehst du, sobald du den Kleiderschrank oder eine Platte des
 - Platten, die zwei Wochen nicht zu sehen waren, fallen aus **Mein Discogs** heraus. Pro Verkäufer sind es höchstens 80. Mit **Liste leeren** löschst du alles.
 - Sleeves liest nur Seiten, die du selbst öffnest, und ruft bei Vinted nichts zusätzlich ab.
 - Vinted verbietet in seinen Bedingungen externe Tools ohne Genehmigung. Die Nutzung geschieht also auf eigenes Risiko.
+- Die Screenshots zeigen Beispieldaten. Die Verkäufer sind erfunden.
 - Dies ist ein persönliches Projekt ohne Verbindung zu Vinted oder Discogs. Data provided by Discogs.
 
 ## Tests

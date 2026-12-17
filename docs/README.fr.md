@@ -38,7 +38,18 @@ Dans **Réglages**, tu choisis ce que tu vois :
 
 ## Cette page
 
-Ouvre une recherche ou le dressing d'un vendeur. Tape un nom ou regarde les suggestions. Chaque suggestion a une couleur :
+Ouvre une recherche ou le dressing d'un vendeur. Tape un nom ou regarde les suggestions.
+
+<p align="center"><img src="images/fr-page.png" width="480" alt="Cette page: Capture d'écran avec des données d'exemple"></p>
+
+1. Relire la page, ouvrir les réglages ou réduire la fenêtre.
+2. Tape un nom pour chercher sur cette page.
+3. Ce qui est chargé. Dans un dressing, fais défiler jusqu'à ce que tout y soit.
+4. Ce que veulent dire les couleurs, et combien il y en a. Clique pour ne voir que celles-là.
+5. Une suggestion : le titre, le prix, CD ou vinyle, et pourquoi elle te correspond. Un cœur veut dire qu'elle est dans tes favoris.
+6. Ouvre l'annonce sur Vinted ou regarde le disque sur Discogs.
+
+Chaque suggestion a une couleur :
 
 | Couleur | Suggestion | Signification |
 | :---: | --- | --- |
@@ -57,6 +68,13 @@ Clique sur une couleur pour ne voir que ces disques. Un dressing se charge penda
 ## Wantlist
 
 Le grand bouton cherche sur Vinted l'artiste suivant de ta wantlist. Clique encore pour le suivant, ou sur **Passer**. Un nom déjà fait revient après une semaine, car de nouveaux disques arrivent sans cesse. Tu peux aussi chercher par style.
+
+<p align="center"><img src="images/fr-wantlist.png" width="480" alt="Wantlist: Capture d'écran avec des données d'exemple"></p>
+
+1. Ouvre sur Vinted une recherche pour cet artiste.
+2. Où tu en es. **Passer** va au suivant sans chercher.
+3. Ceux qui suivent. Clique sur un nom pour le faire d'abord.
+4. Cherche un style au lieu d'un nom.
 
 ## Vendeurs
 
@@ -79,6 +97,15 @@ Plus tu cherches, plus tu obtiens de vendeurs. Quelqu'un qui n'est jamais passé
 
 Pour remplir **Mes favoris**, clique sur **Ouvrir mes favoris** et fais défiler jusqu'en bas. Ce qui est vendu ne compte pas.
 
+<p align="center"><img src="images/fr-sellers.png" width="480" alt="Vendeurs: Capture d'écran avec des données d'exemple"></p>
+
+1. Passe des vendeurs pour ton Discogs aux vendeurs de tes favoris.
+2. Combien de favoris Sleeves connaît. **Mettre à jour** ouvre tes favoris pour les relire.
+3. Le vendeur, combien de tes favoris il a et leur prix ensemble, avec la réduction sur les lots.
+4. Tes favoris chez ce vendeur.
+5. D'autres disques de ce vendeur qui correspondent à ton Discogs. Pratique pour compléter un lot.
+6. Ouvre la page des lots de Vinted ou tout le dressing. **Masquer** retire le vendeur de ta liste.
+
 ### Créer un lot
 
 1. Choisis un vendeur en haut de **Mes favoris**.
@@ -89,9 +116,12 @@ La réduction sur les lots s'affiche dès que tu as ouvert le dressing du vendeu
 
 ## Réglages
 
-- **Toujours chercher** : artistes ou disques affichés en premier, même hors de ta wantlist.
-- **Styles que tu aimes** : les disques de ces styles sont suggérés en premier.
-- **Langue** : français, anglais, néerlandais ou allemand.
+<p align="center"><img src="images/fr-settings.png" width="480" alt="Réglages: Capture d'écran avec des données d'exemple"></p>
+
+1. Ton compte Discogs. **Modifier** permet de coller un autre jeton.
+2. Un seul écran simple, ou tout.
+3. Artistes ou disques toujours affichés en premier, même hors de ta wantlist.
+4. Les disques de ces styles sont suggérés en premier. La langue se trouve en dessous. Tout est enregistré automatiquement.
 
 ## Bon à savoir
 
@@ -101,6 +131,7 @@ La réduction sur les lots s'affiche dès que tu as ouvert le dressing du vendeu
 - Les disques non revus depuis deux semaines sortent de **Mon Discogs**. Il y en a 80 au maximum par vendeur. **Vider la liste** efface tout.
 - Sleeves lit seulement les pages que tu ouvres toi-même et ne demande rien de plus à Vinted.
 - Les conditions de Vinted interdisent les outils externes non approuvés. Tu l'utilises donc à tes risques.
+- Les captures montrent des données d'exemple. Les vendeurs sont inventés.
 - Projet personnel, sans lien avec Vinted ni Discogs. Data provided by Discogs.
 
 ## Tests

@@ -38,7 +38,18 @@ Bij **Instellingen** kies je hoeveel je ziet:
 
 ## Deze pagina
 
-Open een zoekopdracht of de kast van een verkoper. Typ een naam om iets te vinden, of bekijk de tips. Elke tip heeft een kleur:
+Open een zoekopdracht of de kast van een verkoper. Typ een naam om iets te vinden, of bekijk de tips.
+
+<p align="center"><img src="images/nl-page.png" width="480" alt="Deze pagina: Screenshot met voorbeelddata"></p>
+
+1. Lees de pagina opnieuw, open de instellingen of klap het venster in.
+2. Typ een naam om op deze pagina te zoeken.
+3. Hoeveel er van de pagina geladen is. Scroll in een kast tot alles er is.
+4. Wat de kleuren betekenen en hoeveel er van elk zijn. Klik erop om alleen die te zien.
+5. Een tip: de titel, de prijs, CD of vinyl, en waarom hij bij je past. Een hartje betekent dat je hem geliket hebt.
+6. Open de advertentie op Vinted, of bekijk de plaat op Discogs.
+
+Elke tip heeft een kleur:
 
 | Kleur | Tip | Betekenis |
 | :---: | --- | --- |
@@ -57,6 +68,13 @@ Klik op een kleur om alleen die platen te zien. Een kast laadt terwijl je scrolt
 ## Wantlist
 
 De grote knop zoekt op Vinted naar de volgende artiest van je wantlist. Klik opnieuw voor de volgende, of op **Overslaan**. Een naam die je gedaan hebt, komt na een week terug, want er komen steeds nieuwe platen bij. Je kunt ook op stijl zoeken.
+
+<p align="center"><img src="images/nl-wantlist.png" width="480" alt="Wantlist: Screenshot met voorbeelddata"></p>
+
+1. Opent op Vinted een zoekopdracht voor deze artiest.
+2. Hoe ver je bent. **Overslaan** gaat naar de volgende zonder te zoeken.
+3. Wie hierna komt. Klik op een naam om die eerst te doen.
+4. Zoek op een stijl in plaats van een naam.
 
 ## Verkopers
 
@@ -79,6 +97,15 @@ Hoe meer je zoekt, hoe meer verkopers je krijgt. Iemand die nooit op je scherm s
 
 Om **Mijn likes** te vullen, klik je op **Open mijn likes** en scroll je helemaal naar beneden. Wat verkocht is, telt niet mee.
 
+<p align="center"><img src="images/nl-sellers.png" width="480" alt="Verkopers: Screenshot met voorbeelddata"></p>
+
+1. Wissel tussen verkopers voor je Discogs en verkopers van je likes.
+2. Hoeveel likes Sleeves kent. **Werk bij** opent je likes-pagina om ze opnieuw te lezen.
+3. De verkoper, hoeveel van je likes hij heeft en wat die samen kosten, met de bundelkorting.
+4. Je likes bij deze verkoper.
+5. Andere platen van hem die bij je Discogs passen. Handig om een bundel aan te vullen.
+6. Open de bundelpagina van Vinted of de hele kast. **Verberg** haalt de verkoper uit je lijst.
+
 ### Een bundel maken
 
 1. Kies een verkoper bovenaan bij **Mijn likes**.
@@ -89,9 +116,12 @@ Een bundelkorting zie je zodra je de kast van de verkoper of een van zijn platen
 
 ## Instellingen
 
-- **Altijd zoeken**: artiesten of platen die bovenaan komen, ook als ze niet op je wantlist staan.
-- **Stijlen die je goed vindt**: platen in deze stijlen krijg je eerder als tip.
-- **Taal**: Nederlands, Engels, Duits of Frans.
+<p align="center"><img src="images/nl-settings.png" width="480" alt="Instellingen: Screenshot met voorbeelddata"></p>
+
+1. Je Discogs-account. Met **Wijzigen** plak je een ander token.
+2. Eén eenvoudig scherm, of alles.
+3. Artiesten of platen die altijd bovenaan komen, ook als ze niet op je wantlist staan.
+4. Platen in deze stijlen krijg je eerder als tip. Daaronder staat de taal. Wijzigingen worden vanzelf bewaard.
 
 ## Goed om te weten
 
@@ -101,6 +131,7 @@ Een bundelkorting zie je zodra je de kast van de verkoper of een van zijn platen
 - Platen die twee weken niet gezien zijn, vallen uit **Mijn Discogs**. Per verkoper zijn het er hoogstens 80. Met **Lijst wissen** maak je de lijst leeg.
 - Sleeves leest alleen pagina's die je zelf opent en vraagt niets extra op bij Vinted.
 - Vinted verbiedt in zijn voorwaarden externe tools die het niet heeft goedgekeurd. Gebruik is dus op eigen risico.
+- De screenshots tonen voorbeelddata. De verkopers zijn verzonnen.
 - Dit is een persoonlijk project, los van Vinted en Discogs. Data provided by Discogs.
 
 ## Testen

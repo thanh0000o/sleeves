@@ -38,7 +38,18 @@ You choose how much you see in **Settings**:
 
 ## This page
 
-Open a search or a seller's closet. Type a name to find it, or look at the tips. Each tip has a colour:
+Open a search or a seller's closet. Type a name to find it, or look at the tips.
+
+<p align="center"><img src="docs/images/en-page.png" width="480" alt="This page: Screenshot with example data"></p>
+
+1. Read the page again, open the settings or fold the window.
+2. Type a name to search this page.
+3. How much of the page is loaded. In a closet, scroll until everything is in.
+4. What the colours mean and how many there are. Click one to see only those.
+5. A tip: the title, the price, CD or vinyl, and why it suits you. A heart means you liked it.
+6. Open the listing on Vinted, or look the record up on Discogs.
+
+Each tip has a colour:
 
 | Colour | Tip | Meaning |
 | :---: | --- | --- |
@@ -57,6 +68,13 @@ Click a colour to see only those records. A closet loads while you scroll, so sc
 ## Wantlist
 
 The big button searches Vinted for the next artist in your wantlist. Click again for the one after that, or **Skip**. A name you have done comes back after a week, because new records keep appearing. You can also search by style.
+
+<p align="center"><img src="docs/images/en-wantlist.png" width="480" alt="Wantlist: Screenshot with example data"></p>
+
+1. Opens a Vinted search for this artist.
+2. How far you are. **Skip** goes to the next one without searching.
+3. Who comes next. Click a name to take it first.
+4. Search for a style instead of a name.
 
 ## Sellers
 
@@ -79,6 +97,15 @@ The more you search, the more sellers you get. Somebody who was never on your sc
 
 To fill **My likes**, click **Open my likes** and scroll all the way down. Sold items don't count.
 
+<p align="center"><img src="docs/images/en-sellers.png" width="480" alt="Sellers: Screenshot with example data"></p>
+
+1. Switch between sellers for your Discogs and sellers of your likes.
+2. How many likes Sleeves knows. **Update** opens your likes page to read them again.
+3. The seller, how many of your likes they have and what those cost together, with the bundle discount.
+4. Your likes at this seller.
+5. Other records of theirs that suit your Discogs. Handy to fill up a bundle.
+6. Open Vinted's bundle page or the whole closet. **Hide** removes the seller from your list.
+
 ### Making a bundle
 
 1. Pick a seller at the top of **My likes**.
@@ -89,9 +116,12 @@ A bundle discount is shown once you have opened the seller's closet or one of th
 
 ## Settings
 
-- **Always look for**: artists or records that come first, even if they are not in your wantlist.
-- **Styles you like**: records in these styles are tipped first.
-- **Language**: English, Dutch, German or French.
+<p align="center"><img src="docs/images/en-settings.png" width="480" alt="Settings: Screenshot with example data"></p>
+
+1. Your Discogs account. **Change** lets you paste another token.
+2. One simple screen, or everything.
+3. Artists or records that always come first, even if they are not in your wantlist.
+4. Records in these styles are tipped first. The language is below that. Changes are saved by themselves.
 
 ## Good to know
 
@@ -101,6 +131,7 @@ A bundle discount is shown once you have opened the seller's closet or one of th
 - Records not seen for two weeks drop out of **My Discogs**, with at most 80 per seller. **Clear list** empties it.
 - Sleeves only reads pages you open yourself and requests nothing extra from Vinted.
 - Vinted's terms forbid external tools they have not approved, so use it at your own risk.
+- The screenshots use example data. The sellers are made up.
 - This is a personal project, not connected to Vinted or Discogs. Data provided by Discogs.
 
 ## Tests
