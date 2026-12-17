@@ -63,3 +63,7 @@ node test/taste.js
 node test/shop.js
 python3 test/browser.py
 ```
+
+---
+
+Gemacht von [thanh0000o](https://github.com/thanh0000o), mit Claude.
