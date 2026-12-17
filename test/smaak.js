@@ -20,5 +20,5 @@ const cases=[
  ['Music for the jilted generation lp',[X(109,'The Prodigy - Music For The Jilted Generation',['Breakbeat','Techno'],['XL Recordings'])],'label'],
 ];
 for(const [title,res,e] of cases){const f=T.pickResult(title,res);const j=T.judgeLookup(f,bt);const g=j?j.tier:null;console.log(g===e?'ok ':(String(e).includes('?')?'info':'FOUT'),title,'|',T.queryFor(title),'|',g,j?j.why:'')}
-for(const q of ['Lot 10 cds techno','K3','Cd','1999 Prince','New Order Technique lp nieuw','Zwarte jurk Zara']) console.log('zoekvraag',q,'=>',JSON.stringify(T.queryFor(q)));
+for(const q of ['Neil Diamond – The Neil Diamond Show ( 3x Vinyl Album Lp)','🪩 Donna Summer – Bad Girls (2x Vinyl Album Lp)','Prince (The Hits) cd','Lot 10 cds techno','K3','Cd','1999 Prince','New Order Technique lp nieuw','Zwarte jurk Zara']) console.log('zoekvraag',q,'=>',JSON.stringify(T.queryFor(q)));
 console.log('lege Discogs', T.makeTaste([],[]));

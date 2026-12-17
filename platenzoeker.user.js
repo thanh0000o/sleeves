@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Platenzoeker voor Vinted
 // @namespace    thanh.platenzoeker
-// @version      0.4
+// @version      0.5
 // @description  Zoek in de kast van een Vinted-verkoper en zie wat bij je Discogs past. Leest alleen wat al op je scherm geladen is.
 // @match        https://www.vinted.be/*
 // @match        https://www.vinted.nl/*
@@ -258,7 +258,7 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Platenzoeker/0.4 (persoonlijk gebruik)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Platenzoeker/0.5 (persoonlijk gebruik)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -392,13 +392,14 @@
 
   const DROP = new Set([...MUSIC, ...setOf(`nieuw nieuwe neuf neuve sealed zgan goede staat etat tres bon rare zeldzaam
     origineel originele inch 12inch 7inch 10inch tours rpm`)]);
-  ['remix', 'remixes', 'soundtrack', 'ost', 'album', 'single'].forEach((x) => DROP.delete(x));
+  ['remix', 'remixes', 'soundtrack', 'ost', 'single'].forEach((x) => DROP.delete(x));
   const BUNDLE = setOf('lot lots pakket bundel bundle collectie collection verzameling');
 
   function queryFor(title) {
-    const tk = tokens(title.replace(/\b(7|10|12)\s*(["”″]|''|inch)/gi, ' ')); // 12" is een formaat, geen titel
+    const bare = title.replace(/[([][^)\]]*[)\]]/g, (m) => (tokens(m).some((t) => MUSIC.has(t)) ? ' ' : m)); // "(3x Vinyl Album Lp)" weg
+    const tk = tokens(bare.replace(/\b(7|10|12)\s*(["”″]|''|inch)/gi, ' ')); // 12" is een formaat, geen titel
     if (tk.some((t) => BUNDLE.has(t))) return '';
-    const q = tk.filter((t) => !DROP.has(t));
+    const q = tk.filter((t) => !DROP.has(t) && !/^(x|\d+x|x\d+)$/.test(t));
     if (q.length > 2 && isYear(q[q.length - 1])) q.pop();
     return q.length > 1 || (q[0] || '').length > 4 ? q.slice(0, 12).join(' ') : '';
   }
