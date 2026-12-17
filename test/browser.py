@@ -17,15 +17,29 @@ SHOP = [("Aphex Twin - Selected Ambient Works 85-92 2LP", 501, 24), ("Aphex Twin
 catalog = [(9000000 + i, t, f"€{p:.2f}".replace('.', ','), s, False) for i, (t, s, p) in enumerate(SHOP)]
 CSS = "body{margin:0;font-family:sans-serif}header{height:60px;border-bottom:1px solid #ddd}.feed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;padding:16px;max-width:1200px;margin:auto}.box{position:relative}.ph{aspect-ratio:3/4;background:#dfe3e2}.box a{position:absolute;inset:0}"
 JS = """const I=%s;let n=0;window.loads=0;const g=document.querySelector('.feed-grid');
-function more(){window.loads++;for(const [id,t,p,u,sold] of I.slice(n,n+%d)){const d=document.createElement('div');d.className='HmDNda_feed-grid__item';d.dataset.testid='grid-item';const b=document.createElement('div');b.className='box';b.innerHTML='<div class=ph></div><p>Very good</p><p></p>';b.children[2].textContent=p;const a=document.createElement('a');a.href='/items/'+id;const full=t+', staat: Heel goed, '+p+', €9,99 inclusief Kopersbescherming';a.setAttribute('aria-labelledby','L'+id);a.innerHTML='<span hidden></span><div aria-hidden=true></div>';a.children[0].id='L'+id;a.children[0].textContent=full;a.children[1].title=full;b.children[1].dataset.testid='product-item-id-'+id+'--description-title';b.children[1].textContent=t;a.dataset.testid='product-item-id-'+id+'--overlay-link';b.append(a);if(sold){const s=document.createElement('div');s.dataset.testid='product-item-id-'+id+'--status-text';s.textContent='Verkocht';b.append(s)}d.append(b);g.append(d)}n+=%d}
+function more(){window.loads++;for(const [id,t,p,u,sold,fav] of I.slice(n,n+%d)){const d=document.createElement('div');d.className='HmDNda_feed-grid__item';d.dataset.testid='grid-item';const b=document.createElement('div');b.className='box';b.innerHTML='<div class=ph></div><p>Very good</p><p></p>';b.children[2].textContent=p;const a=document.createElement('a');a.href='/items/'+id;const full=t+', staat: Heel goed, '+p+', €9,99 inclusief Kopersbescherming';a.setAttribute('aria-labelledby','L'+id);a.innerHTML='<span hidden></span><div aria-hidden=true></div>';a.children[0].id='L'+id;a.children[0].textContent=full;a.children[1].title=full;b.children[1].dataset.testid='product-item-id-'+id+'--description-title';b.children[1].textContent=t;a.dataset.testid='product-item-id-'+id+'--overlay-link';b.append(a);if(sold){const s=document.createElement('div');s.dataset.testid='product-item-id-'+id+'--status-text';s.textContent='Verkocht';b.append(s)}const h=document.createElement('button');h.dataset.testid='product-item-id-'+id+'--favourite';h.setAttribute('aria-pressed',String(!!fav));h.textContent='♥';h.style.cssText='position:absolute;right:4px;top:4px;z-index:2';h.onclick=()=>h.setAttribute('aria-pressed',String(h.getAttribute('aria-pressed')!=='true'));b.append(h);if(u&&window.__react)a['__reactFiber$x']={memoizedProps:{href:1},return:{memoizedProps:{item:{id,title:t,user:{id:u,login:'seller_'+u}}},return:null}};d.append(b);g.append(d)}n+=%d}
 more();"""
 
 def html(body, js): return f"<!doctype html><html lang=nl><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><style>{CSS}</style><body><header></header>{body}<script>{js}</script>"
 
 def member(mid):
-    items = closet if mid == '123' else [x for x in catalog if str(x[3]) == mid and 'Syro' not in x[1]]
+    items = closet if mid == '123' else [x + (x[0] in (9000000, 9000006),) for x in catalog if str(x[3]) == mid and 'Syro' not in x[1]]
     js = JS % (json.dumps(items), 20, 20) + "new IntersectionObserver(e=>{if(e[0].isIntersecting&&n<I.length)more()}).observe(document.getElementById('s'));"
     return html(f"<h1 data-testid=profile-username>seller_{mid}</h1><h2>{len(items)} artikelen</h2><div class=feed-grid></div><div id=s style=height:1px></div>", js)
+
+# 30 likes: 12 from seller 601, 2 from 501, 15 one-offs and one that was sold
+LIKES = [(7000000 + i, f"Breakcore record {i} 12\"", f"€{5 + i},00", 601, False, True) for i in range(12)] + [(9000000, SHOP[0][0], "€24,00", 501, False, True), (9000006, SHOP[6][0], "€15,50", 501, False, True)] + [(7000100 + i, f"Trui nummer {i}", "€10,00", 700 + i, False, True) for i in range(15)] + [(7000200, "Sold like", "€3,00", 601, True, True)]
+def record():
+    cards = "".join(f"<div><a href='/items/{i}-x' title='{t}, staat: Heel goed, €{p},00'></a><button data-testid='other_user_items-{i}--favourite' aria-pressed='false'>♥</button></div>" for i, t, p in [(9000007, 'Omni – Networker', 4), (9000006, 'Omni Trio - Byte Size Life', 15)])
+    return "<!doctype html><html lang=nl><meta charset=utf-8><title>Foul Play - Suspected | Vinted</title><body><header><a href='/member/999'>me</a></header><main><div data-testid=item-photo-1 style='height:300px'></div><h1>Vals spel</h1><button data-testid=favourite-button aria-pressed=true>♥</button><p data-testid=item-price>€ 12,00</p><a href='/member/501'><span data-testid=profile-username>seller_501</span></a><div data-testid=buy-bundle-banner><b>Koop een bundel</b> Krijg tot 10% korting</div>" + cards + "</main>"
+
+def bundle(mid):
+    cards = "".join(f"<div data-testid=grid-item><div data-testid=product-item-id-{x[0]}><img alt=\"{x[1]}, staat: Heel goed, {x[2]}\"><button data-testid=product-item-id-{x[0]}--favourite aria-pressed={'true' if x[0] in (9000000, 9000006) else 'false'}>♥</button><button>Toevoegen</button></div></div>" for x in catalog if str(x[3]) == mid)
+    return html("<h1>Voeg 5 artikel(en) toe om 10% korting te krijgen</h1><h2>Bundelen maar!</h2><div class=feed-grid>" + cards + "</div>", "")
+
+def favourites():
+    js = "window.__react=1;" + JS % (json.dumps(LIKES), 20, 20) + "new IntersectionObserver(e=>{if(e[0].isIntersecting&&n<I.length)more()}).observe(document.getElementById('s'));"
+    return html("<h1>Favourites</h1><div class=feed-grid></div><div id=s style=height:1px></div>", js)
 
 def search(q):
     words = q.get('search_text', [''])[0].lower().split(); page = int(q.get('page', ['1'])[0]); size = 4
@@ -33,7 +47,7 @@ def search(q):
     link = f"<a data-testid=catalog-pagination--next-page href='/catalog?search_text={urllib.parse.quote(' '.join(words))}&page={page + 1}'>next</a>" if len(found) > page * size else ''
     rows = [{"type": "product", "data": {"productItem": {"id": x[0], "title": x[1], "photos": [{"id": 5}], "user": {"id": x[3], "photo": None}}}} for x in part]
     # page 1: the seller is only in the page source. Page 2: only in the live page, like after a click inside Vinted
-    js = JS % (json.dumps([x[:3] + (0, x[4]) for x in part]), 96, 96)
+    js = JS % (json.dumps([x[:3] + (0, x[4], x[0] in (9000000, 9000006)) for x in part]), 96, 96)
     if page == 1: js = 'window.__f=[1,' + json.dumps(json.dumps({"items": rows}, separators=(",", ":"))) + '];' + js
     else: js += "document.querySelector('[data-testid=grid-item]')['__reactFiber$abc']={return:{memoizedProps:{a:1},return:{memoizedProps:{items:%s}}}};" % json.dumps(rows).replace('"productItem"', '"product"+"Item"').replace('"product"+"Item"', '["product"+"Item"]')
     return html("<h1>Music</h1><div class=feed-grid></div>" + link, js)
@@ -42,7 +56,7 @@ def serve(r):
     u = urllib.parse.urlparse(r.request.url)
     if r.request.resource_type != "document": return r.abort()
     m = re.match(r"/member/(\d+)", u.path)
-    body = member(m[1]) if m else search(urllib.parse.parse_qs(u.query)) if u.path.startswith('/catalog') else html('<p>home</p>', '')
+    body = favourites() if u.path.startswith('/member/items/favourite_list') else record() if u.path.startswith('/items/') else bundle(m[1]) if m and u.path.endswith('/bundles/new') else member(m[1]) if m else search(urllib.parse.parse_qs(u.query)) if u.path.startswith('/catalog') else html('<p>home</p>', '')
     r.fulfill(content_type="text/html; charset=utf-8", body=body, headers={"Content-Security-Policy": "style-src 'self' 'unsafe-inline'"})
 
 # --- pretend Discogs ------------------------------------------------------
@@ -78,14 +92,15 @@ with sync_playwright() as p:
         pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
         cx.route("**/*", serve)
         shot = lambda n: pg.screenshot(path=f"{SHOTS}/{name}_{n}.png")
-        tab = lambda n: (pg.locator(f".tabs [data-t={n}]").click(), pg.wait_for_timeout(250))
+        tab = lambda n: (pg.locator(".gear").click() if not pg.locator(".tabs").is_visible() else None, pg.locator(f".tabs [data-t={n}]").click(), pg.wait_for_timeout(250))
         txt = lambda s: pg.locator(s).first.inner_text().replace("\n", " | ")
         calls = lambda: pg.evaluate("__calls")
 
-        # 1. start page, not connected yet
-        pg.goto("https://www.vinted.be/"); pg.wait_for_timeout(600)
+        # 1. just search: one screen, no tabs
+        pg.goto("https://www.vinted.be/member/123-platenman"); pg.wait_for_timeout(700)
         if name == "phone": check('starts folded on a phone', pg.locator(".pill").is_visible()); pg.locator(".pill").click()
-        pg.wait_for_timeout(300); shot('1_start'); check('asks to connect Discogs', 'Verbind eerst' in txt(".view:not([hidden])"), txt(".view:not([hidden])"))
+        pg.wait_for_timeout(300); shot('1_start'); check('new users get one screen without tabs', not pg.locator(".tabs").is_visible() and pg.locator("input[type=search]").is_visible())
+        pg.locator("input[type=search]").fill("syro"); pg.wait_for_timeout(400); check('search works without Discogs', 'geladen spullen' in txt(".count"), txt(".count")); pg.locator("input[type=search]").fill(""); pg.wait_for_timeout(200)
         pg.get_by_role("button", name="Discogs verbinden").click()
         for tok, want in (("fout", "aanvaardt dit token niet"), ("leeg", "nog leeg")):
             pg.locator("#t").fill(tok); pg.locator(".set .main").click(); pg.wait_for_timeout(4200); check('token ' + tok, want in txt(".msg"), txt(".msg"))
@@ -96,7 +111,14 @@ with sync_playwright() as p:
         check('tags', [x.inner_text().replace("\n", "") for x in pg.locator(".tag").all()] == ['Breakbeat✕', 'Breakcore✕', 'Hardcore✕']); shot('2_settings')
         c = calls(); check('1.1 s between Discogs requests', min(c[i + 1]['t'] - c[i]['t'] for i in range(len(c) - 1)) >= 1090)
 
-        # 2. work through the wantlist
+        pg.locator(".gear").click()
+        for _ in range(3): pg.evaluate("window.scrollTo(0,document.body.scrollHeight)"); pg.wait_for_timeout(400)
+        check('tips without tabs', not pg.locator(".tabs").is_visible() and pg.locator(".row").count() > 0); shot('2_simple')
+        check('remembers no sellers in this view', pg.evaluate("localStorage.gm_sellers") in (None, '{}')) ; pg.locator(".gear").click(); pg.locator(".pick[data-v=all]").click()
+
+        # 2. everything: work through the wantlist
+        pg.goto("https://www.vinted.be/"); pg.wait_for_timeout(900)
+        if name == "phone" and pg.locator(".pill").is_visible(): pg.locator(".pill").click()
         tab('find'); shot('3_find')
         check('artist with most wants first', txt(".hero .main") == 'Zoek Omni Trio', txt(".hero .main")); check('progress', '0 van 3 gedaan' in txt(".under"), txt(".under"))
         pg.locator(".hero .main").click(); pg.wait_for_url("**/catalog/**"); pg.wait_for_timeout(1800)
@@ -124,10 +146,42 @@ with sync_playwright() as p:
         pg.locator(".seller").first.get_by_text("Toon alle 4").click(); pg.wait_for_timeout(200); check('expands', pg.locator(".seller").first.locator("li").count() == 4)
         pg.locator(".seller").nth(1).get_by_text("Verberg", exact=True).click(); pg.wait_for_timeout(200); check('hide', pg.locator(".seller").count() == len(rows) - 1)
         pg.get_by_text("Toon 1 verborgen").click(); pg.get_by_text("Zet terug").click(); pg.wait_for_timeout(200); check('put back', pg.locator(".seller").count() == len(rows))
-        pg.locator(".seller .go").first.click(); pg.wait_for_url("**/member/501"); pg.wait_for_timeout(2500)
+        pg.locator(".seller").first.get_by_text("Open de kast").click(); pg.wait_for_url("**/member/501"); pg.wait_for_timeout(2500)
         check('seller page opens on the list', pg.locator(".tabs [data-t=page]").get_attribute("aria-selected") == 'true')
         tab('sellers'); first = [x.inner_text().replace("\n", " | ") for x in pg.locator(".seller").all() if 'seller_501' in x.inner_text()]
-        check('name learned, sold record gone', first and '3 voor jou' in first[0] and 'Hele kast bekeken' in first[0], first); shot('8_sellers_seen')
+        check('name learned, sold record gone', first and '3 voor jou' in first[0] and 'Kast bekeken op' in first[0], first); shot('8_sellers_seen')
+
+        # 4b. likes
+        pg.locator(".modes [data-m=likes]").click(); pg.wait_for_timeout(250)
+        likes = lambda: [x.inner_text().replace("\n", " | ") for x in pg.locator(".seller").all()]
+        check('hearts seen while searching are known', likes() and likes()[0].startswith('seller_501 | 2 likes'), likes()); shot('8b_likes_few')
+        pg.locator(".sum a").click(); pg.wait_for_url("**/favourite_list"); pg.wait_for_timeout(1500)
+        check('likes page opens on the sellers', pg.locator(".tabs [data-t=sellers]").get_attribute("aria-selected") == 'true' and '20 likes gelezen' in txt(".sellers, .view:not([hidden]) .load"), txt(".view:not([hidden])"))
+        shot('8c_likes_reading')
+        for _ in range(3): pg.evaluate("window.scrollTo(0,document.body.scrollHeight)"); pg.wait_for_timeout(500)
+        pg.wait_for_timeout(1500); rows = likes()
+        check('most likes first, sold like left out', rows[0].startswith('seller_601 | 12 likes') and rows[1].startswith('seller_501 | 2 likes'), rows[:2]); check('sum of likes', '126,00' in rows[0], rows[0])
+        check('other tips of the same seller', 'Ook voor jou' in rows[1] and 'Deepest Cut' in rows[1], rows[1]); check('all sellers listed', len(rows) == 17, len(rows)); shot('8d_likes')
+        pg.evaluate("document.querySelector('[data-testid=\"product-item-id-9000006--favourite\"]').click()"); pg.wait_for_timeout(1800)
+        check('heart off: like gone', any(x.startswith('seller_501 | 1 like') for x in likes()), likes()[:3])
+        pg.goto("https://www.vinted.be/member/501"); pg.wait_for_timeout(2500); tab('page')
+        pg.evaluate("document.querySelector('[data-testid$=\"--favourite\"]').click()"); pg.wait_for_timeout(1500)
+        check('heart on: filter for likes', '1 like' in " ".join(x.inner_text() for x in pg.locator(".chip").all()), [x.inner_text() for x in pg.locator(".chip").all()]); shot('8e_closet_like')
+        # 4c. the page of one record, then a bundle
+        pg.goto("https://www.vinted.be/items/9000008-foul-play?referrer=catalog"); pg.wait_for_timeout(1500)
+        check('folded on a record page', pg.locator(".pill").is_visible() and pg.locator(".pill b").inner_text() == '2', txt(".pill")); pg.locator(".pill").click(); pg.wait_for_timeout(300)
+        check('knows the record itself', txt(".row").startswith('Foul Play - Suspected'), txt(".row")); shot('8f_record')
+        tab('sellers'); pg.locator(".modes [data-m=likes]").click(); pg.wait_for_timeout(1200)
+        r501 = [x for x in likes() if x.startswith('seller_501')]; check('like from a record page, with discount', r501 and 'Foul Play - Suspected' in r501[0] and 'Bundelkorting tot 10%' in r501[0], r501); shot('8g_bundle_button')
+        pg.locator(".seller", has_text="seller_501").get_by_text("Maak bundel").click(); pg.wait_for_url("**/501/bundles/new"); pg.wait_for_timeout(1500)
+        check('bundle page: likes first', txt(".row").startswith('Aphex Twin - Selected') and 'Byte Size Life' in pg.locator(".row").nth(1).inner_text(), [x.inner_text() for x in pg.locator(".row").all()]); shot('8h_bundle_page')
+        check('stays clear of the bar below', pg.evaluate("innerHeight-document.querySelector('#sleeves-panel').shadowRoot.querySelector('.panel').getBoundingClientRect().bottom") >= 80)
+        tab('sellers'); check('name not taken from the bundle heading', any(x.startswith('seller_501') for x in likes()))
+        # refresh button
+        pg.evaluate("localStorage.gm_names=JSON.stringify({...JSON.parse(localStorage.gm_names),501:'renamed'})"); pg.get_by_label("Ververs").click(); pg.wait_for_timeout(900)
+        check('refresh button reads again', any(x.startswith('renamed') for x in likes()) and pg.locator(".tabs [data-t=sellers]").get_attribute("aria-selected") == 'true', likes()[:2])
+        tab('page'); check('records still there after refresh', pg.locator(".row").count() >= 3)
+        tab('sellers'); pg.locator(".modes [data-m=you]").click(); pg.wait_for_timeout(200)
 
         # 5. a large closet
         pg.goto("https://www.vinted.be/member/123-platenman"); pg.wait_for_timeout(1500)
@@ -144,14 +198,15 @@ with sync_playwright() as p:
 
         # 6. languages, other pages, reload
         for L in ("en", "de", "fr", "nl"):
-            pg.locator(".head button").first.click(); pg.locator(f".langs [data-l={L}]").click(); pg.wait_for_timeout(200); shot(f'12_{L}_settings')
+            pg.locator(".gear").click(); pg.locator(f".langs [data-l={L}]").click(); pg.wait_for_timeout(200); shot(f'12_{L}_settings')
             for t in ('find', 'page', 'sellers'): tab(t); shot(f'12_{L}_{t}') if L != 'nl' else None
+            pg.locator('.modes [data-m=likes]').click(); pg.wait_for_timeout(200); shot(f'12_{L}_likes')
             wide = pg.evaluate("(()=>{const r=document.querySelector('#sleeves-panel').shadowRoot;return [...r.querySelectorAll('.panel *')].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.className+':'+e.textContent.slice(0,30))})()"); check(L + ': text fits', not wide, wide)
         n = len(pg.evaluate("localStorage.gm_sellers")); pg.reload(); pg.wait_for_timeout(2500)
         check('no new Discogs requests after a reload', len(calls()) == 0, calls()); check('sellers kept', abs(len(pg.evaluate("localStorage.gm_sellers")) - n) < 400)
         pg.evaluate("history.pushState({},'','/settings')"); pg.wait_for_timeout(1000); check('hidden on other pages', pg.locator("#sleeves-panel").count() == 0)
         pg.evaluate("history.pushState({},'','/member/123')"); pg.wait_for_timeout(1000); check('back again', pg.locator("#sleeves-panel").count() == 1)
-        tab('sellers'); pg.get_by_text("Lijst wissen").click(); pg.get_by_text("Zeker? Klik nog eens").click(); pg.wait_for_timeout(400); check('list cleared', 'Nog geen verkopers' in txt(".view:not([hidden])")); shot('13_cleared')
+        tab('sellers'); pg.locator('.modes [data-m=you]').click(); pg.get_by_text("Lijst wissen").click(); pg.get_by_text("Zeker? Klik nog eens").click(); pg.wait_for_timeout(400); check('list cleared', 'Nog geen verkopers' in txt(".view:not([hidden])")); shot('13_cleared')
         check('no sideways scrolling', pg.evaluate("document.documentElement.scrollWidth-innerWidth") <= 0); check('no errors', not errs, errs)
         cx.close()
     b.close()

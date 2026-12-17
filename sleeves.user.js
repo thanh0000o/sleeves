@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Sleeves for Vinted
 // @namespace    thanh.sleeves
-// @version      0.11
+// @version      0.12
 // @description  Find the records you want on Vinted and the sellers who have most of them, based on your Discogs. Only reads what is already loaded on your screen.
 // @homepageURL  https://github.com/thanh0000o/sleeves
 // @updateURL    https://raw.githubusercontent.com/thanh0000o/sleeves/main/sleeves.user.js
@@ -48,7 +48,7 @@
     search: ["Zoek op deze pagina", "Search this page", "Auf dieser Seite suchen", "Chercher sur cette page"],
     prev: ["Vorige treffer", "Previous match", "Vorheriger Treffer", "Résultat précédent"],
     next: ["Volgende treffer", "Next match", "Nächster Treffer", "Résultat suivant"],
-    settings: ["Instellen", "Settings", "Einstellungen", "Réglages"],
+    settings: ["Instellingen", "Settings", "Einstellungen", "Réglages"],
     back: ["Terug", "Back", "Zurück", "Retour"],
     fold: ["Inklappen", "Minimise", "Minimieren", "Réduire"],
     lang: ["Taal", "Language", "Sprache", "Langue"],
@@ -56,10 +56,10 @@
     tok1: ["Nog geen token? ", "No token yet? ", "Noch kein Token? ", "Pas encore de jeton ? "],
     tok2: ["Maak er een op Discogs", "Create one on Discogs", "Auf Discogs erstellen", "Crée-le sur Discogs"],
     tok3: [" met \"Generate new token\". Het gaat alleen naar Discogs.", " with \"Generate new token\". It is only sent to Discogs.", " mit \"Generate new token\". Er geht nur an Discogs.", " avec \"Generate new token\". Il n'est envoyé qu'à Discogs."],
-    like: ["Stijlen", "Styles", "Stile", "Styles"],
-    like2: ["Krijgen voorrang in je tips", "Get priority in your tips", "Haben Vorrang bei deinen Tipps", "Prioritaires dans tes suggestions"],
-    own: ["Trefwoorden", "Keywords", "Suchbegriffe", "Mots-clés"],
-    own2: ["Artiesten of platen die altijd bovenaan komen", "Artists or records that always come first", "Künstler oder Platten, die immer oben stehen", "Artistes ou disques toujours affichés en premier"],
+    like: ["Stijlen die je goed vindt", "Styles you like", "Stile, die du magst", "Styles que tu aimes"],
+    like2: ["Platen in deze stijlen krijg je eerder als tip", "Records in these styles are tipped first", "Platten in diesen Stilen werden dir eher empfohlen", "Les disques de ces styles sont suggérés en premier"],
+    own: ["Altijd zoeken", "Always look for", "Immer suchen", "Toujours chercher"],
+    own2: ["Artiesten of platen die bovenaan komen, ook als ze niet op je wantlist staan", "Artists or records that come first, even if they're not in your wantlist", "Künstler oder Platten, die oben stehen, auch wenn sie nicht auf der Wantlist sind", "Artistes ou disques affichés en premier, même hors de ta wantlist"],
     t_want: ["Gezocht", "Wanted", "Gesucht", "Recherché"],
     t_artist: ["Artiest", "Artist", "Künstler", "Artiste"],
     t_label: ["Label", "Label", "Label", "Label"],
@@ -72,7 +72,7 @@
     more: ["Toon er nog {0}", "Show {0} more", "{0} weitere zeigen", "En afficher {0} de plus"],
     none_found: ["Nog niets gevonden in wat nu geladen is.", "Nothing found yet in what is loaded.", "In den geladenen Artikeln noch nichts gefunden.", "Rien trouvé pour l'instant dans ce qui est chargé."],
     none_tips: ["Nog geen tips in wat nu geladen is.", "No tips yet in what is loaded.", "In den geladenen Artikeln noch keine Tipps.", "Pas encore de suggestions dans ce qui est chargé."],
-    hello: ["Typ hierboven een naam. Wil je ook tips? Zet bij Instellen je token van Discogs.", "Type a name above. Want tips too? Add your Discogs token in Settings.", "Tippe oben einen Namen ein. Auch Tipps? Trage in den Einstellungen deinen Discogs-Token ein.", "Tape un nom ci-dessus. Tu veux aussi des suggestions ? Ajoute ton jeton Discogs dans les réglages."],
+    hello: ["Typ hierboven een naam. Wil je ook tips? Verbind je Discogs bij Instellingen.", "Type a name above. Want tips too? Connect your Discogs in Settings.", "Tippe oben einen Namen ein. Auch Tipps? Verbinde dein Discogs in den Einstellungen.", "Tape un nom ci-dessus. Tu veux aussi des suggestions ? Connecte ton Discogs dans les réglages."],
     find_dc: ["Zoek op Discogs", "Search Discogs", "Auf Discogs suchen", "Chercher sur Discogs"],
     a_open: ["Open {0} op Vinted", "Open {0} on Vinted", "{0} auf Vinted öffnen", "Ouvrir {0} sur Vinted"],
     a_view: ["Bekijk {0} op Discogs", "View {0} on Discogs", "{0} auf Discogs ansehen", "Voir {0} sur Discogs"],
@@ -103,7 +103,7 @@
     fit2: ["Past heel goed bij jouw stijlen: {0}", "Fits your styles very well: {0}", "Passt sehr gut zu deinen Stilen: {0}", "Correspond très bien à tes styles : {0}"],
     fit1: ["Past goed bij jouw stijlen: {0}", "Fits your styles: {0}", "Passt gut zu deinen Stilen: {0}", "Correspond à tes styles : {0}"],
     based: [" (afgaand op andere platen van {0})", " (based on other records by {0})", " (nach anderen Platten von {0})", " (d'après d'autres disques de {0})"],
-    tab_find: ["Zoeken", "Find", "Suchen", "Chercher"],
+    tab_find: ["Wantlist", "Wantlist", "Wantlist", "Wantlist"],
     tab_page: ["Deze pagina", "This page", "Diese Seite", "Cette page"],
     tab_sellers: ["Verkopers", "Sellers", "Verkäufer", "Vendeurs"],
     start: ["Verbind eerst je Discogs", "Connect your Discogs first", "Verbinde zuerst dein Discogs", "Connecte d'abord ton Discogs"],
@@ -127,9 +127,9 @@
     tosellers: ["Naar de verkopers", "See the sellers", "Zu den Verkäufern", "Voir les vendeurs"],
     again: ["Begin opnieuw", "Start again", "Neu beginnen", "Recommencer"],
     nowants: ["Je wantlist is nog leeg", "Your wantlist is still empty", "Deine Wantlist ist noch leer", "Ta wantlist est encore vide"],
-    nowants2: ["Zet platen op je wantlist op Discogs, of voeg artiesten toe bij Trefwoorden in Instellen.", "Add records to your wantlist on Discogs, or add artists under Keywords in Settings.", "Füge auf Discogs Platten zu deiner Wantlist hinzu, oder trage Künstler bei Suchbegriffe in den Einstellungen ein.", "Ajoute des disques à ta wantlist sur Discogs, ou des artistes dans Mots-clés dans les réglages."],
+    nowants2: ["Zet platen op je wantlist op Discogs, of voeg artiesten toe bij Altijd zoeken in Instellingen.", "Add records to your wantlist on Discogs, or add artists under Always look for in Settings.", "Füge auf Discogs Platten zu deiner Wantlist hinzu, oder trage Künstler unter Immer suchen in den Einstellungen ein.", "Ajoute des disques à ta wantlist sur Discogs, ou des artistes dans Toujours chercher dans les réglages."],
     how: ["Zo werkt het", "How it works", "So funktioniert es", "Comment ça marche"],
-    how1: ["Klik op de grote zwarte knop. Vinted zoekt dan de volgende artiest van je wantlist.", "Click the big black button. Vinted then searches for the next artist in your wantlist.", "Klick auf den großen schwarzen Knopf. Vinted sucht dann den nächsten Künstler deiner Wantlist.", "Clique sur le grand bouton noir. Vinted cherche alors l'artiste suivant de ta wantlist."],
+    how1: ["Klik bij Wantlist op de grote zwarte knop. Vinted zoekt dan de volgende artiest van je lijst.", "Under Wantlist, click the big black button. Vinted then searches for the next artist on your list.", "Klick unter Wantlist auf den großen schwarzen Knopf. Vinted sucht dann den nächsten Künstler deiner Liste.", "Dans Wantlist, clique sur le grand bouton noir. Vinted cherche alors l'artiste suivant de ta liste."],
     how2: ["Sleeves herkent de platen op de pagina en onthoudt wie ze verkoopt.", "Sleeves recognises the records on the page and remembers who sells them.", "Sleeves erkennt die Platten auf der Seite und merkt sich, wer sie verkauft.", "Sleeves reconnaît les disques de la page et retient qui les vend."],
     how3: ["Bij Verkopers zie je wie het meeste voor jou heeft. Bestel daar meer platen in een pakket.", "Under Sellers you see who has most for you. Order several records there in one parcel.", "Unter Verkäufer siehst du, wer am meisten für dich hat. Bestell dort mehrere Platten in einem Paket.", "Dans Vendeurs, tu vois qui a le plus pour toi. Commandes-y plusieurs disques en un seul colis."],
     results: ["{0|resultaat|resultaten} op deze pagina.", "{0|result|results} on this page.", "{0|Ergebnis|Ergebnisse} auf dieser Seite.", "{0|résultat|résultats} sur cette page."],
@@ -138,13 +138,13 @@
     b_seller2: ["Verkoper, {0} voor jou", "Seller, {0} for you", "Verkäufer, {0} für dich", "Vendeur, {0} pour toi"],
     nosellers: ["Nog geen verkopers", "No sellers yet", "Noch keine Verkäufer", "Pas encore de vendeurs"],
     nosellers2: ["Zoek eerst een paar artiesten van je wantlist. Sleeves onthoudt wie er platen voor jou heeft.", "First search a few artists from your wantlist. Sleeves remembers who has records for you.", "Such zuerst ein paar Künstler deiner Wantlist. Sleeves merkt sich, wer Platten für dich hat.", "Cherche d'abord quelques artistes de ta wantlist. Sleeves retient qui a des disques pour toi."],
-    tofind: ["Begin met zoeken", "Start searching", "Suche starten", "Commencer à chercher"],
+    tofind: ["Naar je wantlist", "Go to your wantlist", "Zu deiner Wantlist", "Voir ta wantlist"],
     noname: ["Verkoper {0}", "Seller {0}", "Verkäufer {0}", "Vendeur {0}"],
     foryou: ["{0} voor jou", "{0} for you", "{0} für dich", "{0} pour toi"],
     together: ["Samen {0}.", "Together {0}.", "Zusammen {0}.", "Ensemble {0}."],
-    seen: ["Hele kast bekeken op {0}.", "Whole closet checked on {0}.", "Ganzer Schrank geprüft am {0}.", "Dressing entier vu le {0}."],
-    partly: ["Kast nog niet helemaal bekeken.", "Closet not fully checked yet.", "Schrank noch nicht ganz geprüft.", "Dressing pas encore vu en entier."],
-    unseen: ["Kast nog niet geopend, misschien zit er meer in.", "Closet not opened yet, there may be more.", "Schrank noch nicht geöffnet, vielleicht ist mehr drin.", "Dressing pas encore ouvert, il y a peut-être plus."],
+    seen: ["Kast bekeken op {0}.", "Closet checked on {0}.", "Schrank geprüft am {0}.", "Dressing vu le {0}."],
+    partly: ["Kast deels bekeken.", "Closet partly checked.", "Schrank teilweise geprüft.", "Dressing vu en partie."],
+    unseen: ["Kast nog niet bekeken.", "Closet not checked yet.", "Schrank noch nicht geprüft.", "Dressing pas encore vu."],
     tothe: ["Open de kast", "Open closet", "Schrank öffnen", "Ouvrir le dressing"],
     youhere: ["Toon op deze pagina", "Show on this page", "Auf dieser Seite zeigen", "Voir sur cette page"],
     less: ["Toon minder", "Show less", "Weniger zeigen", "En voir moins"],
@@ -155,6 +155,29 @@
     hidehidden: ["Verborgen niet tonen", "Don't show hidden", "Ausgeblendete nicht zeigen", "Ne pas voir les masqués"],
     clear: ["Lijst wissen", "Clear list", "Liste leeren", "Vider la liste"],
     clear2: ["Zeker? Klik nog eens", "Sure? Click again", "Sicher? Noch einmal klicken", "Sûr ? Clique encore"],
+    v_you: ["Mijn Discogs", "My Discogs", "Mein Discogs", "Mon Discogs"],
+    v_likes: ["Mijn likes", "My likes", "Meine Favoriten", "Mes favoris"],
+    likes_n: ["{0|like|likes}", "{0|like|likes}", "{0|Favorit|Favoriten}", "{0|favori|favoris}"],
+    likes_0: ["Welke verkoper heeft het meeste van je likes?", "Which seller has most of your likes?", "Welcher Verkäufer hat die meisten deiner Favoriten?", "Quel vendeur a le plus de tes favoris ?"],
+    likes_02: ["Open je likes op Vinted en scroll helemaal naar beneden. Sleeves zet ze dan per verkoper bij elkaar.", "Open your likes on Vinted and scroll all the way down. Sleeves then groups them by seller.", "Öffne deine Favoriten auf Vinted und scrolle ganz nach unten. Sleeves ordnet sie dann nach Verkäufer.", "Ouvre tes favoris sur Vinted et fais défiler jusqu'en bas. Sleeves les regroupe alors par vendeur."],
+    likes_go: ["Open mijn likes", "Open my likes", "Meine Favoriten öffnen", "Ouvrir mes favoris"],
+    likes_scroll: ["{0|like|likes} gelezen. Scroll helemaal naar beneden, dan heeft Sleeves ze allemaal.", "{0|like|likes} read. Scroll all the way down so Sleeves has them all.", "{0|Favorit|Favoriten} gelesen. Scrolle ganz nach unten, dann hat Sleeves alle.", "{0|favori lu|favoris lus}. Fais défiler jusqu'en bas pour que Sleeves les ait tous."],
+    likes_sum: ["{0|like|likes} bij {1|verkoper|verkopers}", "{0|like|likes} from {1|seller|sellers}", "{0|Favorit|Favoriten} bei {1|Verkäufer|Verkäufern}", "{0|favori|favoris} chez {1|vendeur|vendeurs}"],
+    likes_again: ["Werk bij", "Update", "Aktualisieren", "Mettre à jour"],
+    likes_un: ["Van {0|like|likes} is de verkoper nog niet bekend.", "The seller of {0|like|likes} isn't known yet.", "Bei {0|Favorit|Favoriten} ist der Verkäufer noch nicht bekannt.", "Le vendeur de {0|favori|favoris} n'est pas encore connu."],
+    also: ["Ook voor jou bij deze verkoper", "Also for you from this seller", "Auch für dich bei diesem Verkäufer", "Aussi pour toi chez ce vendeur"],
+    liked: ["Je gaf een like", "You liked this", "Von dir favorisiert", "Dans tes favoris"],
+    how4: ["Geef platen een hartje op Vinted. Bij Mijn likes zie je wie er het meeste van heeft, en met Maak bundel bestel je ze samen.", "Like records on Vinted. My likes shows who has most of them, and Make bundle lets you order them together.", "Gib Platten auf Vinted ein Herz. Meine Favoriten zeigt, wer die meisten davon hat, und mit Bundle erstellen bestellst du sie zusammen.", "Mets des disques en favoris sur Vinted. Mes favoris montre qui en a le plus, et Créer un lot permet de les commander ensemble."],
+    bundle: ["Maak bundel", "Make bundle", "Bundle erstellen", "Créer un lot"],
+    deal: ["Bundelkorting tot {0}%.", "Bundle discount up to {0}%.", "Bundle-Rabatt bis {0} %.", "Réduction sur les lots jusqu'à {0} %."],
+    refresh: ["Ververs", "Refresh", "Neu laden", "Actualiser"],
+    bundle_tip: ["Je likes staan bovenaan. Klik op Vinted onder elke plaat op Toevoegen.", "Your likes come first. Click Add under each record on Vinted.", "Deine Favoriten stehen oben. Klicke auf Vinted unter jeder Platte auf Hinzufügen.", "Tes favoris sont en haut. Clique sur Ajouter sous chaque disque sur Vinted."],
+    saved: ["Alles wat je hier verandert, wordt vanzelf bewaard.", "Everything you change here is saved by itself.", "Alles, was du hier änderst, wird von selbst gespeichert.", "Tout ce que tu changes ici est enregistré tout seul."],
+    view: ["Wat wil je zien?", "What do you want to see?", "Was möchtest du sehen?", "Que veux-tu voir ?"],
+    view_simple: ["Alleen zoeken", "Just search", "Nur suchen", "Recherche seule"],
+    view_simple2: ["Zoekveld en tips voor de pagina waar je bent", "A search field and tips for the page you are on", "Suchfeld und Tipps für die Seite, auf der du bist", "Un champ de recherche et des suggestions pour la page ouverte"],
+    view_all: ["Alles", "Everything", "Alles", "Tout"],
+    view_all2: ["Ook je wantlist aflopen, de beste verkopers en je likes", "Also your wantlist, the best sellers and your likes", "Auch deine Wantlist, die besten Verkäufer und deine Favoriten", "Aussi ta wantlist, les meilleurs vendeurs et tes favoris"],
   };
 
   // {0} becomes the value, {0|match|matches} becomes "1 match" or "5 matches"
@@ -436,7 +459,7 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.11 (personal use)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.12 (personal use)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -731,26 +754,30 @@
   const FIELD = /,\s*(?:brand|merk|toestand|conditie|kwaliteit|marque|marke|marca|marka|condition|staat|état|etat|zustand|condizioni?|condición|condição|estado|stan|size|maat|taille|größe|taglia|talla|tamanho|rozmiar|model|modèle|modello|modelo)\s*:/i;
   const PRICE = /(?:€|£)\s?\d[\d.\s]*(?:[.,]\d{2})?|\d[\d.\s]*[.,]\d{2}\s?(?:€|£|zł)/;
 
+  const GONE = /verkocht|sold|vendu|verkauft|vendid|sprzedan|reserv|réserv|riserv|zarezerw|verborgen|hidden|masqu|versteckt|verkoop in uitvoering/i;
+
   // Vinted sometimes moves the full title: try every place it can be
   function cardText(link, card) {
-    const by = link.getAttribute('aria-labelledby');
-    const inner = link.querySelector('[title]');
+    const by = link && link.getAttribute('aria-labelledby');
+    const inner = (link || card).querySelector('[title]');
     const img = card.querySelector('img[alt]');
     const places = [
-      link.getAttribute('title'),
+      link && link.getAttribute('title'),
       inner && inner.getAttribute('title'),
       by && by.split(/\s+/).map((id) => (document.getElementById(id) || {}).textContent || '').join(' '),
-      link.getAttribute('aria-label'),
+      link && link.getAttribute('aria-label'),
       img && img.getAttribute('alt'),
     ];
     return (places.find((x) => x && x.trim()) || '').replace(/\s+/g, ' ').trim();
   }
 
-  function readCard(link) {
-    const href = link.getAttribute('href') || '';
+  // On Vinted's bundle page the cards have no link, only a number in their test id
+  function readCard(link, box) {
+    const own = box && box.querySelector('[data-testid^="product-item-id-"]');
+    const href = link ? link.getAttribute('href') || '' : `/items/${((own && own.getAttribute('data-testid').match(/\d+/)) || [''])[0]}`;
     const m = href.match(/\/items\/(\d+)(?:-([^/?#]*))?/);
     if (!m) return null;
-    const card = link.closest('[data-testid="grid-item"], .feed-grid__item') || link.parentElement;
+    const card = box || link.closest('[data-testid="grid-item"], .feed-grid__item') || link.parentElement;
     if (!card) return null;
     const raw = cardText(link, card);
     // The text under the photo is usually the title, but for branded items it is the brand
@@ -764,8 +791,9 @@
     if (!title && m[2]) { try { title = decodeURIComponent(m[2]).replace(/-/g, ' '); } catch (e) { title = m[2].replace(/-/g, ' '); } }
     if (!title) return null;
     const price = (raw.slice(title.length).match(PRICE) || [''])[0].trim();
-    // "Sold" or "Reserved" is shown as a bar over the photo
-    const sold = !!card.querySelector('[data-testid$="--status"], [data-testid$="--status-text"]');
+    // "Sold" or "Reserved" is shown as a bar over the photo. Other labels, like "Promoted", don't matter
+    const bar = card.querySelector('[data-testid$="--status-text"], [data-testid$="--status"]');
+    const sold = !!bar && GONE.test(bar.textContent);
     return { id: m[1], href: new URL(href, location.origin).href, title, price, card, sold };
   }
 
@@ -794,9 +822,17 @@
     .panel { width: 404px; height: min(700px, calc(100vh - 32px)); display: flex; flex-direction: column; background: #fff; border: 1px solid var(--ink); border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.28); overflow: hidden; }
     .head { display: flex; align-items: center; padding-left: 16px; flex: none; background: var(--ink); color: #fff; }
     .head strong { flex: 1; font-size: 17px; font-weight: 700; }
-    .head button { height: 48px; padding: 0 14px; font-weight: 600; }
-    .head button:hover { background: #3a3a38; }
-    .head button:focus-visible { outline-offset: -5px; outline-color: #fff; }
+    .head { gap: 8px; padding-right: 8px; height: 52px; }
+    .head button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 34px; min-width: 34px; border: 1px solid #77766f; border-radius: 4px; font-weight: 600; font-size: 13px; }
+    .head .gear { padding: 0 11px; }
+    .head svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .head .fold { border-color: transparent; font-size: 15px; }
+    .head button:hover { background: #fff; color: var(--ink); border-color: #fff; }
+    .redo.spin svg { transform: rotate(360deg); transition: transform .5s; }
+    @media (prefers-reduced-motion: reduce) { .redo.spin svg { transition: none; } }
+    .wrap.up { bottom: 88px; }
+    .wrap.up .panel { height: min(640px, calc(100vh - 170px)); }
+    .head button:focus-visible { outline-color: #fff; }
 
     .tabs { display: flex; flex: none; border-bottom: 1px solid var(--line); }
     .tabs button { flex: 1; height: 48px; font-weight: 600; color: var(--mute); border-bottom: 3px solid transparent; }
@@ -868,6 +904,15 @@
     .empty { padding: 18px 16px; color: var(--mute); }
 
     /* sellers */
+    .heart { flex: none; color: #d62839; font-style: normal; line-height: 1.25; }
+    .modes { display: flex; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); flex: none; }
+    .modes button { flex: 1; min-height: 36px; border: 1px solid #aaa9a4; border-radius: 4px; font-size: 13px; font-weight: 600; color: var(--mute); }
+    .modes button:hover { background: var(--soft); }
+    .modes button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .sum { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 16px; background: var(--soft); border-bottom: 1px solid var(--line); font-size: 13px; }
+    .modes + .scroll > .load { margin: 12px 16px; }
+    .seller h3 { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: var(--mute); }
+    .seller h3 + ul { margin-top: 2px; }
     .seller { padding: 14px 16px; border-top: 1px solid var(--line); }
     .seller:first-child { border-top: 0; }
     .seller .name { display: flex; align-items: baseline; gap: 8px; }
@@ -883,6 +928,8 @@
     .seller li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
     .seller li em { font-style: normal; white-space: nowrap; color: var(--mute); }
     .seller .btns { margin-top: 10px; }
+    .seller .end { margin-left: auto; padding: 0 4px; font-weight: 400; }
+    .more { margin-top: 4px; padding: 4px 0; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .tail { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px; border-top: 1px solid var(--line); }
 
     .scan { display: flex; align-items: center; gap: 10px; padding: 5px 8px 5px 16px; font-size: 13px; background: var(--soft); border-top: 1px solid var(--line); flex: none; }
@@ -896,6 +943,7 @@
     .set p { margin: 1px 0 8px; font-size: 13px; }
     .set p a { color: var(--blue); text-decoration: underline; }
     .set h2 + div { margin-top: 8px; }
+    .set section { padding-bottom: 16px; }
     .addrow { display: flex; gap: 6px; }
     .addrow + p { margin: 6px 0 0; }
     .plus { width: 44px; padding: 0; font-size: 20px; }
@@ -907,7 +955,16 @@
     .linked div { flex: 1; min-width: 0; }
     .linked b, .linked span { display: block; overflow-wrap: anywhere; }
     .linked span { font-size: 13px; color: var(--mute); }
-    .langs { display: flex; padding: 12px 16px 16px; gap: 6px; }
+    .pick { display: flex; align-items: flex-start; gap: 10px; width: 100%; margin-top: 8px; padding: 10px 12px; text-align: left; border: 1px solid #aaa9a4; border-radius: 4px; }
+    .pick:hover { background: var(--soft); }
+    .pick i { flex: none; width: 16px; height: 16px; margin-top: 2px; border: 2px solid #8f8e89; border-radius: 50%; }
+    .pick[aria-checked="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+    .pick[aria-checked="true"] i { border: 5px solid var(--ink); }
+    .pick b, .pick span span { display: block; }
+    .pick span span { font-size: 13px; color: var(--mute); }
+    .langs { display: flex; gap: 6px; }
+    .set .last { border: 0; }
+    .set .last p { margin: 12px 0 0; }
     .langs button { flex: 1; min-height: 36px; font-size: 13px; border-radius: 4px; color: var(--mute); }
     .langs button:hover { background: var(--soft); }
     .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
@@ -922,6 +979,7 @@
       .wrap { right: 8px; left: 8px; bottom: 8px; }
       .pill { margin-left: auto; }
       .panel { width: 100%; height: 62vh; }
+      .wrap.up .panel { height: 46vh; }
     }
   `;
 
@@ -940,11 +998,29 @@
   };
   const bead = (tier) => el('i', { class: 'bead', style: `--c:${TIERS[tier] ? TIERS[tier].color : '#c9c6bd'}` });
 
+  // Small line drawings: a cog, a refresh arrow and an arrow back
+  const ICONS = {
+    cog: 'M12 5.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM12 9.8a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4zM12 5.5V2.5M12 21.5v-3M5.5 12h-3M21.5 12h-3M7.4 7.4L5.3 5.3M18.7 18.7l-2.1-2.1M7.4 16.6l-2.1 2.1M18.7 5.3l-2.1 2.1',
+    redo: 'M20 11.5a8 8 0 1 0-2.4 6.2M20 5v6.5h-6.5',
+    back: 'M19 12H5M11 6l-6 6l6 6',
+  };
+  function icon(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', ICONS[name]);
+    svg.append(p);
+    return svg;
+  }
+  const heart = () => el('i', { class: 'heart', 'aria-hidden': 'true', textContent: '♥' });
+
   const S = {
     items: new Map(), total: 0, page: '', key: '', query: '', filter: null, now: null, open: true, settings: false, tab: 'find',
     cfg: { token: '', own: '', like: '' }, data: null, ix: buildIndex(null, ''), taste: null, busy: false, limit: 60,
     look: { at: Date.now(), m: {} }, pause: false, running: false, edit: false, down: false, late: false,
     sellers: {}, hide: {}, done: {}, back: {}, sent: new Map(), wide: new Set(), all: false, sure: false,
+    likes: {}, names: {}, deals: {}, mode: 'you', drawn: false, bundle: false,
   };
 
   const host = el('div', { id: 'sleeves-panel' });
@@ -1002,7 +1078,7 @@
 
   // Tab 1: work through your wantlist
   ui.find = el('div', { class: 'view', role: 'tabpanel' }, el('div', { class: 'scroll' }));
-  ui.how = el('details', {}, say1('summary', 'how'), el('ol', {}, say1('li', 'how1'), say1('li', 'how2'), say1('li', 'how3')));
+  ui.how = el('details', {}, say1('summary', 'how'), el('ol', {}, say1('li', 'how1'), say1('li', 'how2'), say1('li', 'how3'), say1('li', 'how4')));
 
   // Tab 2: what is on this page
   ui.q = el('input', {
@@ -1023,7 +1099,11 @@
   ui.page = el('div', { class: 'view', role: 'tabpanel' }, ui.tools, ui.list);
 
   // Tab 3: who has most for you
-  ui.sellers = el('div', { class: 'view', role: 'tabpanel' }, el('div', { class: 'scroll' }));
+  ui.modes = el('div', { class: 'modes', role: 'group' }, ...['you', 'likes'].map((k) => say1('button', `v_${k}`, {
+    type: 'button', 'data-m': k, onclick: () => setMode(k),
+  })));
+  ui.owners = el('div', { class: 'scroll' });
+  ui.sellers = el('div', { class: 'view', role: 'tabpanel' }, ui.modes, ui.owners);
 
   ui.scan = el('div', { class: 'scan' });
   ui.foot = el('div', { class: 'foot' });
@@ -1044,22 +1124,29 @@
     say1('button', 'change', { class: 'btn', type: 'button', onclick: () => { S.edit = true; account(); ui.token.focus(); } }));
   ui.login = el('div', {}, el('div', { class: 'addrow' }, ui.token, ui.save),
     el('p', {}, say1('span', 'tok1'), say1('a', 'tok2', { href: 'https://www.discogs.com/settings/developers', target: '_blank', rel: 'noopener noreferrer' }), say1('span', 'tok3')));
+  ui.views = el('div', { role: 'radiogroup' }, ...['simple', 'all'].map((k) => el('button', {
+    class: 'pick', type: 'button', role: 'radio', 'data-v': k, onclick: () => setView(k),
+  }, el('i'), el('span', {}, say1('b', `view_${k}`), say1('span', `view_${k}2`)))));
   ui.set = el('div', { class: 'scroll set' },
     el('section', {}, el('h2', { textContent: 'Discogs' }), ui.linked, ui.login, ui.msg),
+    el('section', {}, say1('h2', 'view'), ui.views),
     el('section', {}, el('h2', {}, say1('label', 'own', { htmlFor: 'f_own' })), say1('p', 'own2'), ui.own.box),
     el('section', {}, el('h2', {}, say1('label', 'like', { htmlFor: 'f_like' })), say1('p', 'like2'), ui.like.box),
     ui.mine,
-    ui.lang);
+    el('section', { class: 'last' }, say1('h2', 'lang'), ui.lang, say1('p', 'saved')));
 
-  ui.gear = el('button', { type: 'button', onclick: () => { S.settings = !S.settings; layout(); render(); } });
-  ui.fold = el('button', { type: 'button', textContent: '✕', onclick: () => setOpen(false) });
-  ui.tabs = el('div', { class: 'tabs', role: 'tablist' }, ...['find', 'page', 'sellers'].map((k) => el('button', {
+  ui.gear = el('button', { class: 'gear', type: 'button', onclick: () => { S.settings = !S.settings; layout(); render(); } });
+  ui.title = el('strong');
+  ui.redo = el('button', { class: 'redo', type: 'button', onclick: () => refresh() }, icon('redo'));
+  ui.fold = el('button', { class: 'fold', type: 'button', textContent: '✕', onclick: () => setOpen(false) });
+  ui.tabs = el('div', { class: 'tabs', role: 'tablist' }, ...['page', 'find', 'sellers'].map((k) => el('button', {
     type: 'button', role: 'tab', 'data-t': k, onclick: () => setTab(k),
   })));
   ui.panel = el('section', { class: 'panel', 'aria-label': 'Sleeves' },
-    el('div', { class: 'head' }, el('strong', { textContent: 'Sleeves' }), ui.gear, ui.fold),
+    el('div', { class: 'head' }, ui.title, ui.redo, ui.gear, ui.fold),
     ui.tabs, ui.find, ui.page, ui.sellers, ui.set, ui.scan, ui.foot);
-  root.append(el('div', { class: 'wrap' }, ui.pill, ui.panel));
+  ui.wrap = el('div', { class: 'wrap' }, ui.pill, ui.panel);
+  root.append(ui.wrap);
 
   // Connected? One line is enough, otherwise show the token field
   function account() {
@@ -1085,6 +1172,8 @@
     ui.prev.setAttribute('aria-label', tr('prev'));
     ui.next.setAttribute('aria-label', tr('next'));
     ui.fold.setAttribute('aria-label', tr('fold'));
+    ui.redo.setAttribute('aria-label', tr('refresh'));
+    ui.redo.title = tr('refresh');
     host.setAttribute('lang', lang);
     layout();
   }
@@ -1098,7 +1187,7 @@
     rejudge();
   }
 
-  function setOpen(v) { S.open = v; GM.setValue('open', v); layout(); render(); }
+  function setOpen(v) { S.open = v; if (S.page !== 'item' && S.page !== 'home') GM.setValue('open', v); layout(); render(); }
 
   function setTab(k) {
     S.tab = k; S.settings = false; S.sure = false;
@@ -1107,13 +1196,39 @@
     render();
   }
 
+  // "Just search" keeps it to one screen, "Everything" adds the wantlist and the sellers
+  const simple = () => S.cfg.view !== 'all';
+
+  function setView(k) {
+    S.cfg.view = k;
+    GM.setValue('cfg', S.cfg);
+    if (simple()) S.tab = 'page';
+    S.sent.clear();
+    layout();
+    render();
+    track();
+  }
+
+  function setMode(k) {
+    S.mode = k; S.sure = false;
+    GM.setValue('mode', k);
+    ui.owners.scrollTop = 0;
+    render();
+  }
+
   function layout() {
+    ui.wrap.className = S.bundle ? 'wrap up' : 'wrap'; // stay clear of Vinted's own bar on the bundle page
     ui.panel.hidden = !S.open;
     ui.pill.hidden = S.open;
     ui.set.hidden = !S.settings;
     for (const k of ['find', 'page', 'sellers']) ui[k].hidden = S.settings || S.tab !== k;
     for (const b of ui.tabs.children) b.setAttribute('aria-selected', String(!S.settings && b.getAttribute('data-t') === S.tab));
-    ui.gear.textContent = tr(S.settings ? 'back' : 'settings');
+    // Settings is a screen of its own, with one way back
+    ui.title.textContent = S.settings ? tr('settings') : 'Sleeves';
+    ui.gear.replaceChildren(icon(S.settings ? 'back' : 'cog'), tr(S.settings ? 'back' : 'settings'));
+    ui.redo.hidden = S.settings;
+    ui.tabs.hidden = S.settings || simple();
+    for (const b of ui.views.children) b.setAttribute('aria-checked', String((b.getAttribute('data-v') === 'all') === !simple()));
   }
 
   /* --- drawing ------------------------------------------------------ */
@@ -1124,11 +1239,12 @@
   function hits() {
     const q = norm(S.query).split(' ').filter(Boolean);
     const all = [...S.items.values()];
-    const byFilter = (it) => !S.filter || (it.hit && it.hit.tier === S.filter && !it.sold);
+    const byFilter = (it) => !S.filter || (!it.sold && (S.filter === 'like' ? it.liked : it.hit && it.hit.tier === S.filter));
     if (q.length) return all.filter((it) => byFilter(it) && q.every((w) => it.norm.includes(w)));
     if (S.filter) return all.filter(byFilter);
-    return all.filter(isTip)
-      .sort((a, b) => RANK[a.hit.tier] - RANK[b.hit.tier] || (b.hit.score || 0) - (a.hit.score || 0) || a.order - b.order);
+    const first = (it) => (S.bundle && it.liked && !it.sold ? 0 : 1); // making a bundle? Then your likes come first
+    return all.filter((it) => isTip(it) || !first(it))
+      .sort((a, b) => first(a) - first(b) || (first(a) ? 0 : a.order - b.order) || RANK[a.hit.tier] - RANK[b.hit.tier] || (b.hit.score || 0) - (a.hit.score || 0) || a.order - b.order);
   }
 
   function paint() {
@@ -1149,10 +1265,14 @@
 
   function render() {
     if (S.down) { S.late = true; return; } // don't refresh during a click
-    const n = { want: 0, artist: 0, label: 0, taste: 0, have: 0 };
-    for (const it of S.items.values()) if (it.hit && !it.sold) n[it.hit.tier]++;
+    const n = { want: 0, artist: 0, label: 0, taste: 0, have: 0, like: 0 };
+    for (const it of S.items.values()) {
+      if (it.sold) continue;
+      if (it.hit) n[it.hit.tier]++;
+      if (it.liked) n.like++;
+    }
     const tips = TIPS.reduce((a, k) => a + n[k], 0);
-    const ranked = ranking();
+    const ranked = S.mode === 'likes' ? likeRanking() : ranking();
 
     ui.pill.replaceChildren('Sleeves', ...(tips ? [el('b', { textContent: String(tips) })] : []));
     const num = { find: 0, page: tips, sellers: ranked.length };
@@ -1206,7 +1326,7 @@
     const list = queue();
     const open = list.filter((x) => !isDone(x.q));
     const now = open[0];
-    const link = (x, cls, ...kids) => el('a', { class: cls, href: searchUrl(x.q), onclick: () => markDone(x.q) }, ...kids);
+    const link = (x, cls, ...kids) => el('a', { class: cls, href: searchUrl(x.q), onclick: () => { markDone(x.q); GM.setValue('tab', 'find'); } }, ...kids);
 
     if (S.page === 'catalog') {
       const text = new URLSearchParams(location.search).get('search_text') || '';
@@ -1247,7 +1367,7 @@
     const total = S.items.size;
     const found = hits();
     const searching = !!norm(S.query);
-    const here = S.page === 'member' || S.page === 'catalog';
+    const here = S.page === 'member' || S.page === 'catalog' || S.page === 'likes' || S.page === 'item';
     ui.tools.style.display = here ? 'contents' : 'none';
     if (!here) { fill(ui.list, [el('div', { class: 'empty', textContent: tr('nopage') })]); return; }
 
@@ -1257,16 +1377,20 @@
     const member = S.page === 'member';
     const full = !member || (S.total > 0 && total >= S.total);
     ui.load.className = full ? 'load full' : 'load';
-    ui.loadText.textContent = !member ? tr('results', total) : full ? tr('all', total) : S.total ? tr('scroll', total, S.total) : tr('scroll0', total);
+    if (S.page === 'likes') ui.load.className = 'load';
+    if (S.bundle) ui.load.className = 'load full';
+    ui.loadText.textContent = S.bundle ? tr('bundle_tip') : S.page === 'likes' ? tr('likes_scroll', total) : !member ? tr('results', total) : full ? tr('all', total) : S.total ? tr('scroll', total, S.total) : tr('scroll0', total);
     ui.bar.hidden = full || !S.total;
     ui.fill.style.width = `${S.total ? Math.min(100, total / S.total * 100) : 0}%`;
-    ui.prev.disabled = ui.next.disabled = !found.length;
+    ui.prev.hidden = ui.next.hidden = !(searching || S.filter) || !found.length; // only useful when you are looking for something
 
-    ui.chips.hidden = !S.data && !S.ix.own.length;
-    ui.chips.replaceChildren(...Object.keys(TIERS).map((k) => el('button', {
+    const tiers = Object.keys(TIERS).filter((k) => n[k] || S.filter === k); // empty ones only take up space
+    if (n.like || S.filter === 'like') tiers.push('like');
+    ui.chips.hidden = !tiers.length;
+    ui.chips.replaceChildren(...tiers.map((k) => el('button', {
       class: 'chip', type: 'button', 'aria-pressed': String(S.filter === k),
       onclick: () => { S.filter = S.filter === k ? null : k; S.now = null; S.limit = 60; render(); },
-    }, bead(k), `${tr(`t_${k}`)} ${n[k]}`)));
+    }, k === 'like' ? heart() : bead(k), k === 'like' ? tr('likes_n', n.like) : `${tr(`t_${k}`)} ${n[k]}`)));
 
     const mates = new Map();
     if (!member) for (const it of S.items.values()) if (it.seller && isTip(it)) mates.set(it.seller, (mates.get(it.seller) || 0) + 1);
@@ -1275,11 +1399,12 @@
       const more = mates.get(it.seller) || 0;
       return el('div', { class: `row${it.id === S.now ? ' now' : ''}` },
         el('button', { class: 'top', type: 'button', onclick: () => jump(it) }, bead(it.hit && it.hit.tier),
-          el('span', { class: 't', textContent: it.title }), it.price ? el('span', { class: 'pr', textContent: it.price }) : null),
+          el('span', { class: 't', textContent: it.title }), it.liked ? el('i', { class: 'heart', role: 'img', 'aria-label': tr('liked'), textContent: '♥' }) : null, it.price ? el('span', { class: 'pr', textContent: it.price }) : null),
         it.look && !it.look.half ? el('div', { class: 'w', textContent: [it.look.l[0], it.look.y, it.look.s.slice(0, 4).join(', ')].filter(Boolean).join(' | ') }) : null,
         it.hit ? el('div', { class: 'w y', textContent: it.hit.why }) : null,
         el('div', { class: 'btns' },
-          el('a', { class: 'btn go', href: it.href, target: '_blank', rel: 'noopener', 'aria-label': tr('a_open', it.title), textContent: 'Vinted' }),
+          S.bundle ? el('button', { class: 'btn go', type: 'button', textContent: tr('youhere'), onclick: () => jump(it) })
+            : el('a', { class: 'btn go', href: it.href, target: '_blank', rel: 'noopener', 'aria-label': tr('a_open', it.title), textContent: 'Vinted' }),
           dc ? el('a', { class: 'btn', href: dc.href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': tr(dc.exact ? 'a_view' : 'a_find', it.title), textContent: dc.exact ? 'Discogs' : tr('find_dc') }) : null,
           !member && it.seller ? el('a', { class: 'btn', href: sellerUrl(it.seller), target: '_blank', rel: 'noopener', textContent: more > 1 ? tr('b_seller2', more) : tr('b_seller') }) : null));
     });
@@ -1288,47 +1413,74 @@
     }
     if (!rows.length) {
       rows.push(el('div', { class: 'empty', textContent: searching || S.filter ? tr('none_found') : S.data || S.ix.own.length ? tr('none_tips') : tr('hello') }));
+      if (!S.data && !S.busy && !searching) rows.push(el('div', { style: 'padding:0 16px' }, el('button', { class: 'btn main', type: 'button', textContent: tr('start3'), onclick: () => { S.settings = true; layout(); ui.token.focus(); } })));
     }
     if (!member && nextPage()) rows.push(el('div', { class: 'tail' }, el('a', { class: 'btn', href: nextPage(), textContent: tr('nextpage') })));
     fill(ui.list, rows);
   }
 
   function drawSellers(ranked) {
+    for (const b of ui.modes.children) b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === S.mode));
     const out = [];
-    if (!ranked.length) {
+    const likes = S.mode === 'likes';
+    const url = `${location.origin}${LIKES_PATH}`;
+    const go = (cls, key) => el('a', { class: cls, href: url, textContent: tr(key) });
+
+    if (likes && S.page === 'likes') out.push(el('div', { class: 'load', role: 'status', textContent: tr('likes_scroll', S.items.size) }));
+    if (!ranked.length && likes) {
+      if (S.page !== 'likes') out.push(el('div', { class: 'pad hero' }, el('h2', { textContent: tr('likes_0') }), el('p', { textContent: tr('likes_02') }), el('div', { style: 'margin-top:12px' }, go('btn main', 'likes_go'))));
+    } else if (!ranked.length) {
       out.push(el('div', { class: 'pad hero' }, el('h2', { textContent: tr('nosellers') }), el('p', { textContent: tr('nosellers2') }),
         el('div', { style: 'margin-top:12px' }, el('button', { class: 'btn main', type: 'button', textContent: tr('tofind'), onclick: () => setTab('find') }))));
+    } else if (likes && S.page !== 'likes') {
+      out.push(el('div', { class: 'sum' }, el('span', { textContent: tr('likes_sum', ranked.reduce((n, r) => n + r.mine.length, 0), ranked.length) }), go('btn', 'likes_again')));
     }
+    if (likes) {
+      const lost = Object.values(S.likes).filter((x) => !x[2]).length;
+      if (lost) out.push(el('p', { class: 'pad', textContent: tr('likes_un', lost) }));
+    }
+
+    const line = (x) => el('li', {}, el('a', { href: `${location.origin}/items/${x.id}`, target: '_blank', rel: 'noopener' },
+      x.mine ? heart() : bead(x.tier), el('span', { textContent: x.title }), !x.mine && S.likes[x.id] ? heart() : null, el('em', { textContent: x.price })));
     for (const r of ranked.slice(0, 60)) {
-      const all = recordsOf(r.s);
-      const list = S.wide.has(r.id) ? all : all.slice(0, 3);
+      const tips = recordsOf(r.s).filter((x) => !likes || !S.likes[x.id]);
+      const all = likes ? r.mine : tips;
+      const wide = S.wide.has(r.id);
+      const short = likes ? 5 : 3;
+      const extra = likes ? tips.slice(0, wide ? tips.length : 2) : [];
+      const left = Math.max(0, all.length - short) + (likes ? Math.max(0, tips.length - 2) : 0);
       const sum = sumPrices(all.map((x) => x.price));
       const here = S.page === 'member' && r.id === memberId();
       const count = {};
-      all.forEach((x) => { count[x.tier] = (count[x.tier] || 0) + 1; });
+      // Vinted's own bundle page, where you pick the records yourself
+      const many = all.length + (likes ? tips.length : 0) > 1 && !(here && S.bundle);
+      tips.forEach((x) => { count[x.tier] = (count[x.tier] || 0) + 1; });
       out.push(el('div', { class: 'seller' },
-        el('div', { class: 'name' }, el('b', { textContent: r.s.n || tr('noname', r.id) }), el('span', { textContent: tr('foryou', all.length) })),
-        el('div', { class: 'beads' }, ...TIPS.filter((k) => count[k]).map((k) => el('span', {}, bead(k), `${tr(`t_${k}`)} ${count[k]}`))),
-        el('p', { class: 'note', textContent: [sum && all.length > 1 ? tr('together', sum) : '', r.s.full ? tr('seen', day(r.s.full)) : r.s.v ? tr('partly') : tr('unseen')].filter(Boolean).join(' ') }),
-        el('ul', {}, ...list.map((x) => el('li', {}, el('a', { href: `${location.origin}/items/${x.id}`, target: '_blank', rel: 'noopener' },
-          bead(x.tier), el('span', { textContent: x.title }), el('em', { textContent: x.price }))))),
+        el('div', { class: 'name' }, el('b', { textContent: S.names[r.id] || r.s.n || tr('noname', r.id) }), el('span', { textContent: tr(likes ? 'likes_n' : 'foryou', all.length) })),
+        likes ? null : el('div', { class: 'beads' }, ...TIPS.filter((k) => count[k]).map((k) => el('span', {}, bead(k), `${tr(`t_${k}`)} ${count[k]}`))),
+        el('p', { class: 'note', textContent: [sum && all.length > 1 ? tr('together', sum) : '', S.deals[r.id] ? tr('deal', S.deals[r.id]) : '', r.s.full ? tr('seen', day(r.s.full)) : r.s.v ? tr('partly') : tr('unseen')].filter(Boolean).join(' ') }),
+        el('ul', {}, ...all.slice(0, wide ? all.length : short).map(line)),
+        extra.length ? el('h3', { textContent: tr('also') }) : null,
+        extra.length ? el('ul', {}, ...extra.map(line)) : null,
+        left || wide ? el('button', { class: 'more', type: 'button', textContent: wide ? tr('less') : tr('allof', all.length + (likes ? tips.length : 0)), onclick: () => { if (!S.wide.delete(r.id)) S.wide.add(r.id); render(); } }) : null,
         el('div', { class: 'btns' },
-          here ? el('button', { class: 'btn go', type: 'button', textContent: tr('youhere'), onclick: () => setTab('page') })
-            : el('a', { class: 'btn go', href: sellerUrl(r.id), textContent: tr('tothe') }),
-          all.length > 3 ? el('button', { class: 'btn', type: 'button', textContent: S.wide.has(r.id) ? tr('less') : tr('allof', all.length), onclick: () => { if (!S.wide.delete(r.id)) S.wide.add(r.id); render(); } }) : null,
-          el('button', { class: 'btn quiet', type: 'button', textContent: S.hide[r.id] ? tr('unhide') : tr('hide'), onclick: () => { if (S.hide[r.id]) delete S.hide[r.id]; else S.hide[r.id] = 1; GM.setValue('hide', S.hide); render(); } }))));
+          many ? el('a', { class: 'btn go', href: `${sellerUrl(r.id)}/bundles/new`, textContent: tr('bundle') }) : null,
+          here ? el('button', { class: many ? 'btn' : 'btn go', type: 'button', textContent: tr('youhere'), onclick: () => { setTab('page'); S.filter = likes ? 'like' : null; render(); } })
+            : el('a', { class: many ? 'btn' : 'btn go', href: sellerUrl(r.id), textContent: tr('tothe') }),
+          el('button', { class: 'btn quiet end', type: 'button', textContent: S.hide[r.id] ? tr('unhide') : tr('hide'), onclick: () => { if (S.hide[r.id]) delete S.hide[r.id]; else S.hide[r.id] = 1; GM.setValue('hide', S.hide); render(); } }))));
     }
-    const hidden = Object.keys(S.hide).filter((id) => S.sellers[id]).length;
+    const hidden = Object.keys(S.hide).filter((id) => (likes ? Object.values(S.likes).some((x) => x[2] === id) : S.sellers[id])).length;
     if (ranked.length || hidden) {
       out.push(el('div', { class: 'tail' },
         hidden ? el('button', { class: 'btn', type: 'button', textContent: S.all ? tr('hidehidden') : tr('showhidden', hidden), onclick: () => { S.all = !S.all; render(); } }) : null,
         el('button', { class: 'btn quiet', type: 'button', textContent: tr(S.sure ? 'clear2' : 'clear'), onclick: () => {
           if (!S.sure) { S.sure = true; render(); return; }
           S.sure = false; S.wide.clear(); trackNow();
-          commit((db) => { for (const k of Object.keys(db)) delete db[k]; });
+          if (likes) commitLikes((db) => { for (const k of Object.keys(db)) delete db[k]; });
+          else commit((db) => { for (const k of Object.keys(db)) delete db[k]; });
         } })));
     }
-    fill(ui.sellers.firstChild, out);
+    fill(ui.owners, out);
   }
 
   const day = (ts) => new Date(ts).toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long' });
@@ -1435,7 +1587,8 @@
     return chain;
   }
 
-  const points = (s) => Object.values(s.it).reduce((a, x) => a + (WEIGHT[x[1]] || 0) + (x[2] || 0), 0);
+  // A heart on a record that also suits you counts extra
+  const points = (s) => Object.entries(s.it).reduce((a, [id, x]) => a + (WEIGHT[x[1]] || 0) + (x[2] || 0) + (S.likes[id] ? 3 : 0), 0);
 
   function ranking() {
     return Object.entries(S.sellers).filter(([id, s]) => (S.all || !S.hide[id]) && Object.keys(s.it).length)
@@ -1444,6 +1597,80 @@
 
   const recordsOf = (s) => Object.entries(s.it).map(([id, x]) => ({ id, title: x[0], tier: x[1], score: x[2] || 0, price: x[3] }))
     .sort((a, b) => WEIGHT[b.tier] + b.score - WEIGHT[a.tier] - a.score);
+
+  /* Your likes: every heart on Vinted says itself whether you turned it on */
+
+  const LIKES_PATH = '/member/items/favourite_list';
+  const KEEP_LIKES = 60 * 24 * 60 * 60 * 1000;
+
+  // id -> [title, price, seller, last seen]
+  function commitLikes(change) {
+    chain = chain.then(async () => {
+      const db = (await GM.getValue('likes', null)) || {};
+      change(db);
+      for (const [id, x] of Object.entries(db)) if (Date.now() - x[3] > KEEP_LIKES) delete db[id];
+      S.likes = db;
+      await GM.setValue('likes', db);
+      render();
+    }).catch(() => {});
+    return chain;
+  }
+
+  function trackLikes() {
+    if (simple()) return;
+    const now = Date.now();
+    const ups = [];
+    const drops = [];
+    for (const it of S.items.values()) {
+      const old = S.likes[it.id];
+      if (it.liked && !it.sold) {
+        const rec = [it.title.slice(0, 140), it.price, it.seller || (old && old[2]) || '', now];
+        if (!old || old[0] !== rec[0] || old[1] !== rec[1] || old[2] !== rec[2] || now - old[3] > 24 * 60 * 60 * 1000) ups.push([it.id, rec]);
+      } else if (old && (it.sold || it.liked === false)) drops.push(it.id);
+    }
+    // A closet that is fully loaded: likes that are no longer in it have been sold
+    const me = S.page === 'member' ? memberId() : '';
+    if (me && S.total > 0 && S.items.size >= S.total) {
+      for (const [id, x] of Object.entries(S.likes)) if (x[2] === me && !S.items.has(id)) drops.push(id);
+    }
+    if (!ups.length && !drops.length) return;
+    commitLikes((db) => {
+      for (const [id, rec] of ups) db[id] = rec;
+      for (const id of drops) delete db[id];
+    });
+  }
+
+  function likeRanking() {
+    const by = new Map();
+    for (const [id, x] of Object.entries(S.likes)) {
+      if (!x[2] || (!S.all && S.hide[x[2]])) continue;
+      if (!by.has(x[2])) by.set(x[2], []);
+      by.get(x[2]).push({ id, title: x[0], price: x[1], mine: true });
+    }
+    return [...by].map(([id, mine]) => ({ id, mine, s: S.sellers[id] || { n: '', it: {} } }))
+      .sort((a, b) => b.mine.length - a.mine.length || points(b.s) - points(a.s));
+  }
+
+  // Names are only shown on a seller's own page, so remember them
+  function learnName(id, name) {
+    if (!id || !name || S.names[id] === name) return;
+    S.names[id] = name;
+    const ids = Object.keys(S.names);
+    if (ids.length > 600) delete S.names[ids[0]];
+    GM.setValue('names', S.names);
+  }
+
+  // "Get up to 10% off" on the seller's page
+  function learnDeal(id) {
+    let box = document.querySelector('[data-testid="buy-bundle-banner"]') || document.querySelector('[data-testid="buy-bundle-banner-shop-button"]');
+    for (let i = 0; box && i < 6 && !/\d\s?%/.test(box.textContent); i++) box = box.parentElement;
+    const m = box && box.textContent.length < 400 && box.textContent.match(/(\d{1,2})\s?%/);
+    const pct = m ? Number(m[1]) : 0;
+    if (!id || !pct || S.deals[id] === pct) return;
+    S.deals[id] = pct;
+    GM.setValue('deals', S.deals);
+    S.drawn = false;
+  }
 
   // "€ 23,00" and "8.00 €" both become a number
   function toNumber(p) {
@@ -1468,6 +1695,8 @@
 
   function trackNow() {
     clearTimeout(trackTimer);
+    if (simple()) return; // nothing to remember when you only search
+    trackLikes();
     if (!S.data && S.cfg.token) return; // Discogs is still loading, so we can't tell yet
     const now = Date.now();
     const ups = [];
@@ -1485,8 +1714,9 @@
     const me = S.page === 'member' ? memberId() : '';
     const full = me && S.total > 0 && S.items.size >= S.total;
     const name = me ? memberName() : '';
+    learnName(me, name);
     const known = me && S.sellers[me];
-    const news = known && (known.n !== name || (full && now - (known.full || 0) > 60000));
+    const news = known && ((name && known.n !== name) || (full && now - (known.full || 0) > 60000));
     if (!ups.length && !drops.length && !news) return;
     const here = new Set(S.items.keys());
     const total = S.total;
@@ -1577,11 +1807,12 @@
   }
 
   // Titles from search pages you already left: they are checked when this page is done
-  const waiting = () => (S.data && S.data.styles.length ? Object.entries(S.back).filter(([id]) => !S.items.has(id)) : []);
+  const waiting = () => (!simple() && S.data && S.data.styles.length ? Object.entries(S.back).filter(([id]) => !S.items.has(id)) : []);
 
   let backTimer = 0;
   const gone = new Set();
   function saveBack(id) {
+    if (simple()) return;
     if (id) { gone.add(id); delete S.back[id]; }
     if (backTimer) return;
     backTimer = setTimeout(() => {
@@ -1720,41 +1951,59 @@
   const memberId = () => (location.pathname.match(/^\/member\/(\d+)/) || [])[1] || '';
   const inMusic = () => /^\/catalog\/30(36|37|38|39|40|41)\b/.test(location.pathname) || /[?&]catalog(\[\]|%5B%5D)=30(36|37|38|39|40|41)\b/.test(location.search);
 
+  const onBundle = () => /^\/member\/\d+[^/]*\/bundles/.test(location.pathname);
+
+  // Only on the profile itself: other pages of a seller have a different heading
   function memberName() {
-    const n = document.querySelector('[data-testid="profile-username"]') || document.querySelector('h1');
+    const profile = /^\/member\/\d+[^/]*\/?$/.test(location.pathname);
+    const n = document.querySelector('[data-testid="profile-username"]') || (profile && document.querySelector('h1'));
     return n ? n.textContent.trim().slice(0, 60) : '';
   }
 
   function pageKind() {
     if (memberId()) return 'member';
+    if (location.pathname.startsWith(LIKES_PATH)) return 'likes';
     if (/^\/catalog(\/|$)/.test(location.pathname)) return 'catalog';
+    if (/^\/items\/\d+/.test(location.pathname)) return 'item';
     return location.pathname === '/' ? 'home' : '';
   }
 
   // Search pages don't show the seller, but the page itself knows: read it there, without asking Vinted anything
   function readSellers() {
     const map = new Map();
-    const climb = (card, id) => {
-      for (const n of [card, card.firstElementChild]) {
-        const key = n && Object.keys(n).find((k) => k.startsWith('__reactFiber'));
-        let f = key && n[key];
-        for (let i = 0; f && i < 40 && !map.has(id); i++, f = f.return) {
-          const list = f.memoizedProps && f.memoizedProps.items;
-          if (!Array.isArray(list)) continue;
-          for (const x of list) {
-            const p = x && ((x.data && x.data.productItem) || x.productItem || x);
-            if (p && p.id && p.user && p.user.id) map.set(String(p.id), String(p.user.id));
-          }
+    const take = (x) => {
+      if (!x || typeof x !== 'object') return;
+      const d = x.data || {};
+      for (const p of [x, x.productItem, x.item, d, d.productItem, d.item]) {
+        const u = p && p.id && p.user;
+        if (!u || !u.id || map.has(String(p.id))) continue;
+        map.set(String(p.id), String(u.id));
+        learnName(String(u.id), u.login || u.username || '');
+      }
+    };
+    const climb = (node, id) => {
+      let f = null;
+      for (let e = node, up = 0; e && !f && up < 6; e = e.parentElement, up++) {
+        const n = e.wrappedJSObject || e; // Firefox keeps the page's own data apart
+        const key = Object.keys(n).find((k) => k.startsWith('__reactFiber'));
+        f = key && n[key];
+      }
+      for (let i = 0; f && i < 60 && !map.has(id); i++, f = f.return) {
+        const props = f.memoizedProps;
+        if (!props || typeof props !== 'object') continue;
+        for (const v of Object.values(props)) {
+          if (Array.isArray(v)) v.forEach(take); else take(v);
         }
       }
     };
     try {
       let misses = 0;
-      for (const link of document.querySelectorAll('[data-testid="grid-item"] a[href*="/items/"]')) {
+      for (const link of document.querySelectorAll('a[href*="/items/"]')) {
+        if (link.closest('header')) continue;
         const id = (link.getAttribute('href').match(/\/items\/(\d+)/) || [])[1];
         if (!id || map.has(id)) continue;
-        climb(link.closest('[data-testid="grid-item"]'), id);
-        if (!map.has(id) && ++misses > 3) break;
+        climb(link, id);
+        if (!map.has(id) && ++misses > 5) break;
       }
     } catch (e) { /* not reachable here, the page source is next */ }
     if (map.size) return map;
@@ -1762,6 +2011,44 @@
       const t = s.textContent;
       if (!t.includes('productItem')) continue;
       for (const m of t.matchAll(/productItem\\?":\s*\{\\?"id\\?":\s*\\?"?(\d+)[\s\S]{0,6000}?\\?"user\\?":\s*\{\\?"id\\?":\s*\\?"?(\d+)/g)) map.set(m[1], m[2]);
+    }
+    return map;
+  }
+
+  // The page of one record: the seller, and the record itself
+  function readItem() {
+    const id = location.pathname.match(/\d+/)[0];
+    const user = [...document.querySelectorAll('a[href*="/member/"]')].find((a) => /\/member\/\d+/.test(a.getAttribute('href')) && !a.closest('header, nav, footer'));
+    const seller = user ? user.getAttribute('href').match(/\/member\/(\d+)/)[1] : '';
+    const title = document.title.replace(/\s*\|\s*Vinted.*$/, '').trim(); // the heading can be a translation
+    const price = ((document.querySelector('[data-testid="item-price"]') || {}).textContent || '').trim();
+    const photo = document.querySelector('[data-testid="item-photo-1"]');
+    const on = document.querySelector('[data-testid="favourite-button"][aria-pressed]');
+    return { id, seller, title, price, photo, liked: on ? on.getAttribute('aria-pressed') === 'true' : undefined };
+  }
+
+  // Read everything again, for the refresh button and after going back
+  async function refresh() {
+    ui.redo.classList.add('spin');
+    setTimeout(() => ui.redo.classList.remove('spin'), 600);
+    for (const k of ['sellers', 'likes', 'names', 'deals', 'done', 'hide']) S[k] = (await GM.getValue(k, null)) || {};
+    const { tab, mode, open } = S;
+    S.key = null;
+    scan();
+    Object.assign(S, { tab, mode, open });
+    S.pause = false;
+    layout();
+    render();
+    digest();
+  }
+
+  // Which hearts are on? "aria-pressed" is there for screen readers, and works for us too
+  function readHearts() {
+    const map = new Map();
+    if (document.querySelector('[data-testid="header--login-button"]')) return map; // signed out: every heart is off
+    for (const b of document.querySelectorAll('[data-testid$="--favourite"][aria-pressed]')) {
+      const m = b.getAttribute('data-testid').match(/(\d+)--favourite$/);
+      if (m) map.set(m[1], b.getAttribute('aria-pressed') === 'true');
     }
     return map;
   }
@@ -1798,64 +2085,90 @@
 
   function scan() {
     const kind = pageKind();
-    const key = kind === 'member' ? `m${memberId()}` : kind === 'catalog' ? location.pathname + location.search : kind;
+    const url = new URL(location.href);
+    for (const k of ['search_id', 'time']) url.searchParams.delete(k); // Vinted adds these later, it is still the same search
+    const key = kind === 'member' ? `m${memberId()}${onBundle() ? 'b' : ''}` : kind === 'catalog' || kind === 'item' ? url.pathname + url.search : kind;
     if (key !== S.key) {
       const was = S.page;
-      if (was === 'catalog') trackNow(); // keep what we found before the cards change
+      if (was === 'catalog' || was === 'likes') trackNow(); // keep what we found before the cards change
       S.key = key; S.page = kind; S.items.clear(); S.sent.clear(); S.total = 0; S.now = null; S.filter = null; S.query = ''; ui.q.value = ''; S.limit = 60;
       // A seller's page opens on the list, a search page keeps your place in the queue
-      const tab = kind === 'member' ? 'page' : kind === 'catalog' && S.tab === 'sellers' ? 'find' : kind === 'home' && S.tab === 'page' ? 'find' : S.tab;
-      if (tab !== S.tab || was !== kind) { S.tab = tab; layout(); }
+      const tab = simple() ? 'page' : kind === 'likes' ? 'sellers' : kind === 'member' ? 'page' : kind === 'catalog' && S.tab === 'sellers' ? 'find' : kind === 'item' ? 'page' : kind === 'home' && S.tab === 'page' ? 'find' : S.tab;
+      if (kind === 'likes') S.mode = 'likes';
+      S.bundle = onBundle();
+      if (kind === 'item' || (kind === 'home' && simple())) S.open = false; // keep the buy button free
+      if (tab !== S.tab || was !== kind || S.bundle) { S.tab = tab; layout(); }
       const asked = kind === 'catalog' && new URLSearchParams(location.search).get('search_text');
       if (asked) markDone(asked);
       if (kind) fresh();
-      ui.loadText.textContent = '';
+      S.drawn = false;
     }
     if (!kind) { host.remove(); return; }
     if (!host.isConnected) document.body.append(host);
-    if (kind === 'home') { if (!ui.tabs.firstChild.firstChild || !ui.find.firstChild.firstChild) render(); return; }
+    if (kind === 'home') { if (!S.drawn) { S.drawn = true; render(); } return; }
 
     const total = kind === 'member' ? readTotal() : 0;
     let changed = total !== S.total;
     S.total = total;
     const me = memberId();
     let owners = null;
-    if (kind === 'catalog') {
+    const list = kind === 'catalog' || kind === 'likes' || kind === 'item';
+    const main = kind === 'item' ? readItem() : null;
+    learnDeal(me || (main && main.seller));
+    if (main) learnName(main.seller, memberName());
+    const hearts = readHearts();
+    if (list) {
       // The next page replaces the cards: forget the ones that are gone
       for (const [id, it] of S.items) if (!it.card.isConnected) { S.items.delete(id); changed = true; }
     }
-    for (const link of document.querySelectorAll('a[href*="/items/"]')) {
-      const c = readCard(link);
-      if (!c) continue;
+    const liked = (id) => (hearts.has(id) ? hearts.get(id) : kind === 'likes' || undefined);
+    const found = [...document.querySelectorAll('a[href*="/items/"]')].filter((a) => !a.closest('header')).map((a) => readCard(a));
+    if (S.bundle) for (const box of document.querySelectorAll('[data-testid="grid-item"]')) if (!box.querySelector('a[href*="/items/"]')) found.push(readCard(null, box));
+    if (main && main.title && main.photo) {
+      hearts.set(main.id, main.liked);
+      found.unshift({ id: main.id, href: location.href, title: main.title, price: main.price, card: main.photo, sold: false });
+    }
+    const owner = (c) => me || (main && (c.id === main.id || c.card.closest('[data-testid^="other_user_items"]') || c.card.querySelector('[data-testid^="other_user_items"]')) ? main.seller : '')
+      || (owners = owners || readSellers()).get(c.id) || '';
+    const once = new Set();
+    for (const c of found) {
+      if (!c || once.has(c.id)) continue;
+      once.add(c.id);
       const old = S.items.get(c.id);
       if (old && old.title === c.title) {
         if (old.card !== c.card) { old.card = c.card; changed = true; }
         if (old.sold !== c.sold) { old.sold = c.sold; changed = true; }
-        if (!old.seller && kind === 'catalog' && (owners = owners || readSellers()).has(c.id)) { old.seller = owners.get(c.id); changed = true; }
+        if (old.liked !== liked(c.id)) { old.liked = liked(c.id); changed = true; }
+        if (!old.seller && list && owner(c)) { old.seller = owner(c); changed = true; }
         continue;
       }
       const it = makeItem(c);
       it.order = old ? old.order : S.items.size;
-      it.seller = me || (owners = owners || readSellers()).get(c.id) || '';
+      it.seller = owner(c);
+      it.liked = liked(c.id);
       S.items.set(c.id, it);
       changed = true;
     }
-    if (changed || !ui.loadText.textContent) { render(); track(); if (kind === 'catalog') saveBack(); digest(); } else paint();
+    if (changed || !S.drawn) { S.drawn = true; render(); track(); if (kind === 'catalog') saveBack(); digest(); } else paint();
   }
 
   async function start() {
     const cfg = (await GM.getValue('cfg', {})) || {};
-    S.cfg = { token: cfg.token || '', own: cfg.own || '', like: cfg.like || '', lang: cfg.lang || '' };
+    S.cfg = { token: cfg.token || '', own: cfg.own || '', like: cfg.like || '', lang: cfg.lang || '', view: cfg.view || (cfg.token ? 'all' : 'simple') };
     // Your own choice first, then Vinted's language, then your browser's
     const guess = [S.cfg.lang, document.documentElement.lang, navigator.language].map((x) => String(x || '').slice(0, 2).toLowerCase());
     lang = guess.find((x) => LANGS[x]) || 'en';
     S.data = (await GM.getValue('data4', null)) || null;
     S.look = (await GM.getValue('look2', null)) || S.look;
     S.sellers = (await GM.getValue('sellers', null)) || {};
+    S.likes = (await GM.getValue('likes', null)) || {};
+    S.names = (await GM.getValue('names', null)) || {};
+    S.deals = (await GM.getValue('deals', null)) || {};
+    S.mode = (await GM.getValue('mode', null)) || 'you';
     S.hide = (await GM.getValue('hide', null)) || {};
     S.done = (await GM.getValue('done', null)) || {};
     S.back = (await GM.getValue('back', null)) || {};
-    S.tab = (await GM.getValue('tab', null)) || 'find';
+    S.tab = (await GM.getValue('tab', null)) || 'page';
     const small = window.matchMedia('(max-width: 560px)').matches;
     S.open = (await GM.getValue('open', !small)) !== false;
     if (S.data && Date.now() - S.data.at > MAX_AGE) S.data = null;
@@ -1869,14 +2182,18 @@
     digest();
     let t;
     new MutationObserver(() => { clearTimeout(t); t = setTimeout(scan, 200); })
-      .observe(document.documentElement, { childList: true, subtree: true });
+      .observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
     let path = location.href;
     setInterval(() => { if (location.href !== path) { path = location.href; scan(); } }, 700);
     setInterval(() => { if (S.page && !document.hidden) fresh(); }, 10 * 60 * 1000);
+    // The back button can bring a page back from memory, then we read it again
+    window.addEventListener('pageshow', (e) => { if (e.persisted) refresh(); });
     // Coming back from another tab: show what was found there
     document.addEventListener('visibilitychange', async () => {
       if (document.hidden) return;
       S.sellers = (await GM.getValue('sellers', null)) || S.sellers;
+      S.likes = (await GM.getValue('likes', null)) || S.likes;
+      S.names = { ...((await GM.getValue('names', null)) || {}), ...S.names };
       S.done = (await GM.getValue('done', null)) || S.done;
       S.hide = (await GM.getValue('hide', null)) || S.hide;
       render();

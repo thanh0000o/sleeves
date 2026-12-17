@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.11-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.12-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
@@ -19,17 +19,11 @@ Vind de platen die je zoekt op Vinted en de verkopers die er het meeste van hebb
 
 ## Wat het doet
 
-Wie platen zoekt op Vinted, moet elke naam zelf intypen. En in de kast van een verkoper kun je niet zoeken. Sleeves zet er een klein venster bij met drie knoppen.
-
-| Knop | Wat hij doet |
-| --- | --- |
-| **Zoeken** | Gaat je wantlist af. Elke klik opent op Vinted een zoekopdracht voor de volgende artiest. |
-| **Deze pagina** | Toont welke platen op de pagina bij je passen. Je kunt er ook op naam zoeken, handig in een kast met honderden spullen. |
-| **Verkopers** | Zet de verkopers die je tegenkwam op volgorde van hoeveel platen ze voor jou hebben, zodat je er meer in een pakket kunt bestellen. |
+Wie platen zoekt op Vinted, moet elke naam zelf intypen. En in de kast van een verkoper kun je niet zoeken. Sleeves zet er een klein venster bij dat allebei doet. Verbind je Discogs, open een zoekopdracht of een kast, en het toont welke platen bij je passen. Je kunt ook op naam zoeken op de pagina.
 
 | Kleur | Tip | Betekenis |
 | :---: | --- | --- |
-| 🔴 | **Gezocht** | staat op je wantlist of bij je trefwoorden |
+| 🔴 | **Gezocht** | staat op je wantlist of bij Altijd zoeken |
 | 🔵 | **Artiest** | een artiest die je hebt of zoekt, maar een andere plaat |
 | 🟢 | **Label** | een label dat je vaak hebt, als de stijl ook past |
 | 🟠 | **Jouw smaak** | past bij je stijlen, ook als je de artiest niet kent |
@@ -37,23 +31,32 @@ Wie platen zoekt op Vinted, moet elke naam zelf intypen. En in de kast van een v
 
 Bij elke tip staat waarom hij er staat, met links naar de advertentie en naar Discogs.
 
+Wil je meer? Kies **Alles** bij **Instellingen** en je krijgt drie tabs.
+
+| Tab | Wat hij doet |
+| --- | --- |
+| **Deze pagina** | Zoek op de pagina en zie welke platen bij je passen. |
+| **Wantlist** | Gaat je wantlist af. Elke klik opent op Vinted een zoekopdracht voor de volgende artiest. |
+| **Verkopers** | Toont wie het meeste voor jou heeft, op basis van je Discogs of van je likes. **Maak bundel** opent de bundelpagina van Vinted, met je likes vooraan. |
+
 ## Installeren
 
 1. Installeer [Tampermonkey](https://www.tampermonkey.net/) in je browser.
 2. Klik in Chrome rechts op het icoon, kies **Extensie beheren** en zet **Gebruikersscripts toestaan** aan.
 3. Open [**sleeves.user.js**](https://raw.githubusercontent.com/thanh0000o/sleeves/main/sleeves.user.js) en klik op **Installeren**. Updates komen daarna vanzelf.
 4. Maak een token bij [Developers](https://www.discogs.com/settings/developers) op Discogs.
-5. Open Vinted, klik op **Instellen**, plak je token en klik op **Verbinden**.
+5. Open een zoekopdracht op Vinted, klik op **Discogs verbinden**, plak je token en klik op **Verbinden**.
 
 > Iedereen gebruikt zijn eigen token. Deel het nooit en zet het niet in deze repo.
 
 ## Gebruiken
 
-- Begin bij **Zoeken**, doe een paar artiesten en kijk dan bij **Verkopers**.
+- Open een zoekopdracht of de kast van een verkoper en typ een naam, of bekijk de tips.
 - Scroll in een kast eerst helemaal naar beneden. Het venster toont hoeveel er geladen is.
-- Voeg bij **Instellen** trefwoorden en stijlen toe om ze voorrang te geven.
+- Voeg bij **Instellingen** artiesten en stijlen toe om ze voorrang te geven.
+- Voor je likes: ga naar **Verkopers**, **Mijn likes**, open je likes en scroll helemaal naar beneden.
 - Een titel nakijken op Discogs duurt ongeveer een seconde, dus een grote kast vraagt een paar minuten.
-- De lijst met verkopers blijft op je eigen computer. Advertenties ouder dan twee weken verdwijnen eruit.
+- Wat Sleeves onthoudt, blijft op je eigen computer.
 - Het venster bestaat in het Nederlands, Engels, Duits en Frans.
 
 ## Goed om te weten

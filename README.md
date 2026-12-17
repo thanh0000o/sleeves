@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.11-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.12-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-8230fb?style=for-the-badge" alt="Read in English"></a>
@@ -19,17 +19,11 @@ Find the records you want on Vinted and the sellers who have most of them, based
 
 ## What it does
 
-Looking for records on Vinted means typing every name yourself, and you can't search inside a seller's closet. Sleeves adds a small window with three buttons.
-
-| Button | What it does |
-| --- | --- |
-| **Find** | Goes through your wantlist. Each click opens a Vinted search for the next artist. |
-| **This page** | Shows which records on the page suit you. You can also search it by name, handy in a closet with hundreds of items. |
-| **Sellers** | Ranks the sellers you came across by how many records they have for you, so you can order several in one parcel. |
+Looking for records on Vinted means typing every name yourself, and you can't search inside a seller's closet. Sleeves adds a small window that does both. Connect your Discogs, open a search or a closet, and it points out the records that suit you. You can search the page by name too.
 
 | Colour | Tip | Meaning |
 | :---: | --- | --- |
-| 🔴 | **Wanted** | on your wantlist or in your keywords |
+| 🔴 | **Wanted** | in your wantlist or under Always look for |
 | 🔵 | **Artist** | an artist you own or want, but another record |
 | 🟢 | **Label** | a label you often buy, if the style fits too |
 | 🟠 | **Your taste** | fits your styles, even if you don't know the artist |
@@ -37,23 +31,32 @@ Looking for records on Vinted means typing every name yourself, and you can't se
 
 Each tip shows why it is there, with links to the listing and to Discogs.
 
+Want more? Choose **Everything** in **Settings** and you get three tabs.
+
+| Tab | What it does |
+| --- | --- |
+| **This page** | Search the page and see which records suit you. |
+| **Wantlist** | Goes through your wantlist. Each click opens a Vinted search for the next artist. |
+| **Sellers** | Shows who has most for you, based on your Discogs or on your likes. **Make bundle** opens Vinted's bundle page, where your likes come first. |
+
 ## Install
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) in your browser.
 2. In Chrome, right-click its icon, choose **Manage extension** and turn on **Allow User Scripts**.
 3. Open [**sleeves.user.js**](https://raw.githubusercontent.com/thanh0000o/sleeves/main/sleeves.user.js) and click **Install**. Updates arrive by themselves.
 4. Create a token under [Developers](https://www.discogs.com/settings/developers) on Discogs.
-5. Open Vinted, click **Settings**, paste your token and click **Connect**.
+5. Open a search on Vinted, click **Connect Discogs**, paste your token and click **Connect**.
 
 > Everyone uses their own token. Never share it or put it in this repo.
 
 ## Use
 
-- Start with **Find**, do a few artists and then look under **Sellers**.
+- Open a search or a seller's closet and type a name, or look at the tips.
 - In a closet, scroll all the way down first. The window shows how much is loaded.
-- Add keywords and styles in **Settings** to push them to the top.
+- Add artists and styles in **Settings** to push them to the top.
+- For your likes: go to **Sellers**, **My likes**, open your likes and scroll all the way down.
 - Checking titles on Discogs takes about a second each, so a big closet needs a few minutes.
-- The list of sellers stays on your own computer. Listings older than two weeks are dropped.
+- What Sleeves remembers stays on your own computer.
 - The window speaks English, Dutch, German and French.
 
 ## Good to know
