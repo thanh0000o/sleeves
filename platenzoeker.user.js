@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Platenzoeker voor Vinted
 // @namespace    thanh.platenzoeker
-// @version      0.3
+// @version      0.4
 // @description  Zoek in de kast van een Vinted-verkoper en zie wat bij je Discogs past. Leest alleen wat al op je scherm geladen is.
 // @match        https://www.vinted.be/*
 // @match        https://www.vinted.nl/*
@@ -258,7 +258,7 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Platenzoeker/0.3 (persoonlijk gebruik)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Platenzoeker/0.4 (persoonlijk gebruik)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -459,8 +459,23 @@
    * 4. Kaartjes op de pagina lezen
    * ------------------------------------------------------------------ */
 
-  const FIELD = /,\s*(?:brand|merk|marque|marke|marca|marka|condition|staat|état|etat|zustand|condizioni?|condición|condição|estado|stan|size|maat|taille|größe|taglia|talla|tamanho|rozmiar|model|modèle|modello|modelo)\s*:/i;
+  const FIELD = /,\s*(?:brand|merk|toestand|conditie|kwaliteit|marque|marke|marca|marka|condition|staat|état|etat|zustand|condizioni?|condición|condição|estado|stan|size|maat|taille|größe|taglia|talla|tamanho|rozmiar|model|modèle|modello|modelo)\s*:/i;
   const PRICE = /(?:€|£)\s?\d[\d.\s]*(?:[.,]\d{2})?|\d[\d.\s]*[.,]\d{2}\s?(?:€|£|zł)/;
+
+  // Vinted verplaatst de volledige titel soms: we proberen alle plekken waar hij kan staan
+  function cardText(link, card) {
+    const by = link.getAttribute('aria-labelledby');
+    const inner = link.querySelector('[title]');
+    const img = card.querySelector('img[alt]');
+    const places = [
+      link.getAttribute('title'),
+      inner && inner.getAttribute('title'),
+      by && by.split(/\s+/).map((id) => (document.getElementById(id) || {}).textContent || '').join(' '),
+      link.getAttribute('aria-label'),
+      img && img.getAttribute('alt'),
+    ];
+    return (places.find((x) => x && x.trim()) || '').replace(/\s+/g, ' ').trim();
+  }
 
   function readCard(link) {
     const href = link.getAttribute('href') || '';
@@ -468,9 +483,12 @@
     if (!m) return null;
     const card = link.closest('[data-testid="grid-item"], .feed-grid__item') || link.parentElement;
     if (!card) return null;
-    const raw = (link.getAttribute('title') || link.getAttribute('aria-label') || '').trim();
-    let title = raw.split(FIELD)[0].trim();
-    if (title === raw && raw) {
+    const raw = cardText(link, card);
+    // Wat onder de foto staat is meestal de titel, maar bij een merkartikel het merk
+    const shown = (card.querySelector('[data-testid$="--description-title"]') || {}).textContent || '';
+    const exact = shown.trim() && raw.startsWith(`${shown.trim()},`);
+    let title = exact ? shown.trim() : raw.split(FIELD)[0].trim() || shown.trim();
+    if (!exact && title === raw && raw) {
       const p = raw.match(/,\s*(?:(?:€|£)\s?\d|\d[\d.\s]*[.,]\d{2}\s?(?:€|£|zł))/);
       if (p) title = raw.slice(0, p.index).trim();
     }
