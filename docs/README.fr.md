@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.12-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.13-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
@@ -61,6 +61,8 @@ Tu veux plus ? Choisis **Tout** dans **Réglages** et tu obtiens trois onglets.
 
 ## Bon à savoir
 
+- Un nom ne suffit pas pour une suggestion **Artiste**. Discogs vérifie aussi qui a fait le disque et distingue les artistes du même nom.
+- **CD ou vinyle** vient du titre. Si le vendeur ne le dit pas, "Probablement" veut dire que Discogs ne connaît le disque que dans ce format.
 - Seuls les titres sont lus. Un disque visible uniquement sur une photo n'est pas trouvé.
 - Seules les pages que tu ouvres toi-même sont lues, rien de plus n'est demandé à Vinted.
 - Les conditions de Vinted interdisent les outils externes non approuvés. Tu l'utilises donc à tes risques.
@@ -72,6 +74,7 @@ Tu veux plus ? Choisis **Tout** dans **Réglages** et tu obtiens trois onglets.
 node test/titles.js
 node test/taste.js
 node test/shop.js
+node test/artist.js
 python3 test/browser.py
 ```
 

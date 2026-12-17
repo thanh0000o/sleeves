@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.12-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.13-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
@@ -61,6 +61,8 @@ Du willst mehr? Wähle in den **Einstellungen** **Alles**, dann bekommst du drei
 
 ## Gut zu wissen
 
+- Ein Name allein reicht nicht für einen **Künstler**-Tipp. Discogs prüft auch, von wem die Platte ist, und hält gleichnamige Künstler auseinander.
+- **CD oder Vinyl** steht im Titel. Fehlt die Angabe, bedeutet "Wahrscheinlich", dass Discogs die Platte nur in diesem Format kennt.
 - Es liest nur Titel. Platten, die nur auf einem Foto zu sehen sind, findet es nicht.
 - Es liest nur Seiten, die du selbst öffnest, und ruft bei Vinted nichts zusätzlich ab.
 - Vinted verbietet in seinen Bedingungen externe Tools ohne Genehmigung. Die Nutzung geschieht also auf eigenes Risiko.
@@ -72,6 +74,7 @@ Du willst mehr? Wähle in den **Einstellungen** **Alles**, dann bekommst du drei
 node test/titles.js
 node test/taste.js
 node test/shop.js
+node test/artist.js
 python3 test/browser.py
 ```
 

@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.12-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.13-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-8230fb?style=for-the-badge" alt="Read in English"></a>
@@ -61,6 +61,8 @@ Want more? Choose **Everything** in **Settings** and you get three tabs.
 
 ## Good to know
 
+- A name alone isn't enough for an **Artist** tip. Discogs also checks who made the record, and tells artists with the same name apart.
+- **CD or vinyl** comes from the title. If the seller doesn't say, "Probably" means Discogs only knows it in that format.
 - It only reads titles. Records that are only visible in a photo are not found.
 - It only reads pages you open yourself and requests nothing extra from Vinted.
 - Vinted's terms forbid external tools they have not approved, so use it at your own risk.
@@ -72,6 +74,7 @@ Want more? Choose **Everything** in **Settings** and you get three tabs.
 node test/titles.js
 node test/taste.js
 node test/shop.js
+node test/artist.js
 python3 test/browser.py
 ```
 

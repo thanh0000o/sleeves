@@ -64,7 +64,7 @@ def bi(i, a, t, l, s, st=0): return {"rating": st, "basic_information": {"id": i
 W = [bi(1, ["Aphex Twin"], "Selected Ambient Works 85-92", [(1, "R&S Records")], ["Ambient", "Techno"]), bi(2, ["Foul Play (2)"], "Suspected", [(2, "Moving Shadow")], ["Jungle", "Hardcore"]), bi(3, ["Omni Trio"], "The Deepest Cut Vol 1", [(2, "Moving Shadow")], ["Jungle", "Drum n Bass"]), bi(8, ["Omni Trio"], "Skeleton Keys", [(2, "Moving Shadow")], ["Jungle", "Drum n Bass"])]
 C = [bi(4, ["Goldie"], "Timeless", [(3, "FFRR")], ["Jungle", "Drum n Bass"], 5), bi(5, ["Massive Attack"], "Mezzanine", [(4, "Virgin")], ["Trip Hop"]), bi(6, ["Björk"], "Début", [(5, "One Little Indian")], ["Downtempo"]), bi(7, ["Acen"], "Trip II The Moon", [(6, "Production House")], ["Hardcore", "Breakbeat"], 5), bi(9, ["Aphex Twin"], "Drukqs", [(7, "Warp Records")], ["IDM"])]
 api = {"/users/testuser/wants": ("wants", W), "/users/testuser/collection/folders/0/releases": ("releases", C), "/labels/2/releases": ("releases", [{"artist": "2 Bad Mice"}, {"artist": "Omni Trio"}, {"artist": "Various"}])}
-def sr(i, t, s, l): return {"id": i, "title": t, "style": s, "label": l, "year": "1992", "master_id": i, "uri": "/release/%d" % i}
+def sr(i, t, s, l): return {"id": i, "title": t, "style": s, "label": l, "year": "1992", "master_id": i, "uri": "/release/%d" % i, "format": ["Vinyl", "12\""]}
 DB = [sr(909, "FFF - FR028", ["Breakcore", "Jungle"], ["Future Retro London"]), sr(905, "Aphex Twin - Syro", ["IDM"], ["Warp Records"]), sr(906, "Björk - Homogenic", ["Downtempo"], ["One Little Indian"]), sr(907, "Massive Attack - Blue Lines", ["Trip Hop"], ["Wild Bunch Records"]), sr(908, "2 Bad Mice - Bombscare", ["Hardcore"], ["Moving Shadow"]), sr(900, "Manix - Hardcore Junglism", ["Hardcore", "Breakbeat"], ["Reinforced Records"]), sr(901, "Nebula II - Seance", ["Hardcore", "Breakbeat"], ["Reinforced Records"]), sr(902, "Phil Collins - ...But Seriously", ["Pop Rock"], ["WEA"]), sr(903, "Enya - Watermark", ["New Age"], ["WEA"]), sr(904, "Simply Red - Stars", ["Soul", "Pop Rock"], ["EastWest"])]
 GM = """window.__calls=[];const API=%s,DB=%s;
 window.GM={getValue:async(k,d)=>{const v=localStorage.getItem('gm_'+k);return v==null?d:JSON.parse(v)},setValue:async(k,v)=>localStorage.setItem('gm_'+k,JSON.stringify(v)),
@@ -127,6 +127,7 @@ with sync_playwright() as p:
         check('next artist ready', txt(".hero .main") == 'Zoek Aphex Twin' and '1 van 3' in txt(".under"), txt(".hero"))
         check('summary of this search', '3 resultaten, 3 voor jou' in txt(".found"), txt(".found")); shot('4_search')
         pg.locator(".found .go").click(); pg.wait_for_timeout(300); shot('5_results')
+        check('legend always complete', pg.locator(".chip").count() >= 5 and pg.locator(".chip:disabled").count() >= 1, [x.inner_text() for x in pg.locator(".chip").all()])
         check('rows link to the seller', '/member/501' in pg.evaluate("[...document.querySelector('#sleeves-panel').shadowRoot.querySelectorAll('.list a')].map(a=>a.href).join()"))
         check('says how many this seller has', 'Verkoper, 2 voor jou' in txt(".list"), txt(".list"))
         tab('find'); pg.locator(".hero .main").click(); pg.wait_for_timeout(1800)
@@ -193,6 +194,7 @@ with sync_playwright() as p:
         pg.wait_for_function("document.querySelector('#sleeves-panel').shadowRoot.querySelector('.scan').hidden", timeout=60000); pg.wait_for_timeout(1200)
         check('everything loaded', 'Alles geladen: 180' in txt(".load"), txt(".load")); print('      ', [x.inner_text() for x in pg.locator(".chip").all()]); shot('10_closet')
         q = [x['q'] for x in calls() if x['path'] == '/database/search']; check('no double lookups', len(q) == len(set(q)))
+        fm = [x.inner_text() for x in pg.locator('.fmt').all()]; check('CD or vinyl shown', 'CD' in fm and 'Vinyl' in fm and 'Waarschijnlijk vinyl' in fm, fm)
         check('sold record is no tip', pg.evaluate("(()=>{const r=document.querySelector('#sleeves-panel').shadowRoot;return ![...r.querySelectorAll('.list a')].some(a=>a.href.endsWith('/8000004'))})()"))
         pg.locator(".chip").nth(3).click(); pg.locator(".step").nth(1).click(); pg.wait_for_timeout(1000); shot('11_filter')
 

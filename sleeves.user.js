@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Sleeves for Vinted
 // @namespace    thanh.sleeves
-// @version      0.12
+// @version      0.13
 // @description  Find the records you want on Vinted and the sellers who have most of them, based on your Discogs. Only reads what is already loaded on your screen.
 // @homepageURL  https://github.com/thanh0000o/sleeves
 // @updateURL    https://raw.githubusercontent.com/thanh0000o/sleeves/main/sleeves.user.js
@@ -178,6 +178,12 @@
     view_simple2: ["Zoekveld en tips voor de pagina waar je bent", "A search field and tips for the page you are on", "Suchfeld und Tipps für die Seite, auf der du bist", "Un champ de recherche et des suggestions pour la page ouverte"],
     view_all: ["Alles", "Everything", "Alles", "Tout"],
     view_all2: ["Ook je wantlist aflopen, de beste verkopers en je likes", "Also your wantlist, the best sellers and your likes", "Auch deine Wantlist, die besten Verkäufer und deine Favoriten", "Aussi ta wantlist, les meilleurs vendeurs et tes favoris"],
+    f_likely: ["Waarschijnlijk {0}", "Probably {0}", "Wahrscheinlich {0}", "Probablement {0}"],
+    f_unknown: ["CD of vinyl?", "CD or vinyl?", "CD oder Vinyl?", "CD ou vinyle ?"],
+    f_cd: ["CD", "CD", "CD", "CD"],
+    f_vinyl: ["vinyl", "vinyl", "Vinyl", "vinyle"],
+    f_tape: ["cassette", "cassette", "Kassette", "cassette"],
+    f_both: ["CD en vinyl", "CD and vinyl", "CD und Vinyl", "CD et vinyle"],
   };
 
   // {0} becomes the value, {0|match|matches} becomes "1 match" or "5 matches"
@@ -263,7 +269,7 @@
   function parseTitle(title) {
     const t = cleanTitle(title);
     const m = t.match(/^(.+?)\s+[-–—]\s+(.+)$/) || t.match(/^([^:]{2,40}):\s+(.+)$/);
-    if (!m) return { dash: false, artist: '', rest: t, names: null, various: false };
+    if (!m) return { dash: false, artist: '', rest: t, names: null, front: new Set(), various: false };
     const strip = (x) => {
       const tk = artistTokens(x);
       while (tk.length > 1 && MUSIC.has(tk[0])) tk.shift();
@@ -276,16 +282,41 @@
     add(m[1]); add(artist); add(artist.replace(/\([^)]*\)/g, ' '));
     m[1].split(/\s+\/\s+/).forEach(add);
     m[1].split(/\s*(?:\/|&|,|\+|\(|\)|\b(?:feat|ft|featuring|vs|and|x|aka|with|presents|pres)\b\.?)\s*/i).forEach(add);
+    const front = new Set(names);
     add(m[2].replace(/\([^)]*\)/g, ' ')); // some sellers write "Title - Artist"
-    for (const x of m[2].matchAll(/\(([^)]*?)\s+(?:remix|mix|version|dub|vip|rmx|edit)\b/gi)) add(x[1]);
-    return { dash: true, artist, rest: m[2], names, various: isVarious(artist) };
+    for (const x of m[2].matchAll(/\(([^)]*?)\s+(?:remix|mix|version|dub|vip|rmx|edit)\b/gi)) { add(x[1]); front.add(strip(x[1])); }
+    return { dash: true, artist, rest: m[2], names, front, various: isVarious(artist) };
   }
 
   const isVarious = (n) => /^(various|various artists|unknown artist|no artist|v\/?a)$/i.test(cleanArtist(n));
 
+  // CD or vinyl? First what the seller writes, "cd" and "vinyl" in one title means a mixed lot
+  const CD = setOf('cd cds cdr 2cd 3cd 4cd 5cd 2xcd 3xcd cdsingle cdsingles');
+  const VINYL = setOf(`vinyl vinyls vinyle vinyles vinile vinili vinilo vinilos winyl schallplatte schallplatten lp lps 2lp 3lp 4lp
+    2xlp 3xlp elpee langspeelplaat 33t 45t 33tours 45tours 12inch 10inch 7inch`);
+  const TAPE = setOf('cassette cassettes k7 musicassette cassettebandje kassette');
+  function titleFormat(title) {
+    const tk = tokens(title);
+    const vinyl = tk.some((t) => VINYL.has(t)) || /(?:^|[^\d])(?:7|10|12)\s?(?:"|''|”|″|’’|inch\b)|\b(?:33|45)\s?(?:tours|rpm|toeren)\b/i.test(title);
+    const cd = tk.some((t) => CD.has(t));
+    if (cd && vinyl) return 'both';
+    return cd ? 'cd' : vinyl ? 'vinyl' : tk.some((t) => TAPE.has(t)) ? 'tape' : '';
+  }
+
+  // What Discogs knows: only an answer if every edition of this record has the same format
+  const FORMATS = { Vinyl: 'vinyl', Lathe: 'vinyl', CD: 'cd', CDr: 'cd', Cassette: 'tape' };
+  function onlyFormat(hit, results) {
+    const same = results.filter((x) => x.id === hit.id || (hit.master_id && x.master_id === hit.master_id) || norm(x.title) === norm(hit.title));
+    const kinds = new Set(same.flatMap((x) => x.format || []).map((x) => FORMATS[x]).filter(Boolean));
+    return kinds.size === 1 ? [...kinds][0] : '';
+  }
+
   /* ------------------------------------------------------------------ *
    * 2. Turning your Discogs into a search index
    * ------------------------------------------------------------------ */
+
+  // Discogs keeps artists with the same name apart with a number: "Foul Play (2)"
+  const markOf = (name) => (String(name).match(/\((\d+)\)\*?\s*$/) || ['', ''])[1];
 
   function buildIndex(data, ownList) {
     const artists = new Map();   // "aphex twin" -> data
@@ -300,11 +331,12 @@
       const key = tk.join(' ');
       let a = artists.get(key);
       if (!a) {
-        a = { name: cleanArtist(name), tk, want: [], have: [], viaLabel: null };
+        a = { name: cleanArtist(name), tk, want: [], have: [], viaLabel: null, marks: new Set(), styles: new Set() };
         artists.set(key, a);
         if (!byFirst.has(tk[0])) byFirst.set(tk[0], []);
         byFirst.get(tk[0]).push(a);
       }
+      a.marks.add(markOf(name));
       return a;
     };
 
@@ -322,7 +354,7 @@
           }
         } else {
           const a = getArtist(n);
-          if (a) a[kind].push(rel);
+          if (a) { a[kind].push(rel); (r.s || []).forEach((x) => a.styles.add(norm(x))); }
         }
       }
     };
@@ -396,12 +428,13 @@
     const known = parts.dash && [...parts.names].some((n) => (ix.byFirst.get(n.split(' ')[0]) || []).some((a) => a.tk.join(' ') === n));
     const clothes = !music && (tk.some((t) => CLOTHES.has(t) && !(known && SOFT.has(t))) || /\bt[- ]?shirt/i.test(title));
     let best = null;
-    const offer = (tier, why, id) => { if (!best || RANK[tier] < RANK[best.tier]) best = { tier, why, id }; };
+    const offer = (tier, why, id, by) => { if (!best || RANK[tier] < RANK[best.tier]) best = { tier, why, id, by }; };
 
     for (const o of ix.own) if (o.tk.every((t) => tkSet.has(t))) offer('want', tr('w_own', o.line));
     if (clothes) return best;
 
     let artistHit = null;
+    let at = 0;
     let owned = null;
     for (let i = 0; i < tk.length; i++) {
       for (const a of ix.byFirst.get(tk[i]) || []) {
@@ -422,7 +455,7 @@
           if (NOISE.has(a.tk[0]) && !startsWithIt) continue;
         }
         if (!artistHit || a.tk.length > artistHit.tk.length
-          || (artistHit.viaLabel && !a.viaLabel)) artistHit = a;
+          || (artistHit.viaLabel && !a.viaLabel)) { artistHit = a; at = i; }
       }
       for (const c of ix.compsByTok.get(tk[i]) || []) {
         if (!titleMatches(c, tk, [])) continue;
@@ -438,9 +471,12 @@
 
     if (artistHit) {
       const a = artistHit;
-      if (a.have.length) offer('artist', tr('from_have', a.name, listed(a.have.slice(0, 3).map((x) => x.title), a.have.length)));
-      else if (a.want.length) offer('artist', tr('from_want', a.name, listed(a.want.slice(0, 3).map((x) => x.title), a.want.length)));
-      else offer('label', tr('also_on', a.name, a.viaLabel));
+      const key = a.tk.join(' ');
+      // Is the name really the artist here? Sure if it stands before the dash, otherwise Discogs has to confirm it
+      const by = { key, marks: a.marks, styles: a.styles, sure: parts.front.has(key), first: a.tk.length > 1 && tk.slice(0, at).every((t) => MUSIC.has(t)) };
+      if (a.have.length) offer('artist', tr('from_have', a.name, listed(a.have.slice(0, 3).map((x) => x.title), a.have.length)), 0, by);
+      else if (a.want.length) offer('artist', tr('from_want', a.name, listed(a.want.slice(0, 3).map((x) => x.title), a.want.length)), 0, by);
+      else offer('label', tr('also_on', a.name, a.viaLabel), 0, by);
     }
     if (!best) {
       for (const l of ix.labels) if (findSeq(tk, l.tk) !== -1) { offer('label', tr('on_label', l.name)); break; }
@@ -459,7 +495,7 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.12 (personal use)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.13 (personal use)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -704,7 +740,7 @@
       const artist = x.title.slice(0, cut);
       const rel = { tk: tokens(x.title.slice(cut + 3)) };
       const sig = rel.tk.filter((t) => !NOISE.has(t));
-      const out = { id: x.id, m: x.master_id || 0, s: styleList(x.style, x.genre), l: [...new Set(x.label || [])].slice(0, 4), y: x.year || '', u: x.uri || '', t: x.title };
+      const out = { id: x.id, m: x.master_id || 0, s: styleList(x.style, x.genre), l: [...new Set(x.label || [])].slice(0, 4), y: x.year || '', u: x.uri || '', t: x.title, f: onlyFormat(x, results) };
       if (isVarious(artist)) {
         if (p.dash && !p.various ? sig.length >= 2 && sig.every((t) => restHas.has(t)) : sig.length >= 1 && titleMatches(rel, tk.filter((t) => t !== 'various' && t !== 'artists'), [])) return out;
         continue;
@@ -712,10 +748,24 @@
       const a = artistTokens(artist);
       if (a.length && a.every((t) => has.has(t)) && (!p.names || p.names.has(a.join(' ')) || a.length > 1)) {
         if (titleMatches(rel, tk.filter((t) => !a.includes(t)), a)) return out;
-        if (!half && a.length >= 2 && findSeq(tk, a) !== -1) half = { ...out, half: true, artist: cleanArtist(artist) };
+        if (!half && a.length >= 2 && findSeq(tk, a) !== -1) half = { ...out, half: true, f: '', artist: cleanArtist(artist) };
       } else if (sig.length >= 3 && sig.every((t) => has.has(t))) return out;
     }
     return half;
+  }
+
+  // The name fits, but is it the same artist? Checks who made the record, the number behind the name and the style
+  function sameArtist(by, look, taste) {
+    if (look === undefined) return by.sure ? true : undefined; // not checked yet
+    if (!look) return by.sure || by.first;
+    const fits = () => !look.s.length || look.s.some((x) => by.styles.has(norm(x))) || (taste && tasteScore(look.s, taste.styles) >= 0.3);
+    if (look.half) return (by.sure || artistTokens(look.artist).join(' ') === by.key) && fits();
+    const credit = look.t.slice(0, look.t.indexOf(' - '));
+    const names = [credit, ...credit.split(/\s*(?:\/|&|,|\+|\b(?:feat|ft|featuring|vs|and|x|with|presents|pres|meets)\b\.?)\s*/i)];
+    const mine = names.filter((n) => artistTokens(n).join(' ') === by.key);
+    if (!mine.length) return by.sure && fits(); // a remixer, or written differently
+    // A different number is somebody else. Without a number the style decides
+    return mine.some((n) => by.marks.has(markOf(n)) || (!markOf(n) && fits()));
   }
 
   function buildTaste(data, own) {
@@ -888,7 +938,8 @@
     .bar i { display: block; height: 100%; background: #e0a800; }
     .chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 16px 10px; flex: none; }
     .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 9px 0 7px; border: 1px solid #c4c3be; border-radius: 16px; font-size: 13px; }
-    .chip:hover { background: var(--soft); }
+    .chip:disabled { color: #73726d; border-style: dashed; cursor: default; background: none; }
+    .chip:hover:enabled { background: var(--soft); }
     .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
     .count { padding: 0 16px 8px; font-size: 13px; color: var(--mute); flex: none; }
     .row { padding: 11px 16px 12px 14px; border-top: 1px solid var(--line); }
@@ -899,6 +950,7 @@
     .row button.top:hover .t { text-decoration: underline; }
     .row .pr { font-weight: 700; white-space: nowrap; }
     .row .w { margin: 2px 0 0 20px; font-size: 13px; color: var(--mute); overflow-wrap: anywhere; }
+    .fmt { display: inline-block; padding: 0 6px; border: 1px solid #aaa9a4; border-radius: 3px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 600; line-height: 18px; }
     .row .y { color: var(--ink); }
     .row .btns { margin: 8px 0 0 20px; }
     .empty { padding: 18px 16px; color: var(--mute); }
@@ -1233,6 +1285,14 @@
 
   /* --- drawing ------------------------------------------------------ */
 
+  function formatText(title, look, guess) {
+    const here = (location.pathname.match(/^\/catalog\/(3039|3041)\b/) || [])[1]; // you are in Vinted's CD or vinyl category
+    const sure = titleFormat(title) || (guess && { 3039: 'cd', 3041: 'vinyl' }[here]);
+    const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    if (sure) return cap(tr(`f_${sure}`));
+    return look && look.f ? cap(tr('f_likely', tr(`f_${look.f}`))) : guess ? tr('f_unknown') : '';
+  }
+
   const isTip = (it) => !!it.hit && it.hit.tier !== 'have' && !it.sold;
 
   // What should the list show right now?
@@ -1384,11 +1444,11 @@
     ui.fill.style.width = `${S.total ? Math.min(100, total / S.total * 100) : 0}%`;
     ui.prev.hidden = ui.next.hidden = !(searching || S.filter) || !found.length; // only useful when you are looking for something
 
-    const tiers = Object.keys(TIERS).filter((k) => n[k] || S.filter === k); // empty ones only take up space
+    const tiers = S.data || S.ix.own.length ? Object.keys(TIERS) : []; // always all of them: this is the legend too
     if (n.like || S.filter === 'like') tiers.push('like');
     ui.chips.hidden = !tiers.length;
     ui.chips.replaceChildren(...tiers.map((k) => el('button', {
-      class: 'chip', type: 'button', 'aria-pressed': String(S.filter === k),
+      class: 'chip', type: 'button', 'aria-pressed': String(S.filter === k), disabled: !n[k] && S.filter !== k,
       onclick: () => { S.filter = S.filter === k ? null : k; S.now = null; S.limit = 60; render(); },
     }, k === 'like' ? heart() : bead(k), k === 'like' ? tr('likes_n', n.like) : `${tr(`t_${k}`)} ${n[k]}`)));
 
@@ -1400,6 +1460,7 @@
       return el('div', { class: `row${it.id === S.now ? ' now' : ''}` },
         el('button', { class: 'top', type: 'button', onclick: () => jump(it) }, bead(it.hit && it.hit.tier),
           el('span', { class: 't', textContent: it.title }), it.liked ? el('i', { class: 'heart', role: 'img', 'aria-label': tr('liked'), textContent: '♥' }) : null, it.price ? el('span', { class: 'pr', textContent: it.price }) : null),
+        it.music || it.hit ? el('div', { class: 'w' }, el('span', { class: 'fmt', textContent: formatText(it.title, it.look, true) })) : null,
         it.look && !it.look.half ? el('div', { class: 'w', textContent: [it.look.l[0], it.look.y, it.look.s.slice(0, 4).join(', ')].filter(Boolean).join(' | ') }) : null,
         it.hit ? el('div', { class: 'w y', textContent: it.hit.why }) : null,
         el('div', { class: 'btns' },
@@ -1441,7 +1502,7 @@
     }
 
     const line = (x) => el('li', {}, el('a', { href: `${location.origin}/items/${x.id}`, target: '_blank', rel: 'noopener' },
-      x.mine ? heart() : bead(x.tier), el('span', { textContent: x.title }), !x.mine && S.likes[x.id] ? heart() : null, el('em', { textContent: x.price })));
+      x.mine ? heart() : bead(x.tier), el('span', { textContent: x.title }), !x.mine && S.likes[x.id] ? heart() : null, el('em', { textContent: [formatText(x.title, S.look.m[queryFor(x.title)]), x.price].filter(Boolean).join(', ') })));
     for (const r of ranked.slice(0, 60)) {
       const tips = recordsOf(r.s).filter((x) => !likes || !S.likes[x.id]);
       const all = likes ? r.mine : tips;
@@ -1745,6 +1806,7 @@
       for (const s of Object.values(db)) {
         for (const [id, x] of Object.entries(s.it)) {
           const j = judge(x[0], S.ix);
+          if (j && j.by) continue; // needs Discogs to confirm it
           if (j && j.tier === 'have') delete s.it[id];
           else if (j && WEIGHT[j.tier] >= (WEIGHT[x[1]] || 0)) s.it[id] = [x[0], j.tier, x[2], x[3], x[4] || now];
           else if (!j && (x[1] === 'want' || x[1] === 'artist')) delete s.it[id];
@@ -1758,8 +1820,15 @@
    * ------------------------------------------------------------------ */
 
   function verdict(it) {
-    const j = judge(it.title, S.ix);
+    let j = judge(it.title, S.ix);
     const k = judgeLookup(it.look, S.taste);
+    it.maybe = false;
+    if (j && j.by) {
+      // Same name is not enough: "Goldie" can also be a word in the title, or somebody else
+      const same = it.q ? sameArtist(j.by, it.look, S.taste) : j.by.sure || j.by.first;
+      it.maybe = same === undefined;
+      if (!same) j = null;
+    }
     // Discogs sometimes knows the exact record where we only saw the artist or label
     if (j && k && (j.tier === 'artist' || j.tier === 'label') && (k.tier === 'want' || k.tier === 'have')) return k;
     if (j && j.tier === 'label' && it.look && !it.look.half) {
@@ -1772,8 +1841,8 @@
 
   // Straight to the record's page, or to the search results if we don't know it yet
   function discogsLink(it) {
-    if (it.look && it.look.u && !it.look.half) return { href: `https://www.discogs.com${it.look.u}`, exact: true };
     if (it.hit && it.hit.id) return { href: `https://www.discogs.com/release/${it.hit.id}`, exact: true };
+    if (it.look && it.look.u && !it.look.half) return { href: `https://www.discogs.com${it.look.u}`, exact: true };
     if (!it.q) return null;
     return { href: `https://www.discogs.com/search/?type=release&q=${encodeURIComponent(it.q)}`, exact: false };
   }
@@ -1789,7 +1858,7 @@
   }
 
   // New discoveries first, matches you can already see come after
-  const turn = (it) => (!it.hit || it.hit.tier === 'label' ? 0 : 1);
+  const turn = (it) => (it.maybe ? -1 : !it.hit || it.hit.tier === 'label' ? 0 : 1);
 
   // Which titles are left to check on Discogs? The ones that surely are records go first
   function todo() {
@@ -1799,10 +1868,10 @@
     for (const it of S.items.values()) {
       if (it.music) music++;
       // Matches without an exact record too, so they get a direct Discogs link
-      if (it.q && it.look === undefined && !it.sold && !(it.hit && it.hit.id)) open.push(it);
+      if (it.q && it.look === undefined && !it.sold && (!(it.hit && it.hit.id) || (isTip(it) && !titleFormat(it.title)))) open.push(it);
     }
     const shop = inMusic() || music >= S.items.size * 0.3; // is this page mostly music?
-    return open.filter((it) => it.music || it.hit || shop)
+    return open.filter((it) => it.music || it.hit || it.maybe || shop)
       .sort((a, b) => turn(a) - turn(b) || (b.music > 0) - (a.music > 0) || a.order - b.order);
   }
 
@@ -1873,7 +1942,7 @@
             if (e.status === 401 || ++fails >= 4) { S.pause = true; say(e.message, true); break; }
           }
           S.look.m[it.q] = found;
-          if (++since % 15 === 0) GM.setValue('look2', S.look);
+          if (++since % 15 === 0) GM.setValue('look3', S.look);
         }
         if (old) {
           it.look = S.look.m[it.q];
@@ -1896,7 +1965,7 @@
       }
     } finally {
       S.running = false;
-      if (since) GM.setValue('look2', S.look);
+      if (since) GM.setValue('look3', S.look);
       status();
     }
   }
@@ -2152,6 +2221,23 @@
     if (changed || !S.drawn) { S.drawn = true; render(); track(); if (kind === 'catalog') saveBack(); digest(); } else paint();
   }
 
+  // Once: artists that older versions recognised by name alone go back in line, to be confirmed by Discogs
+  async function recheck() {
+    if (!S.data) return;
+    const now = Date.now();
+    await commit((db) => {
+      for (const [sid, s] of Object.entries(db)) {
+        for (const [id, x] of Object.entries(s.it)) {
+          if (x[1] !== 'artist' && x[1] !== 'label') continue;
+          S.back[id] = [x[0], x[3], sid, now];
+          delete s.it[id];
+        }
+      }
+    });
+    await GM.setValue('back', S.back);
+    await GM.setValue('checked', true);
+  }
+
   async function start() {
     const cfg = (await GM.getValue('cfg', {})) || {};
     S.cfg = { token: cfg.token || '', own: cfg.own || '', like: cfg.like || '', lang: cfg.lang || '', view: cfg.view || (cfg.token ? 'all' : 'simple') };
@@ -2159,7 +2245,7 @@
     const guess = [S.cfg.lang, document.documentElement.lang, navigator.language].map((x) => String(x || '').slice(0, 2).toLowerCase());
     lang = guess.find((x) => LANGS[x]) || 'en';
     S.data = (await GM.getValue('data4', null)) || null;
-    S.look = (await GM.getValue('look2', null)) || S.look;
+    S.look = (await GM.getValue('look3', null)) || S.look;
     S.sellers = (await GM.getValue('sellers', null)) || {};
     S.likes = (await GM.getValue('likes', null)) || {};
     S.names = (await GM.getValue('names', null)) || {};
@@ -2177,6 +2263,7 @@
     S.ix = buildIndex(S.data, S.cfg.own);
     S.taste = buildTaste(S.data, S.cfg.like);
     relabel();
+    if (Object.keys(S.sellers).length && !(await GM.getValue('checked', false))) await recheck();
     scan();
     render();
     digest();
