@@ -213,6 +213,12 @@ with sync_playwright() as p:
             for t in ('find', 'page', 'sellers'): tab(t); shot(f'12_{L}_{t}') if L != 'nl' else None
             pg.locator('.modes [data-m=likes]').click(); pg.wait_for_timeout(200); shot(f'12_{L}_likes')
             wide = pg.evaluate("(()=>{const r=document.querySelector('#sleeves-panel').shadowRoot;return [...r.querySelectorAll('.panel *')].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.className+':'+e.textContent.slice(0,30))})()"); check(L + ': text fits', not wide, wide)
+        lines = "[...document.querySelectorAll('[data-testid=grid-item]')].filter(x=>x.style.outline||x.style.opacity).length"
+        colored = pg.evaluate(lines); pg.get_by_label('Zet Sleeves uit').click(); pg.wait_for_timeout(400)
+        check('off: window gone, colours gone', colored > 0 and pg.evaluate(lines) == 0 and not pg.locator('.panel').is_visible() and 'staat uit' in txt('.pill'), (colored, txt('.pill'))); shot('12_off')
+        pg.goto("https://www.vinted.be/member/501"); pg.wait_for_timeout(1500); check('stays off on the next page, asks nothing', pg.evaluate(lines) == 0 and len(calls()) == 0 and 'staat uit' in txt('.pill'))
+        pg.locator('.pill').click(); pg.wait_for_timeout(900); check('on again', pg.locator('.panel').is_visible() and pg.evaluate(lines) > 0 and pg.locator('.row').count() > 0)
+        pg.goto("https://www.vinted.be/member/123-platenman"); pg.wait_for_timeout(1500)
         n = len(pg.evaluate("localStorage.gm_sellers")); pg.reload(); pg.wait_for_timeout(2500)
         check('no new Discogs requests after a reload', len(calls()) == 0, calls()); check('sellers kept', abs(len(pg.evaluate("localStorage.gm_sellers")) - n) < 400)
         pg.evaluate("history.pushState({},'','/settings')"); pg.wait_for_timeout(1000); check('hidden on other pages', pg.locator("#sleeves-panel").count() == 0)

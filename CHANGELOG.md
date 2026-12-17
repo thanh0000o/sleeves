@@ -1,6 +1,10 @@
 # Changes
 
-## 0.15, 17 December 2026
+## 0.16, 17 December 2026
+
+- A button to turn Sleeves off and on again.
+
+## 0.15
 
 - Finished searches have their own group, with the day they return and a button to put them back.
 - A progress bar under the search button.

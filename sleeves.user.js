@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Sleeves for Vinted
 // @namespace    thanh.sleeves
-// @version      0.15
+// @version      0.16
 // @description  Find the records you want on Vinted and the sellers who have most of them, based on your Discogs. Only reads what is already loaded on your screen.
 // @homepageURL  https://github.com/thanh0000o/sleeves
 // @updateURL    https://raw.githubusercontent.com/thanh0000o/sleeves/main/sleeves.user.js
@@ -202,6 +202,9 @@
     backin: ["terug over {0|dag|dagen}", "back in {0|day|days}", "zurück in {0|Tag|Tagen}", "revient dans {0|jour|jours}"],
     putback: ["Zet terug", "Put back", "Zurücksetzen", "Remettre"],
     allback: ["Zet alles terug", "Put all back", "Alle zurücksetzen", "Tout remettre"],
+    turnoff: ["Zet Sleeves uit", "Turn Sleeves off", "Sleeves ausschalten", "Désactiver Sleeves"],
+    isoff: ["Sleeves staat uit", "Sleeves is off", "Sleeves ist aus", "Sleeves est désactivé"],
+    turnon: ["Zet aan", "Turn on", "Einschalten", "Activer"],
   };
 
   // {0} becomes the value, {0|match|matches} becomes "1 match" or "5 matches"
@@ -513,7 +516,7 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.15 (personal use)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.16 (personal use)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -887,6 +890,8 @@
     :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     .pill { display: flex; align-items: center; gap: 10px; color: #fff; padding: 0 16px; height: 48px; border-radius: 4px; font-size: 15px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.25); background: var(--ink); }
     .pill b { background: #fff; color: var(--ink); border-radius: 12px; padding: 1px 9px; font-size: 14px; }
+    .pill.off { height: 40px; background: #fff; color: var(--mute); border: 1px solid #8f8e89; font-size: 13px; font-weight: 400; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+    .pill.off b { background: var(--ink); color: #fff; font-size: 13px; }
     .panel { width: 404px; height: min(700px, calc(100vh - 32px)); display: flex; flex-direction: column; background: #fff; border: 1px solid var(--ink); border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.28); overflow: hidden; }
     .head { display: flex; align-items: center; padding-left: 16px; flex: none; background: var(--ink); color: #fff; }
     .head strong { flex: 1; font-size: 17px; font-weight: 700; }
@@ -1085,6 +1090,7 @@
     cog: 'M12 5.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM12 9.8a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4zM12 5.5V2.5M12 21.5v-3M5.5 12h-3M21.5 12h-3M7.4 7.4L5.3 5.3M18.7 18.7l-2.1-2.1M7.4 16.6l-2.1 2.1M18.7 5.3l-2.1 2.1',
     redo: 'M20 11.5a8 8 0 1 0-2.4 6.2M20 5v6.5h-6.5',
     back: 'M19 12H5M11 6l-6 6l6 6',
+    power: 'M12 3.5v8M7.2 6.8a7.5 7.5 0 1 0 9.6 0',
     find: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM15.5 15.5L20.5 20.5',
   };
   function icon(name) {
@@ -1103,7 +1109,7 @@
     cfg: { token: '', own: '', like: '' }, data: null, ix: buildIndex(null, ''), taste: null, busy: false, limit: 60,
     look: { at: Date.now(), m: {} }, pause: false, running: false, edit: false, down: false, late: false,
     sellers: {}, hide: {}, done: {}, back: {}, sent: new Map(), wide: new Set(), all: false, sure: false,
-    likes: {}, names: {}, deals: {}, mode: 'you', drawn: false, bundle: false, list: 'want', ask: '', many: 12,
+    likes: {}, names: {}, deals: {}, mode: 'you', drawn: false, bundle: false, off: false, list: 'want', ask: '', many: 12,
   };
 
   const host = el('div', { id: 'sleeves-panel' });
@@ -1157,7 +1163,7 @@
     return { box: el('div', {}, el('div', { class: 'addrow' }, input, plus), list), draw, read };
   }
 
-  ui.pill = el('button', { class: 'pill', type: 'button', onclick: () => setOpen(true) });
+  ui.pill = el('button', { class: 'pill', type: 'button', onclick: () => (S.off ? power(true) : setOpen(true)) });
 
   // Tab 1: work through your wantlist
   ui.ask = el('input', {
@@ -1231,12 +1237,13 @@
   ui.gear = el('button', { class: 'gear', type: 'button', onclick: () => { S.settings = !S.settings; layout(); render(); } });
   ui.title = el('strong');
   ui.redo = el('button', { class: 'redo', type: 'button', onclick: () => refresh() }, icon('redo'));
+  ui.power = el('button', { type: 'button', onclick: () => power(false) }, icon('power'));
   ui.fold = el('button', { class: 'fold', type: 'button', textContent: '✕', onclick: () => setOpen(false) });
   ui.tabs = el('div', { class: 'tabs', role: 'tablist' }, ...['page', 'find', 'sellers'].map((k) => el('button', {
     type: 'button', role: 'tab', 'data-t': k, onclick: () => setTab(k),
   })));
   ui.panel = el('section', { class: 'panel', 'aria-label': 'Sleeves' },
-    el('div', { class: 'head' }, ui.title, ui.redo, ui.gear, ui.fold),
+    el('div', { class: 'head' }, ui.title, ui.power, ui.redo, ui.gear, ui.fold),
     ui.tabs, ui.find, ui.page, ui.sellers, ui.set, ui.scan, ui.foot);
   ui.wrap = el('div', { class: 'wrap' }, ui.pill, ui.panel);
   root.append(ui.wrap);
@@ -1269,6 +1276,9 @@
     ui.fold.setAttribute('aria-label', tr('fold'));
     ui.redo.setAttribute('aria-label', tr('refresh'));
     ui.redo.title = tr('refresh');
+    ui.power.setAttribute('aria-label', tr('turnoff'));
+    ui.power.title = tr('turnoff');
+    ui.fold.title = tr('fold');
     host.setAttribute('lang', lang);
     layout();
   }
@@ -1280,6 +1290,22 @@
     ui.msg.textContent = '';
     relabel();
     rejudge();
+  }
+
+  // Off means off: nothing is read, coloured or asked until you turn it on again
+  function power(on, keep) {
+    S.off = !on;
+    if (!keep) GM.setValue('off', S.off);
+    if (S.off) {
+      for (const it of S.items.values()) Object.assign(it.card.style, { outline: '', outlineOffset: '', opacity: '' });
+      S.items.clear();
+      S.sent.clear();
+    } else S.open = true;
+    S.key = null;
+    layout();
+    scan();
+    layout();
+    if (on) { S.open = true; layout(); render(); digest(); }
   }
 
   function setOpen(v) { S.open = v; if (S.page !== 'item' && S.page !== 'home') GM.setValue('open', v); layout(); render(); }
@@ -1313,15 +1339,17 @@
 
   function layout() {
     ui.wrap.className = S.bundle ? 'wrap up' : 'wrap'; // stay clear of Vinted's own bar on the bundle page
-    ui.panel.hidden = !S.open;
-    ui.pill.hidden = S.open;
+    ui.panel.hidden = S.off || !S.open;
+    ui.pill.hidden = !S.off && S.open;
+    ui.pill.className = S.off ? 'pill off' : 'pill';
+    if (S.off) ui.pill.replaceChildren(tr('isoff'), el('b', { textContent: tr('turnon') }));
     ui.set.hidden = !S.settings;
     for (const k of ['find', 'page', 'sellers']) ui[k].hidden = S.settings || S.tab !== k;
     for (const b of ui.tabs.children) b.setAttribute('aria-selected', String(!S.settings && b.getAttribute('data-t') === S.tab));
     // Settings is a screen of its own, with one way back
     ui.title.textContent = S.settings ? tr('settings') : 'Sleeves';
     ui.gear.replaceChildren(icon(S.settings ? 'back' : 'cog'), tr(S.settings ? 'back' : 'settings'));
-    ui.redo.hidden = S.settings;
+    ui.redo.hidden = ui.power.hidden = S.settings;
     ui.tabs.hidden = S.settings || simple();
     for (const b of ui.views.children) b.setAttribute('aria-checked', String((b.getAttribute('data-v') === 'all') === !simple()));
   }
@@ -1368,6 +1396,7 @@
 
   function render() {
     if (S.down) { S.late = true; return; } // don't refresh during a click
+    if (S.off) return;
     const n = { want: 0, artist: 0, label: 0, taste: 0, have: 0, like: 0 };
     for (const it of S.items.values()) {
       if (it.sold) continue;
@@ -1861,7 +1890,7 @@
 
   function trackNow() {
     clearTimeout(trackTimer);
-    if (simple()) return; // nothing to remember when you only search
+    if (S.off || simple()) return; // nothing to remember when you only search
     trackLikes();
     if (!S.data && S.cfg.token) return; // Discogs is still loading, so we can't tell yet
     const now = Date.now();
@@ -2021,12 +2050,12 @@
   }
 
   async function digest() {
-    if (S.running) return;
+    if (S.running || S.off) return;
     S.running = true;
     let since = 0;
     let fails = 0;
     try {
-      while (!S.pause && !S.busy && S.data) {
+      while (!S.off && !S.pause && !S.busy && S.data) {
         if (document.hidden) { await sleep(2000); continue; }
         let it = todo()[0];
         let old = null;
@@ -2259,6 +2288,10 @@
 
   function scan() {
     const kind = pageKind();
+    if (S.off) {
+      if (!kind) host.remove(); else if (!host.isConnected) document.body.append(host);
+      return;
+    }
     const url = new URL(location.href);
     for (const k of ['search_id', 'time']) url.searchParams.delete(k); // Vinted adds these later, it is still the same search
     const key = kind === 'member' ? `m${memberId()}${onBundle() ? 'b' : ''}` : kind === 'catalog' || kind === 'item' ? url.pathname + url.search : kind;
@@ -2357,6 +2390,7 @@
     S.deals = (await GM.getValue('deals', null)) || {};
     S.mode = (await GM.getValue('mode', null)) || 'you';
     S.list = { want: 1, new: 1, have: 1, label: 1, style: 1 }[await GM.getValue('list', null)] ? await GM.getValue('list', null) : 'want';
+    S.off = !!(await GM.getValue('off', false));
     S.hide = (await GM.getValue('hide', null)) || {};
     S.done = (await GM.getValue('done', null)) || {};
     S.back = (await GM.getValue('back', null)) || {};
@@ -2378,12 +2412,14 @@
       .observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
     let path = location.href;
     setInterval(() => { if (location.href !== path) { path = location.href; scan(); } }, 700);
-    setInterval(() => { if (S.page && !document.hidden) fresh(); }, 10 * 60 * 1000);
+    setInterval(() => { if (S.page && !S.off && !document.hidden) fresh(); }, 10 * 60 * 1000);
     // The back button can bring a page back from memory, then we read it again
-    window.addEventListener('pageshow', (e) => { if (e.persisted) refresh(); });
+    window.addEventListener('pageshow', (e) => { if (e.persisted && !S.off) refresh(); });
     // Coming back from another tab: show what was found there
     document.addEventListener('visibilitychange', async () => {
       if (document.hidden) return;
+      const off = !!(await GM.getValue('off', false));
+      if (off !== S.off) power(!off, true); // switched in another tab
       S.sellers = (await GM.getValue('sellers', null)) || S.sellers;
       S.likes = (await GM.getValue('likes', null)) || S.likes;
       S.names = { ...((await GM.getValue('names', null)) || {}), ...S.names };
