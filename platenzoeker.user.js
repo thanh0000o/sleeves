@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Platenzoeker voor Vinted
 // @namespace    thanh.platenzoeker
-// @version      0.7
+// @version      0.8
 // @description  Zoek in de kast van een Vinted-verkoper en zie wat bij je Discogs past. Leest alleen wat al op je scherm geladen is.
 // @match        https://www.vinted.be/*
 // @match        https://www.vinted.nl/*
@@ -25,6 +25,90 @@
 
 (function () {
   'use strict';
+
+  /* ------------------------------------------------------------------ *
+   * 0. Talen
+   * ------------------------------------------------------------------ */
+
+  const LANGS = { nl: 'Nederlands', en: 'English', de: 'Deutsch', fr: 'Français' };
+  let lang = 'nl';
+  const TEXT = { // nl, en, de, fr
+    about: ["Jouw smaak volgens Discogs", "Your taste according to Discogs", "Dein Geschmack laut Discogs", "Tes goûts selon Discogs"],
+    drop: ["{0} verwijderen", "Remove {0}", "{0} entfernen", "Supprimer {0}"],
+    add: ["Voeg toe", "Add", "Hinzufügen", "Ajouter"],
+    likeph: ["Bijvoorbeeld Breakcore", "For example Breakcore", "Zum Beispiel Breakcore", "Par exemple Breakcore"],
+    ownph: ["Bijvoorbeeld Omni Trio", "For example Omni Trio", "Zum Beispiel Omni Trio", "Par exemple Omni Trio"],
+    change: ["Wijzigen", "Change", "Ändern", "Modifier"],
+    linked2: ["{0} op je wantlist, {1} in je collectie", "{0} in your wantlist, {1} in your collection", "{0} auf der Wantlist, {1} in der Sammlung", "{0} dans la wantlist, {1} dans la collection"],
+    linked: ["Verbonden als {0}", "Connected as {0}", "Verbunden als {0}", "Connecté : {0}"],
+    connect: ["Verbinden", "Connect", "Verbinden", "Connecter"],
+    search: ["Zoek in deze kast", "Search this closet", "Hier suchen", "Chercher ici"],
+    prev: ["Vorige treffer", "Previous match", "Vorheriger Treffer", "Résultat précédent"],
+    next: ["Volgende treffer", "Next match", "Nächster Treffer", "Résultat suivant"],
+    settings: ["Instellen", "Settings", "Einstellungen", "Réglages"],
+    back: ["Terug", "Back", "Zurück", "Retour"],
+    fold: ["Inklappen", "Minimise", "Minimieren", "Réduire"],
+    lang: ["Taal", "Language", "Sprache", "Langue"],
+    token: ["Plak hier je token", "Paste your token here", "Token hier einfügen", "Colle ton jeton ici"],
+    tok1: ["Nog geen token? ", "No token yet? ", "Noch kein Token? ", "Pas encore de jeton ? "],
+    tok2: ["Maak er een op Discogs", "Create one on Discogs", "Auf Discogs erstellen", "Crée-le sur Discogs"],
+    tok3: [" met \"Generate new token\". Het gaat alleen naar Discogs.", " with \"Generate new token\". It is only sent to Discogs.", " mit \"Generate new token\". Er geht nur an Discogs.", " avec \"Generate new token\". Il n'est envoyé qu'à Discogs."],
+    like: ["Stijlen", "Styles", "Stile", "Styles"],
+    like2: ["Krijgen voorrang in je tips", "Get priority in your tips", "Haben Vorrang bei deinen Tipps", "Prioritaires dans tes suggestions"],
+    own: ["Trefwoorden", "Keywords", "Suchbegriffe", "Mots-clés"],
+    own2: ["Artiesten of platen die altijd bovenaan komen", "Artists or records that always come first", "Künstler oder Platten, die immer oben stehen", "Artistes ou disques toujours affichés en premier"],
+    t_want: ["Gezocht", "Wanted", "Gesucht", "Recherché"],
+    t_artist: ["Artiest", "Artist", "Künstler", "Artiste"],
+    t_label: ["Label", "Label", "Label", "Label"],
+    t_taste: ["Jouw smaak", "Your taste", "Dein Geschmack", "Tes goûts"],
+    t_have: ["Heb je al", "Already yours", "Hast du schon", "Déjà à toi"],
+    count_hits: ["{0|treffer|treffers} in {1} geladen spullen", "{0|match|matches} in {1} loaded items", "{0|Treffer|Treffer} in {1} geladenen Artikeln", "{0|résultat|résultats} sur {1} articles chargés"],
+    scroll: ["Scroll eerst helemaal naar beneden op de pagina: {0} van {1} geladen.", "First scroll all the way down the page: {0} of {1} loaded.", "Scrolle zuerst ganz nach unten: {0} von {1} geladen.", "Fais d'abord défiler la page jusqu'en bas : {0} sur {1} chargés."],
+    scroll0: ["Scroll eerst helemaal naar beneden op de pagina: {0} geladen.", "First scroll all the way down the page: {0} loaded.", "Scrolle zuerst ganz nach unten: {0} geladen.", "Fais d'abord défiler la page jusqu'en bas : {0} chargés."],
+    all: ["Alles geladen: {0} spullen.", "Everything loaded: {0} items.", "Alles geladen: {0} Artikel.", "Tout est chargé : {0} articles."],
+    more: ["Toon er nog {0}", "Show {0} more", "{0} weitere zeigen", "En afficher {0} de plus"],
+    none_found: ["Nog niets gevonden in wat nu geladen is.", "Nothing found yet in what is loaded.", "In den geladenen Artikeln noch nichts gefunden.", "Rien trouvé pour l'instant dans ce qui est chargé."],
+    none_tips: ["Nog geen tips in wat nu geladen is.", "No tips yet in what is loaded.", "In den geladenen Artikeln noch keine Tipps.", "Pas encore de suggestions dans ce qui est chargé."],
+    hello: ["Typ hierboven een naam. Wil je ook tips? Zet bij Instellen je token van Discogs.", "Type a name above. Want tips too? Add your Discogs token in Settings.", "Tippe oben einen Namen ein. Auch Tipps? Trage in den Einstellungen deinen Discogs-Token ein.", "Tape un nom ci-dessus. Tu veux aussi des suggestions ? Ajoute ton jeton Discogs dans les réglages."],
+    find_dc: ["Zoek op Discogs", "Search Discogs", "Auf Discogs suchen", "Chercher sur Discogs"],
+    a_open: ["Open {0} op Vinted", "Open {0} on Vinted", "{0} auf Vinted öffnen", "Ouvrir {0} sur Vinted"],
+    a_view: ["Bekijk {0} op Discogs", "View {0} on Discogs", "{0} auf Discogs ansehen", "Voir {0} sur Discogs"],
+    a_find: ["Zoek {0} op Discogs", "Search for {0} on Discogs", "{0} auf Discogs suchen", "Chercher {0} sur Discogs"],
+    styles: ["Jouw stijlen", "Your styles", "Deine Stile", "Tes styles"],
+    labels: ["Jouw labels", "Your labels", "Deine Labels", "Tes labels"],
+    nothing: ["nog geen", "none yet", "noch keine", "aucun pour l'instant"],
+    foot: ["{0} op je wantlist, {1} in je collectie ({2}). ", "{0} in your wantlist, {1} in your collection ({2}). ", "{0} auf deiner Wantlist, {1} in deiner Sammlung ({2}). ", "{0} dans ta wantlist, {1} dans ta collection ({2}). "],
+    paused: ["Gepauzeerd, nog {0|titel|titels} na te kijken.", "Paused, {0|title|titles} left to check.", "Pausiert, noch {0|Titel|Titel} zu prüfen.", "En pause, encore {0|titre|titres} à vérifier."],
+    busy: ["Discogs kijkt nog {0|titel|titels} na, ongeveer {1|minuut|minuten}.", "Checking {0|more title|more titles} on Discogs, about {1|minute|minutes}.", "Discogs prüft noch {0|Titel|Titel}, etwa {1|Minute|Minuten}.", "Encore {0|titre|titres} à vérifier sur Discogs, environ {1|minute|minutes}."],
+    resume: ["Verder", "Resume", "Weiter", "Reprendre"],
+    pause: ["Pauze", "Pause", "Pause", "Pause"],
+    empty: ["Gelukt, {0}, maar je wantlist en collectie zijn nog leeg. Voeg er platen aan toe voor tips.", "It worked, {0}, but your wantlist and collection are still empty. Add records to get tips.", "Geklappt, {0}, aber deine Wantlist und Sammlung sind noch leer. Füge Platten hinzu, um Tipps zu bekommen.", "C'est bon, {0}, mais ta wantlist et ta collection sont encore vides. Ajoute des disques pour avoir des suggestions."],
+    of: ["{0}: {1} van {2}", "{0}: {1} of {2}", "{0}: {1} von {2}", "{0} : {1} sur {2}"],
+    coll: ["Collectie", "Collection", "Sammlung", "Collection"],
+    e_off: ["Discogs is niet bereikbaar.", "Discogs can't be reached.", "Discogs ist nicht erreichbar.", "Discogs est injoignable."],
+    e_slow: ["Discogs antwoordt niet.", "Discogs isn't responding.", "Discogs antwortet nicht.", "Discogs ne répond pas."],
+    e_code: ["Discogs gaf fout {0}.", "Discogs returned error {0}.", "Discogs meldet Fehler {0}.", "Discogs a renvoyé l'erreur {0}."],
+    e_wait: ["Discogs vraagt om even te wachten. Probeer het over een paar minuten opnieuw.", "Discogs asks us to wait. Try again in a few minutes.", "Discogs bittet um etwas Geduld. Versuch es in ein paar Minuten noch einmal.", "Discogs demande de patienter. Réessaie dans quelques minutes."],
+    e_token: ["Discogs aanvaardt dit token niet. Kijk of je het helemaal gekopieerd hebt.", "Discogs doesn't accept this token. Check that you copied all of it.", "Discogs akzeptiert diesen Token nicht. Prüfe, ob du ihn vollständig kopiert hast.", "Discogs refuse ce jeton. Vérifie que tu l'as copié en entier."],
+    w_own: ["Op je eigen lijst: {0}", "On your own list: {0}", "Auf deiner eigenen Liste: {0}", "Dans ta propre liste : {0}"],
+    w_want: ["Op je wantlist: {0}", "In your wantlist: {0}", "Auf deiner Wantlist: {0}", "Dans ta wantlist : {0}"],
+    w_have: ["Je hebt al: {0}", "You already have: {0}", "Du hast schon: {0}", "Tu as déjà : {0}"],
+    from_have: ["Van {0} heb je: {1}.", "You have from {0}: {1}.", "Von {0} hast du: {1}.", "De {0}, tu as : {1}."],
+    from_want: ["Van {0} zoek je: {1}.", "You want from {0}: {1}.", "Von {0} suchst du: {1}.", "De {0}, tu cherches : {1}."],
+    plus: ["{0} en nog {1}", "{0} and {1} more", "{0} und {1} weitere", "{0} et {1} de plus"],
+    also_on: ["{0} bracht ook iets uit op {1}, een label dat je vaak hebt.", "{0} also released on {1}, a label you often buy.", "{0} hat auch auf {1} veröffentlicht, einem Label, das du oft hast.", "{0} est aussi sorti sur {1}, un label que tu as souvent."],
+    on_label: ["Label {0}, daar heb je vaker platen van.", "Label {0}, which you often buy.", "Label {0}, davon hast du öfter Platten.", "Label {0}, que tu as souvent."],
+    fit2: ["Past heel goed bij jouw stijlen: {0}", "Fits your styles very well: {0}", "Passt sehr gut zu deinen Stilen: {0}", "Correspond très bien à tes styles : {0}"],
+    fit1: ["Past goed bij jouw stijlen: {0}", "Fits your styles: {0}", "Passt gut zu deinen Stilen: {0}", "Correspond à tes styles : {0}"],
+    based: [" (afgaand op andere platen van {0})", " (based on other records by {0})", " (nach anderen Platten von {0})", " (d'après d'autres disques de {0})"],
+  };
+
+  // {0} wordt de waarde, {0|treffer|treffers} wordt "1 treffer" of "5 treffers"
+  function tr(key, ...v) {
+    const t = TEXT[key][Object.keys(LANGS).indexOf(lang)];
+    return t.replace(/\{(\d)(?:\|([^|}]*)\|([^}]*))?\}/g, (m, i, one, many) => (one === undefined ? v[i] : `${v[i]} ${v[i] === 1 ? one : many}`));
+  }
+  const listed = (names, n) => (n > names.length ? tr('plus', names.join('; '), n - names.length) : names.join('; '));
 
   /* ------------------------------------------------------------------ *
    * 1. Tekst vergelijkbaar maken
@@ -234,7 +318,7 @@
     let best = null;
     const offer = (tier, why, id) => { if (!best || RANK[tier] < RANK[best.tier]) best = { tier, why, id }; };
 
-    for (const o of ix.own) if (o.tk.every((t) => tkSet.has(t))) offer('want', `op je eigen lijst: ${o.line}`);
+    for (const o of ix.own) if (o.tk.every((t) => tkSet.has(t))) offer('want', tr('w_own', o.line));
     if (clothes) return best;
 
     let artistHit = null;
@@ -246,9 +330,9 @@
         if (parts.names && !parts.names.has(a.tk.join(' '))) continue;
         const rest = tk.slice(0, i).concat(tk.slice(i + a.tk.length));
         const w = a.want.find((r) => titleMatches(r, rest, a.tk));
-        if (w) { offer('want', `wantlist: ${a.name}, ${w.title}`, w.id); continue; }
+        if (w) { offer('want', tr('w_want', `${a.name} - ${w.title}`), w.id); continue; }
         const h = a.have.find((r) => titleMatches(r, rest, a.tk));
-        if (h) { owned = owned || { tier: 'have', why: `je hebt al: ${a.name}, ${h.title}`, id: h.id }; continue; }
+        if (h) { owned = owned || { tier: 'have', why: tr('w_have', `${a.name} - ${h.title}`), id: h.id }; continue; }
 
         if (a.tk.length === 1) {
           const weak = a.tk[0].length <= 2 || COMMON.has(a.tk[0]) || NOISE.has(a.tk[0]);
@@ -265,8 +349,8 @@
         // Verzamelaars: bijna alle woorden moeten kloppen, en niet de naam van een andere artiest zijn
         const where = parts.dash && !parts.various ? restTk : tkSet;
         if (c.sig.filter((t) => where.has(t)).length / c.sig.length < (c.sig.length <= 3 || where === restTk ? 1 : 0.75)) continue;
-        if (c.kind === 'want') offer('want', `wantlist: ${c.title}`, c.id);
-        else owned = owned || { tier: 'have', why: `je hebt al: ${c.title}`, id: c.id };
+        if (c.kind === 'want') offer('want', tr('w_want', c.title), c.id);
+        else owned = owned || { tier: 'have', why: tr('w_have', c.title), id: c.id };
       }
     }
     if (best) return best;
@@ -274,12 +358,12 @@
 
     if (artistHit) {
       const a = artistHit;
-      if (a.have.length) offer('artist', `Van ${a.name} heb je: ${a.have.slice(0, 3).map((x) => x.title).join('; ')}${a.have.length > 3 ? ` en nog ${a.have.length - 3}` : ''}`);
-      else if (a.want.length) offer('artist', `Van ${a.name} zoek je: ${a.want.slice(0, 3).map((x) => x.title).join('; ')}${a.want.length > 3 ? ` en nog ${a.want.length - 3}` : ''}`);
-      else offer('label', `${a.name} bracht ook iets uit op ${a.viaLabel}`);
+      if (a.have.length) offer('artist', tr('from_have', a.name, listed(a.have.slice(0, 3).map((x) => x.title), a.have.length)));
+      else if (a.want.length) offer('artist', tr('from_want', a.name, listed(a.want.slice(0, 3).map((x) => x.title), a.want.length)));
+      else offer('label', tr('also_on', a.name, a.viaLabel));
     }
     if (!best) {
-      for (const l of ix.labels) if (findSeq(tk, l.tk) !== -1) { offer('label', `label ${l.name}`); break; }
+      for (const l of ix.labels) if (findSeq(tk, l.tk) !== -1) { offer('label', tr('on_label', l.name)); break; }
     }
     return best;
   }
@@ -295,15 +379,15 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Platenzoeker/0.7 (persoonlijk gebruik)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Platenzoeker/0.8 (persoonlijk gebruik)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
         onload: (r) => resolve(r),
-        onerror: () => reject(new Error('Discogs is niet bereikbaar.')),
-        ontimeout: () => reject(new Error('Discogs antwoordt niet.')),
+        onerror: () => reject(new Error(tr('e_off'))),
+        ontimeout: () => reject(new Error(tr('e_slow'))),
       });
-      if (p && typeof p.catch === 'function') p.catch(() => reject(new Error('Discogs is niet bereikbaar.')));
+      if (p && typeof p.catch === 'function') p.catch(() => reject(new Error(tr('e_off'))));
     });
   }
 
@@ -316,11 +400,11 @@
       const r = await rawGet(API + path, token);
       if (r.status === 429) { await sleep(30000); continue; }
       if (r.status >= 200 && r.status < 300) return JSON.parse(r.responseText);
-      const e = new Error(`Discogs gaf fout ${r.status}.`);
+      const e = new Error(tr('e_code', r.status));
       e.status = r.status;
       throw e;
     }
-    throw new Error('Discogs vraagt om even te wachten. Probeer het over een paar minuten opnieuw.');
+    throw new Error(tr('e_wait'));
   }
 
   const slim = (r) => {
@@ -342,7 +426,7 @@
       const d = await get(`${path}?per_page=100&page=${page}`, token);
       total = (d.pagination && d.pagination.pages) || 1;
       out.push(...(d[key] || []).map(slim));
-      say(`${out.length} van ${(d.pagination && d.pagination.items) || out.length}`);
+      say(out.length, (d.pagination && d.pagination.items) || out.length);
     }
     return out;
   }
@@ -423,8 +507,7 @@
 
   // "Van Moving Shadow heb je: Foul Play - Open Your Mind. Je zoekt: Omni Trio - ..."
   function labelInfo(l) {
-    const part = (names, n, lead) => (n ? `${lead}: ${names.join('; ')}${n > names.length ? ` en nog ${n - names.length}` : ''}.` : '');
-    return `Van ${l.name} ${[part(l.have || [], l.haveN, 'heb je'), part(l.want || [], l.wantN, l.haveN ? 'Je zoekt' : 'zoek je')].filter(Boolean).join(' ')}`;
+    return [l.haveN && tr('from_have', l.name, listed(l.have, l.haveN)), l.wantN && tr('from_want', l.name, listed(l.want, l.wantN))].filter(Boolean).join(' ');
   }
 
   async function fetchDiscogs(token, say) {
@@ -432,12 +515,12 @@
     try {
       user = (await get('/oauth/identity', token)).username;
     } catch (e) {
-      if (e.status === 401 || e.status === 403) throw new Error('Discogs aanvaardt dit token niet. Kijk of je het helemaal gekopieerd hebt.');
+      if (e.status === 401 || e.status === 403) throw new Error(tr('e_token'));
       throw e;
     }
     const u = encodeURIComponent(user);
-    const wants = await pages(`/users/${u}/wants`, 'wants', token, (n) => say(`Wantlist: ${n}`));
-    const coll = await pages(`/users/${u}/collection/folders/0/releases`, 'releases', token, (n) => say(`Collectie: ${n}`));
+    const wants = await pages(`/users/${u}/wants`, 'wants', token, (x, y) => say(tr('of', 'Wantlist', x, y)));
+    const coll = await pages(`/users/${u}/collection/folders/0/releases`, 'releases', token, (x, y) => say(tr('of', tr('coll'), x, y)));
     const taste = makeTaste(wants, coll);
 
     // Andere artiesten op de labels waar je het meest van hebt
@@ -445,7 +528,7 @@
     const top = taste.labels.filter((l) => l.id).slice(0, 12);
     for (let i = 0; i < top.length; i++) {
       const l = top[i];
-      say(`Labels: ${i + 1} van ${top.length} (${l.name})`);
+      say(`${tr('of', 'Labels', i + 1, top.length)} (${l.name})`);
       try {
         const names = new Set();
         let total = 1;
@@ -568,8 +651,8 @@
     if (!f || !taste) return null;
     const inList = (x) => x.id.has(f.id) || (f.m && x.m.has(f.m));
     if (!f.half) {
-      if (inList(taste.want)) return { tier: 'want', why: `wantlist: ${f.t}` };
-      if (inList(taste.have)) return { tier: 'have', why: `je hebt al: ${f.t}` };
+      if (inList(taste.want)) return { tier: 'want', why: tr('w_want', f.t) };
+      if (inList(taste.have)) return { tier: 'have', why: tr('w_have', f.t) };
     }
     const score = tasteScore(f.s, taste.styles) * (f.half ? 0.85 : 1);
     // Een bekend label telt alleen als de stijl ook klopt, anders tipt het alles van Columbia
@@ -581,7 +664,7 @@
     }
     if (score < 0.5) return null;
     const styles = f.s.filter((x) => (taste.styles.get(norm(x)) || 0) >= 0.3).sort((a, b) => taste.styles.get(norm(b)) - taste.styles.get(norm(a))).slice(0, 3).join(', ');
-    return { tier: 'taste', score, why: `${score >= 0.8 ? 'Past heel goed' : 'Past goed'} bij jouw stijlen: ${styles}${f.half ? ` (afgaand op andere platen van ${f.artist})` : ''}` };
+    return { tier: 'taste', score, why: tr(score >= 0.8 ? 'fit2' : 'fit1', styles) + (f.half ? tr('based', f.artist) : '') };
   }
 
   /* ------------------------------------------------------------------ *
@@ -632,11 +715,11 @@
    * ------------------------------------------------------------------ */
 
   const TIERS = {
-    want: { name: 'Gezocht', color: '#d62839' },
-    artist: { name: 'Artiest', color: '#1d5fd1' },
-    label: { name: 'Label', color: '#1f8a5b' },
-    taste: { name: 'Jouw smaak', color: '#7a3fc4' },
-    have: { name: 'Heb je al', color: '#8a8a86' },
+    want: { color: '#d62839' },
+    artist: { color: '#1d5fd1' },
+    label: { color: '#1f8a5b' },
+    taste: { color: '#7a3fc4' },
+    have: { color: '#8a8a86' },
   };
 
   const CSS = `
@@ -657,6 +740,10 @@
     input, textarea { font-size: 16px; padding: 9px 10px; border: 1px solid #8f8d86; border-radius: 4px; background: #fff; color: #1b1b1a; width: 100%; }
     .step { width: 42px; border: 1px solid #8f8d86 !important; border-radius: 4px; background: #fff !important; font-weight: 700; }
     .step:disabled { opacity: .4; cursor: default; }
+    .load { margin: 0 12px 8px; padding: 8px 10px; font-size: 13px; background: #fff0b8; border-left: 4px solid #d99a00; }
+    .load.full { background: #e4f3ea; border-color: #1f8a5b; }
+    .bar { height: 6px; margin-top: 6px; background: #fff; }
+    .bar i { display: block; height: 100%; background: #d99a00; }
     .count { padding: 0 12px 8px; font-size: 13px; color: #55534d; }
     .chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 12px 10px; border-bottom: 1px solid #d9d6cd; }
     .chip { min-height: 32px; padding: 0 7px; border: 1px solid #b9b6ad; border-radius: 4px; background: #fff; font-size: 13px; }
@@ -680,16 +767,39 @@
     .empty { padding: 18px 14px; color: #55534d; }
     .foot { padding: 8px 12px; font-size: 12px; color: #55534d; border-top: 1px solid #d9d6cd; }
     .foot a { color: #1d4fae; }
-    .set { padding: 14px; overflow-y: auto; }
-    .set label { display: block; font-weight: 600; margin: 0 0 4px; }
-    .set p { margin: 4px 0 14px; font-size: 12.5px; color: #55534d; }
+    .head button:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+    .set { overflow-y: auto; }
+    .set section { padding: 14px; border-bottom: 1px solid #e3e0d7; }
+    .set h3 { margin: 0; font-size: 14px; font-weight: 700; }
+    .set p { margin: 1px 0 8px; font-size: 13px; color: #55534d; }
     .set p a { color: #1d4fae; }
-    .set textarea { height: 110px; resize: vertical; }
-    .main { background: #1b1b1a !important; color: #fff !important; min-height: 44px; padding: 0 16px !important; border-radius: 4px; font-weight: 600; width: 100%; }
+    .set h3 + div { margin-top: 8px; }
+    .addrow { display: flex; gap: 6px; }
+    .addrow input { flex: 1; min-width: 0; }
+    .addrow + p { margin: 6px 0 0; }
+    .plus { width: 42px; border: 1px solid #8f8d86 !important; border-radius: 4px; background: #fff !important; font-size: 20px !important; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag { display: inline-flex; align-items: center; max-width: 100%; padding-left: 10px; background: #e9e6dc; border-radius: 4px; font-size: 13px; overflow-wrap: anywhere; }
+    .tag button { width: 32px; height: 32px; flex: none; color: #55534d; }
+    .tag button:hover { color: #b01526; }
+    .linked { display: flex; align-items: center; gap: 10px; }
+    .linked div { flex: 1; min-width: 0; }
+    .linked b, .linked span { display: block; overflow-wrap: anywhere; }
+    .linked b { font-weight: 400; }
+    .linked span { font-size: 13px; color: #55534d; }
+    .linked button { min-height: 36px; padding: 0 4px; color: #1d4fae; text-decoration: underline; }
+    .langs { display: flex; padding: 10px 14px 14px; gap: 4px; }
+    .langs button { flex: 1; min-height: 34px; font-size: 13px; border-radius: 4px; color: #55534d; }
+    .langs button:hover { background: #ece9e0; }
+    .langs button[aria-pressed="true"] { background: #1b1b1a; color: #fff; }
+    .main { background: #1b1b1a !important; color: #fff !important; min-height: 44px; padding: 0 16px !important; border-radius: 4px; font-weight: 600; white-space: nowrap; }
     .main:disabled { opacity: .6; cursor: default; }
-    .msg { margin-top: 10px; font-size: 13px; min-height: 20px; }
-    .mine b { display: block; margin: 14px 0 2px; }
-    .mine { font-size: 13px; }
+    .msg { margin-top: 8px; font-size: 13px; }
+    .msg:empty { display: none; }
+    .mine { font-size: 13px; border-bottom: 1px solid #e3e0d7; }
+    .mine summary { padding: 12px 14px; cursor: pointer; }
+    .mine div { padding: 0 14px 12px; }
+    .mine b { display: block; margin-top: 6px; }
     .msg.bad { color: #b01526; }
     [hidden] { display: none !important; }
     @media (max-width: 560px) {
@@ -712,9 +822,9 @@
   };
 
   const S = {
-    items: new Map(), member: '', query: '', filter: null, now: null, open: true, settings: false,
+    items: new Map(), total: 0, member: '', query: '', filter: null, now: null, open: true, settings: false,
     cfg: { token: '', own: '', like: '' }, data: null, ix: buildIndex(null, ''), taste: null, busy: false, limit: 60,
-    look: { at: Date.now(), m: {} }, pause: false, running: false, down: false, late: false,
+    look: { at: Date.now(), m: {} }, pause: false, running: false, edit: false, down: false, late: false,
   };
 
   const host = el('div', { id: 'platenzoeker' });
@@ -730,42 +840,129 @@
   for (const ev of ['keydown', 'keyup', 'keypress']) root.addEventListener(ev, (e) => e.stopPropagation());
 
   const ui = {};
+
+  // Lijstje met labels: typen, Enter, en wegklikken met het kruisje. Bewaart meteen
+  function tags(key, split, hint) {
+    const list = el('div', { class: 'tags' });
+    const input = el('input', {
+      type: 'text', id: `f_${key}`, autocomplete: 'off', spellcheck: false,
+      onkeydown: (e) => { if (e.key === 'Enter' || (e.key === ',' && key === 'like')) { e.preventDefault(); add(input.value); } },
+      onpaste: (e) => {
+        const t = e.clipboardData ? e.clipboardData.getData('text') : '';
+        if (split.test(t)) { e.preventDefault(); add(t); }
+      },
+    });
+    const plus = el('button', { class: 'plus', type: 'button', textContent: '+', onclick: () => { add(input.value); input.focus(); } });
+    const read = () => String(S.cfg[key] || '').split(split).map((x) => x.trim()).filter(Boolean);
+    const write = (a) => { S.cfg[key] = a.join(key === 'like' ? ', ' : '\n'); GM.setValue('cfg', S.cfg); draw(); rejudge(); };
+    const add = (text) => {
+      const now = read();
+      for (const x of String(text).split(split).map((y) => y.trim()).filter(Boolean)) {
+        if (!now.some((y) => norm(y) === norm(x))) now.push(x);
+      }
+      input.value = '';
+      write(now);
+    };
+    const draw = () => {
+      input.placeholder = tr(hint);
+      plus.setAttribute('aria-label', tr('add'));
+      const a = read();
+      list.hidden = !a.length;
+      list.replaceChildren(...a.map((x) => el('span', { class: 'tag' }, x,
+        el('button', { type: 'button', 'aria-label': tr('drop', x), textContent: '✕', onclick: () => write(read().filter((y) => y !== x)) }))));
+    };
+    return { box: el('div', {}, el('div', { class: 'addrow' }, input, plus), list), draw };
+  }
   ui.pill = el('button', { class: 'pill', type: 'button', onclick: () => setOpen(true) });
   ui.q = el('input', {
-    type: 'search', placeholder: 'Zoek in deze kast', 'aria-label': 'Zoek in deze kast', autocomplete: 'off',
+    type: 'search', autocomplete: 'off',
     oninput: () => { S.query = ui.q.value; S.now = null; S.limit = 60; render(); },
     onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); step(e.shiftKey ? -1 : 1); } },
   });
-  ui.prev = el('button', { class: 'step', type: 'button', 'aria-label': 'Vorige treffer', textContent: '↑', onclick: () => step(-1) });
-  ui.next = el('button', { class: 'step', type: 'button', 'aria-label': 'Volgende treffer', textContent: '↓', onclick: () => step(1) });
+  ui.prev = el('button', { class: 'step', type: 'button', textContent: '↑', onclick: () => step(-1) });
+  ui.next = el('button', { class: 'step', type: 'button', textContent: '↓', onclick: () => step(1) });
   ui.count = el('div', { class: 'count', role: 'status' });
+  ui.loadText = el('span');
+  ui.fill = el('i');
+  ui.bar = el('div', { class: 'bar' }, ui.fill);
+  ui.load = el('div', { class: 'load', role: 'status' }, ui.loadText, ui.bar);
   ui.chips = el('div', { class: 'chips' });
   ui.list = el('div', { class: 'list' });
   ui.foot = el('div', { class: 'foot' });
   ui.scan = el('div', { class: 'scan' });
-  ui.token = el('input', { type: 'password', id: 't', autocomplete: 'off' });
-  ui.own = el('textarea', { id: 'o', placeholder: 'Omni Trio\nFoul Play - Suspected', spellcheck: false });
-  ui.like = el('input', { type: 'text', id: 'l', placeholder: 'Breakbeat, Breakcore, Hardcore', spellcheck: false, autocomplete: 'off' });
-  ui.save = el('button', { class: 'main', type: 'button', textContent: 'Bewaren en Discogs ophalen', onclick: () => save() });
+  ui.token = el('input', { type: 'password', id: 't', autocomplete: 'off', onkeydown: (e) => { if (e.key === 'Enter') save(); } });
+  ui.own = tags('own', /[\n;]+/, 'ownph');
+  ui.like = tags('like', /[,\n;]+/, 'likeph');
+  ui.save = el('button', { class: 'main', type: 'button', onclick: () => save() });
   ui.msg = el('div', { class: 'msg', role: 'status' });
-  ui.mine = el('div', { class: 'mine' });
   const ext = (href, text) => el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: text });
 
+  // Vaste teksten onthouden, zodat ze mee veranderen met de taal
+  const fixed = [];
+  const say1 = (tag, key, props) => { const n = el(tag, props); fixed.push([n, key]); return n; };
+  ui.lang = el('div', { class: 'langs', role: 'group' }, ...Object.entries(LANGS).map(([k, n]) => el('button', {
+    type: 'button', lang: k, 'data-l': k, textContent: n, onclick: () => setLang(k),
+  })));
+  ui.mine = el('details', { class: 'mine' }, say1('summary', 'about'), el('div'));
+  ui.who = el('b');
+  ui.sums = el('span');
+  ui.linked = el('div', { class: 'linked' }, el('div', {}, ui.who, ui.sums),
+    say1('button', 'change', { type: 'button', onclick: () => { S.edit = true; account(); ui.token.focus(); } }));
+  ui.login = el('div', {}, el('div', { class: 'addrow' }, ui.token, ui.save),
+    el('p', {}, say1('span', 'tok1'), say1('a', 'tok2', { href: 'https://www.discogs.com/settings/developers', target: '_blank', rel: 'noopener noreferrer' }), say1('span', 'tok3')));
+  ui.fold = el('button', { type: 'button', textContent: '✕', onclick: () => setOpen(false) });
+
+  // Verbonden? Dan volstaat één regel, anders het veld voor je token
+  function account() {
+    const on = !!S.data && !S.edit;
+    ui.linked.hidden = !on;
+    ui.login.hidden = on;
+    if (!on) return;
+    ui.who.textContent = tr('linked', S.data.user);
+    ui.sums.textContent = tr('linked2', S.data.wants.length, S.data.coll.length);
+  }
+
+  function relabel() {
+    for (const [n, key] of fixed) n.textContent = tr(key);
+    for (const b of ui.lang.children) b.setAttribute('aria-pressed', String(b.getAttribute('data-l') === lang));
+    ui.lang.setAttribute('aria-label', tr('lang'));
+    ui.save.textContent = tr('connect');
+    ui.token.placeholder = tr('token');
+    ui.token.setAttribute('aria-label', tr('token'));
+    ui.own.draw();
+    ui.like.draw();
+    ui.q.placeholder = tr('search');
+    ui.q.setAttribute('aria-label', tr('search'));
+    ui.prev.setAttribute('aria-label', tr('prev'));
+    ui.next.setAttribute('aria-label', tr('next'));
+    ui.fold.setAttribute('aria-label', tr('fold'));
+    host.setAttribute('lang', lang);
+    layout();
+  }
+
+  function setLang(v) {
+    lang = LANGS[v] ? v : 'en';
+    S.cfg.lang = lang;
+    GM.setValue('cfg', S.cfg);
+    ui.msg.textContent = '';
+    relabel();
+    rejudge();
+  }
+
   ui.search = el('div', { style: 'display:contents' },
-    el('div', { class: 'search' }, ui.q, ui.prev, ui.next), ui.count, ui.chips, ui.scan, ui.list, ui.foot);
+    el('div', { class: 'search' }, ui.q, ui.prev, ui.next), ui.load, ui.count, ui.chips, ui.scan, ui.list, ui.foot);
   ui.set = el('div', { class: 'set' },
-    el('label', { htmlFor: 't', textContent: 'Je token van Discogs' }), ui.token,
-    el('p', {}, 'Open ', ext('https://www.discogs.com/settings/developers', 'Developers bij je instellingen op Discogs'),
-      ', klik op "Generate new token" en plak het hier. Het blijft in deze browser en gaat alleen naar Discogs.'),
-    el('label', { htmlFor: 'l', textContent: 'Stijlen die je altijd nice vindt' }), ui.like,
-    el('p', {}, 'Met komma\'s ertussen. Deze tellen het zwaarst, ook als je er nog weinig van hebt.'),
-    el('label', { htmlFor: 'o', textContent: 'Eigen zoeklijst' }), ui.own,
-    el('p', {}, 'Eén artiest of plaat per regel. Werkt ook zonder Discogs.'),
-    ui.save, ui.msg, ui.mine);
+    el('section', {},
+      el('h3', { textContent: 'Discogs' }),
+      ui.linked, ui.login, ui.msg),
+    el('section', {}, el('h3', {}, say1('label', 'own', { htmlFor: 'f_own' })), say1('p', 'own2'), ui.own.box),
+    el('section', {}, el('h3', {}, say1('label', 'like', { htmlFor: 'f_like' })), say1('p', 'like2'), ui.like.box),
+    ui.mine,
+    ui.lang);
   ui.gear = el('button', { type: 'button', onclick: () => { S.settings = !S.settings; layout(); } });
   ui.panel = el('section', { class: 'panel', 'aria-label': 'Platenzoeker' },
     el('div', { class: 'head' }, el('strong', { textContent: 'Platenzoeker' }), ui.gear,
-      el('button', { type: 'button', 'aria-label': 'Inklappen', textContent: '✕', onclick: () => setOpen(false) })),
+      ui.fold),
     ui.search, ui.set);
   root.append(el('div', { class: 'wrap' }, ui.pill, ui.panel));
 
@@ -776,7 +973,7 @@
     ui.pill.hidden = S.open;
     ui.search.style.display = S.settings ? 'none' : 'contents';
     ui.set.hidden = !S.settings;
-    ui.gear.textContent = S.settings ? 'Terug' : 'Instellen';
+    ui.gear.textContent = tr(S.settings ? 'back' : 'settings');
   }
 
   // Wat moet er nu in de lijst staan?
@@ -816,16 +1013,21 @@
     const tips = n.want + n.artist + n.label + n.taste;
 
     ui.pill.replaceChildren('Platenzoeker', ...(tips ? [el('b', { textContent: String(tips) })] : []));
-    ui.count.textContent = searching || S.filter
-      ? `${found.length} ${found.length === 1 ? 'treffer' : 'treffers'} in ${total} geladen spullen. Scroll verder om er meer te laden.`
-      : `${total} spullen geladen. Scroll verder om er meer te laden.`;
+    ui.count.textContent = searching || S.filter ? tr('count_hits', found.length, total) : '';
+    ui.count.hidden = !ui.count.textContent;
+    // Alleen wat geladen is, kunnen we doorzoeken: toon hoever je bent met scrollen
+    const full = S.total > 0 && total >= S.total;
+    ui.load.className = full ? 'load full' : 'load';
+    ui.loadText.textContent = full ? tr('all', total) : S.total ? tr('scroll', total, S.total) : tr('scroll0', total);
+    ui.bar.hidden = full || !S.total;
+    ui.fill.style.width = `${S.total ? Math.min(100, total / S.total * 100) : 0}%`;
     ui.prev.disabled = ui.next.disabled = !found.length;
 
     ui.chips.hidden = !S.data && !S.ix.own.length;
     ui.chips.replaceChildren(...Object.entries(TIERS).map(([k, t]) => el('button', {
       class: 'chip', type: 'button', 'aria-pressed': String(S.filter === k), style: `--c:${t.color}`,
       onclick: () => { S.filter = S.filter === k ? null : k; S.now = null; S.limit = 60; render(); },
-    }, el('i'), `${t.name} ${n[k]}`)));
+    }, el('i'), `${tr(`t_${k}`)} ${n[k]}`)));
 
     const rows = found.slice(0, S.limit).map((it) => {
       const tier = it.hit && TIERS[it.hit.tier];
@@ -837,33 +1039,36 @@
           it.hit ? el('span', { class: 'w y', textContent: it.hit.why }) : null),
         el('div', { class: 'side' },
           it.price ? el('b', { textContent: it.price }) : null,
-          el('a', { href: it.href, target: '_blank', rel: 'noopener', 'aria-label': `Open ${it.title} op Vinted`, textContent: 'Vinted' }),
-          dc ? el('a', { href: dc.href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${dc.exact ? 'Bekijk' : 'Zoek'} ${it.title} op Discogs`, textContent: dc.exact ? 'Discogs' : 'Zoek op Discogs' }) : null));
+          el('a', { href: it.href, target: '_blank', rel: 'noopener', 'aria-label': tr('a_open', it.title), textContent: 'Vinted' }),
+          dc ? el('a', { href: dc.href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': tr(dc.exact ? 'a_view' : 'a_find', it.title), textContent: dc.exact ? 'Discogs' : tr('find_dc') }) : null));
     });
     if (found.length > S.limit) {
-      rows.push(el('button', { class: 'empty', type: 'button', textContent: `Toon er nog ${found.length - S.limit}`, onclick: () => { S.limit += 200; render(); } }));
+      rows.push(el('button', { class: 'empty', type: 'button', textContent: tr('more', found.length - S.limit), onclick: () => { S.limit += 200; render(); } }));
     }
     if (!rows.length) {
       rows.push(el('div', { class: 'empty', textContent: searching || S.filter
-        ? 'Nog niets gevonden in wat nu geladen is.'
+        ? tr('none_found')
         : S.data || S.ix.own.length
-          ? 'Nog geen tips in wat nu geladen is.'
-          : 'Typ hierboven een naam. Wil je ook tips? Zet bij Instellen je token van Discogs.' }));
+          ? tr('none_tips')
+          : tr('hello') }));
     }
     const top = ui.list.scrollTop;
     ui.list.replaceChildren(...rows);
     ui.list.scrollTop = top;
 
     if (S.data) {
-      const when = new Date(S.data.at).toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
+      const when = new Date(S.data.at).toLocaleTimeString(lang === 'en' ? 'en-GB' : lang, { hour: '2-digit', minute: '2-digit' });
       const st = S.data.styles.slice(0, 4).map((x) => x[0]).join(', ');
-      ui.foot.replaceChildren(`${st ? `Jouw stijlen: ${st}. ` : ''}${S.data.wants.length} op je wantlist, ${S.data.coll.length} in je collectie (${when}). `,
+      ui.foot.replaceChildren(`${st ? `${tr('styles')}: ${st}. ` : ''}${tr('foot', S.data.wants.length, S.data.coll.length, when)}`,
         ext('https://www.discogs.com', 'Data provided by Discogs.'));
     }
-    ui.mine.replaceChildren(...(S.data ? [
-      el('b', { textContent: 'Jouw stijlen' }), S.data.styles.slice(0, 12).map((x) => x[0]).join(', ') || 'nog geen',
-      el('b', { textContent: 'Jouw labels' }), S.data.liked.slice(0, 25).map((l) => `${l.name} (${l.n})`).join(', ') || 'nog geen',
-    ] : []));
+    account();
+    ui.mine.hidden = !S.data || !S.data.styles.length;
+    if (!ui.mine.hidden) {
+      ui.mine.lastChild.replaceChildren(
+        el('b', { textContent: tr('styles') }), S.data.styles.slice(0, 12).map((x) => x[0]).join(', '),
+        el('b', { textContent: tr('labels') }), S.data.liked.slice(0, 25).map((l) => `${l.name} (${l.n})`).join(', ') || tr('nothing'));
+    }
     ui.foot.hidden = !S.data && !ui.foot.textContent;
     status();
     paint();
@@ -940,13 +1145,12 @@
     ui.scan.hidden = !left;
     if (!left) return;
     const min = Math.ceil(left * 1.6 / 60);
-    const text = S.pause ? `Gepauzeerd, nog ${left} titels na te kijken.`
-      : `Discogs kijkt nog ${left} ${left === 1 ? 'titel' : 'titels'} na, ongeveer ${min} ${min === 1 ? 'minuut' : 'minuten'}.`;
+    const text = S.pause ? tr('paused', left) : tr('busy', left, min);
     if (!ui.scan.firstChild) {
       ui.scan.append(el('span'), el('button', { type: 'button', onclick: () => { S.pause = !S.pause; status(); digest(); } }));
     }
     ui.scan.firstChild.textContent = text;
-    ui.scan.lastChild.textContent = S.pause ? 'Verder' : 'Pauze';
+    ui.scan.lastChild.textContent = tr(S.pause ? 'resume' : 'pause');
   }
 
   async function digest() {
@@ -1001,11 +1205,9 @@
       await GM.setValue('data4', d);
       S.busy = false;
       S.pause = false;
+      S.edit = false;
       rejudge();
-      const st = d.styles.slice(0, 5).map((x) => x[0]).join(', ');
-      say(d.wants.length + d.coll.length
-        ? `Klaar, ${d.user}: ${d.wants.length} op je wantlist en ${d.coll.length} in je collectie.${st ? ` Jouw stijlen: ${st}.` : ''}`
-        : `Gelukt, ${d.user}, maar je wantlist en collectie zijn nog leeg. Voeg er platen aan toe voor tips.`);
+      say(d.wants.length + d.coll.length ? '' : tr('empty', d.user));
     } catch (e) {
       say(e.message, true);
     } finally {
@@ -1016,11 +1218,12 @@
 
   async function save() {
     const token = ui.token.value.trim();
-    if (token !== S.cfg.token) { S.data = null; ui.foot.textContent = ''; await GM.setValue('data4', null); }
-    S.cfg = { token, own: ui.own.value, like: ui.like.value };
+    if (token && token !== S.cfg.token) { S.data = null; ui.foot.textContent = ''; await GM.setValue('data4', null); }
+    if (!token) { ui.token.focus(); return; }
+    S.cfg.token = token;
     await GM.setValue('cfg', S.cfg);
     rejudge();
-    if (token) await load(); else say('Je eigen zoeklijst is bewaard.');
+    await load();
   }
 
   root.addEventListener('pointerdown', () => { S.down = true; });
@@ -1043,6 +1246,15 @@
     if (!S.data) load();
   }
 
+  // Vinted zet het totaal als kop boven de spullen: "329 artikelen"
+  function readTotal() {
+    for (const h of document.querySelectorAll('h2, h3')) {
+      const m = h.textContent.match(/^\s*(\d[\d.,\s]*?)\s*\p{L}+\s*$/u);
+      if (m && !h.closest('[data-testid="grid-item"]')) return Number(m[1].replace(/\D/g, ''));
+    }
+    return 0;
+  }
+
   function scan() {
     const m = memberId();
     if (m !== S.member) {
@@ -1051,7 +1263,9 @@
     }
     if (!m) { host.remove(); return; }
     if (!host.isConnected) document.body.append(host);
-    let changed = false;
+    const total = readTotal();
+    let changed = total !== S.total;
+    S.total = total;
     for (const link of document.querySelectorAll('a[href*="/items/"]')) {
       const c = readCard(link);
       if (!c) continue;
@@ -1070,22 +1284,26 @@
       S.items.set(c.id, it);
       changed = true;
     }
-    if (changed || !ui.count.textContent) { render(); digest(); } else paint();
+    if (changed || !ui.loadText.textContent) { render(); digest(); } else paint();
   }
 
   async function start() {
     const cfg = (await GM.getValue('cfg', {})) || {};
-    S.cfg = { token: cfg.token || '', own: cfg.own || '', like: cfg.like || '' };
+    S.cfg = { token: cfg.token || '', own: cfg.own || '', like: cfg.like || '', lang: cfg.lang || '' };
+    // Eerst je eigen keuze, dan de taal van Vinted, dan die van je browser
+    const guess = [S.cfg.lang, document.documentElement.lang, navigator.language].map((x) => String(x || '').slice(0, 2).toLowerCase());
+    lang = guess.find((x) => LANGS[x]) || 'en';
+    S.cfg.lang = cfg.lang || '';
     S.data = (await GM.getValue('data4', null)) || null;
     S.look = (await GM.getValue('look2', null)) || S.look;
     const small = window.matchMedia('(max-width: 560px)').matches;
     S.open = (await GM.getValue('open', !small)) !== false;
     if (S.data && Date.now() - S.data.at > MAX_AGE) S.data = null;
     if (Date.now() - S.look.at > MAX_AGE) S.look = { at: Date.now(), m: {} };
-    ui.token.value = S.cfg.token; ui.own.value = S.cfg.own; ui.like.value = S.cfg.like;
+    ui.token.value = S.cfg.token;
     S.ix = buildIndex(S.data, S.cfg.own);
     S.taste = buildTaste(S.data, S.cfg.like);
-    layout();
+    relabel();
     scan();
     let t;
     new MutationObserver(() => { clearTimeout(t); t = setTimeout(scan, 200); })

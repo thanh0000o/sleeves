@@ -20,7 +20,7 @@ Bij elke plaat staan twee links: naar de advertentie op Vinted en naar de pagina
 2. In Chrome: klik rechts op het icoon, kies "Extensie beheren" en laat gebruikersscripts toe.
 3. Maak in Tampermonkey een nieuw script, wis wat er staat en plak de inhoud van `platenzoeker.user.js` erin. Bewaar met Ctrl+S.
 4. Maak op Discogs een token bij [Developers](https://www.discogs.com/settings/developers).
-5. Open een verkoper op Vinted, klik op "Instellen" en plak je token.
+5. Open een verkoper op Vinted, klik op "Instellen", plak je token en klik op "Verbinden".
 
 Iedereen gebruikt zijn eigen token. Zet een token nooit in deze repo en stuur het niet door: wie het heeft, kan bij je Discogs-gegevens.
 
@@ -30,7 +30,8 @@ Het script telt welke stijlen en labels je het meest hebt. Je sterren op Discogs
 
 ## Goed om te weten
 
-- Het script leest alleen wat al op je scherm geladen is. Scroll dus eerst naar beneden.
+- Scroll eerst helemaal naar beneden op de pagina van de verkoper. Het script leest alleen wat Vinted al geladen heeft, en toont hoever je bent.
+- Het venster bestaat in het Nederlands, Engels, Duits en Frans. Kies je taal bij "Instellen".
 - Het kijkt naar titels. Een "lot van 50 cd's" met de namen op de foto vindt het niet.
 - Vinted verbiedt in zijn voorwaarden externe software die het niet zelf toelaat. Dit script haalt zelf niets op bij Vinted, maar gebruik is op eigen risico.
 - Gegevens van Discogs worden na zes uur vernieuwd, zoals hun voorwaarden vragen. Data provided by Discogs.
