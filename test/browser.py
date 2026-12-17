@@ -99,8 +99,8 @@ with sync_playwright() as p:
         # 1. just search: one screen, no tabs
         pg.goto("https://www.vinted.be/member/123-platenman"); pg.wait_for_timeout(700)
         if name == "phone": check('starts folded on a phone', pg.locator(".pill").is_visible()); pg.locator(".pill").click()
-        pg.wait_for_timeout(300); shot('1_start'); check('new users get one screen without tabs', not pg.locator(".tabs").is_visible() and pg.locator("input[type=search]").is_visible())
-        pg.locator("input[type=search]").fill("syro"); pg.wait_for_timeout(400); check('search works without Discogs', 'geladen spullen' in txt(".count"), txt(".count")); pg.locator("input[type=search]").fill(""); pg.wait_for_timeout(200)
+        pg.wait_for_timeout(300); shot('1_start'); check('new users get one screen without tabs', not pg.locator(".tabs").is_visible() and pg.locator(".search input").is_visible())
+        pg.locator(".search input").fill("syro"); pg.wait_for_timeout(400); check('search works without Discogs', 'geladen spullen' in txt(".count"), txt(".count")); pg.locator(".search input").fill(""); pg.wait_for_timeout(200)
         pg.get_by_role("button", name="Discogs verbinden").click()
         for tok, want in (("fout", "aanvaardt dit token niet"), ("leeg", "nog leeg")):
             pg.locator("#t").fill(tok); pg.locator(".set .main").click(); pg.wait_for_timeout(4200); check('token ' + tok, want in txt(".msg"), txt(".msg"))
@@ -121,6 +121,12 @@ with sync_playwright() as p:
         if name == "phone" and pg.locator(".pill").is_visible(): pg.locator(".pill").click()
         tab('find'); shot('3_find')
         check('artist with most wants first', txt(".hero .main") == 'Zoek Omni Trio', txt(".hero .main")); check('progress', '0 van 3 gedaan' in txt(".under"), txt(".under"))
+        kinds = lambda: {x.inner_text().rsplit(' ', 1)[0]: int(x.inner_text().rsplit(' ', 1)[1]) for x in pg.locator('.kinds .chip').all()}
+        check('five lists to pick from', len(kinds()) == 5 and all(kinds().values()), kinds())
+        pg.locator('.kinds .chip', has_text='Nieuw voor jou').click(); pg.wait_for_timeout(200); shot('3b_new')
+        check('new artists, with the label', '2 Bad Mice | op Moving Shadow' in txt('.queue') and 'Omni Trio' not in txt('.queue'), txt('.queue')); check('button follows the list', txt('.hero .main') == 'Zoek 2 Bad Mice', txt('.hero .main'))
+        pg.locator('.ask input').fill('massive'); pg.wait_for_timeout(200); check('typing searches all lists', txt('.queue').startswith('Massive Attack'), txt('.queue')); check('typing keeps the focus', pg.evaluate("document.querySelector('#sleeves-panel').shadowRoot.activeElement.tagName") == 'INPUT')
+        pg.locator('.ask input').fill(''); pg.locator('.kinds .chip', has_text='Wantlist').click(); pg.wait_for_timeout(200)
         pg.locator(".hero .main").click(); pg.wait_for_url("**/catalog/**"); pg.wait_for_timeout(1800)
         if name == "phone" and pg.locator(".pill").is_visible(): pg.locator(".pill").click()
         check('opens the music category', pg.url.endswith('/catalog/3036-music?search_text=Omni%20Trio'), pg.url)
@@ -187,8 +193,8 @@ with sync_playwright() as p:
         # 5. a large closet
         pg.goto("https://www.vinted.be/member/123-platenman"); pg.wait_for_timeout(1500)
         check('asks to scroll', 'Scroll eerst' in txt(".load") and '20 van 180' in txt(".load"), txt(".load"))
-        before = pg.evaluate("loads"); pg.locator("input[type=search]").fill("aphex"); pg.wait_for_timeout(900); check('filtering loads nothing', pg.evaluate("loads") == before)
-        pg.locator("input[type=search]").fill("")
+        before = pg.evaluate("loads"); pg.locator(".search input").fill("aphex"); pg.wait_for_timeout(900); check('filtering loads nothing', pg.evaluate("loads") == before)
+        pg.locator(".search input").fill("")
         for _ in range(9): pg.evaluate("window.scrollTo(0,document.body.scrollHeight)"); pg.wait_for_timeout(350)
         pg.evaluate("window.scrollTo(0,300)"); pg.wait_for_timeout(300); shot('9_closet_busy')
         pg.wait_for_function("document.querySelector('#sleeves-panel').shadowRoot.querySelector('.scan').hidden", timeout=60000); pg.wait_for_timeout(1200)

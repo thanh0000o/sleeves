@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.13-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.14-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
@@ -67,14 +67,25 @@ Clique sur une couleur pour ne voir que ces disques. Un dressing se charge penda
 
 ## Wantlist
 
-Le grand bouton cherche sur Vinted l'artiste suivant de ta wantlist. Clique encore pour le suivant, ou sur **Passer**. Un nom déjà fait revient après une semaine, car de nouveaux disques arrivent sans cesse. Tu peux aussi chercher par style.
+Le grand bouton cherche sur Vinted le nom suivant de ta liste. Clique encore pour le suivant, ou sur **Passer**. Un nom déjà fait revient après une semaine, car de nouveaux disques arrivent sans cesse.
+
+Tu choisis parmi cinq listes, toutes tirées de ton propre Discogs :
+
+| Liste | Ce qu'elle contient |
+| --- | --- |
+| **Wantlist** | les artistes de ta wantlist, et ce que tu as mis dans Toujours chercher |
+| **Nouveau pour toi** | des artistes que tu n'as pas encore, sur des labels que tu achètes souvent |
+| **Artistes que tu as** | pour trouver un autre disque d'eux |
+| **Labels** | les labels que tu achètes souvent |
+| **Styles** | une recherche large, Discogs vérifie ensuite ce qui te correspond |
 
 <p align="center"><img src="images/fr-wantlist.png" width="480" alt="Wantlist: Capture d'écran avec des données d'exemple"></p>
 
-1. Ouvre sur Vinted une recherche pour cet artiste.
-2. Où tu en es. **Passer** va au suivant sans chercher.
-3. Ceux qui suivent. Clique sur un nom pour le faire d'abord.
-4. Cherche un style au lieu d'un nom.
+1. Cherche ce nom sur Vinted.
+2. Dans quelle liste tu es, et où tu en es. **Passer** va au suivant sans chercher.
+3. Tape un nom toi-même. Tes listes sont parcourues pendant que tu tapes, **Chercher** va sur Vinted.
+4. Choisis une liste. Le chiffre dit combien de noms elle contient.
+5. Les noms, avec la raison de leur présence. Clique sur un nom pour le chercher tout de suite.
 
 ## Vendeurs
 

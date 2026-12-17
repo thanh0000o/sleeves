@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.13-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.14-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-8230fb?style=for-the-badge" alt="Read in English"></a>
@@ -67,14 +67,25 @@ Click a colour to see only those records. A closet loads while you scroll, so sc
 
 ## Wantlist
 
-The big button searches Vinted for the next artist in your wantlist. Click again for the one after that, or **Skip**. A name you have done comes back after a week, because new records keep appearing. You can also search by style.
+The big button searches Vinted for the next name in your list. Click again for the one after that, or **Skip**. A name you have done comes back after a week, because new records keep appearing.
+
+There are five lists to pick from, all made from your own Discogs:
+
+| List | What is in it |
+| --- | --- |
+| **Wantlist** | artists in your wantlist, and what you put under Always look for |
+| **New for you** | artists you don't own yet, on labels you often buy |
+| **Artists you own** | to find another record of theirs |
+| **Labels** | labels you often buy |
+| **Styles** | a broad search, Discogs then checks what suits you |
 
 <p align="center"><img src="docs/images/en-wantlist.png" width="480" alt="Wantlist: Screenshot with example data"></p>
 
-1. Opens a Vinted search for this artist.
-2. How far you are. **Skip** goes to the next one without searching.
-3. Who comes next. Click a name to take it first.
-4. Search for a style instead of a name.
+1. Searches Vinted for this name.
+2. Which list you are in and how far you are. **Skip** goes to the next one without searching.
+3. Type any name. Your lists are searched while you type, **Search** goes to Vinted.
+4. Pick a list. The number says how many names are in it.
+5. The names, with the reason why they are there. Click one to search for it right away.
 
 ## Sellers
 

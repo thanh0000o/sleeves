@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Sleeves for Vinted
 // @namespace    thanh.sleeves
-// @version      0.13
+// @version      0.14
 // @description  Find the records you want on Vinted and the sellers who have most of them, based on your Discogs. Only reads what is already loaded on your screen.
 // @homepageURL  https://github.com/thanh0000o/sleeves
 // @updateURL    https://raw.githubusercontent.com/thanh0000o/sleeves/main/sleeves.user.js
@@ -114,10 +114,8 @@
     searchfor: ["Zoek {0}", "Search {0}", "{0} suchen", "Chercher {0}"],
     progress: ["{0} van {1} gedaan", "{0} of {1} done", "{0} von {1} erledigt", "{0} sur {1} faits"],
     skip: ["Overslaan", "Skip", "Überspringen", "Passer"],
-    after: ["Hierna", "Up next", "Danach", "Ensuite"],
     keyword: ["trefwoord", "keyword", "Suchbegriff", "mot-clé"],
     onlist: ["{0} op je wantlist", "{0} in your wantlist", "{0} auf der Wantlist", "{0} dans ta wantlist"],
-    bystyle: ["Zoek op stijl", "Search by style", "Nach Stil suchen", "Chercher par style"],
     thispage: ["Deze pagina", "This page", "Diese Seite", "Cette page"],
     found: ["{0|resultaat|resultaten}, {1} voor jou", "{0|result|results}, {1} for you", "{0|Ergebnis|Ergebnisse}, {1} für dich", "{0|résultat|résultats}, {1} pour toi"],
     show: ["Bekijk", "Show", "Ansehen", "Voir"],
@@ -184,6 +182,22 @@
     f_vinyl: ["vinyl", "vinyl", "Vinyl", "vinyle"],
     f_tape: ["cassette", "cassette", "Kassette", "cassette"],
     f_both: ["CD en vinyl", "CD and vinyl", "CD und Vinyl", "CD et vinyle"],
+    l_want: ["Wantlist", "Wantlist", "Wantlist", "Wantlist"],
+    l_new: ["Nieuw voor jou", "New for you", "Neu für dich", "Nouveau pour toi"],
+    l_have: ["Artiesten die je hebt", "Artists you own", "Künstler, die du hast", "Artistes que tu as"],
+    l_label: ["Labels", "Labels", "Labels", "Labels"],
+    l_style: ["Stijlen", "Styles", "Stile", "Styles"],
+    h_want: ["Artiesten van je wantlist, en wat je bij Altijd zoeken zette.", "Artists in your wantlist, and what you put under Always look for.", "Künstler deiner Wantlist und was unter Immer suchen steht.", "Les artistes de ta wantlist, et ce que tu as mis dans Toujours chercher."],
+    h_new: ["Artiesten die je nog niet hebt, op labels die je vaak koopt.", "Artists you don't own yet, on labels you often buy.", "Künstler, die du noch nicht hast, auf Labels, die du oft kaufst.", "Des artistes que tu n'as pas encore, sur des labels que tu achètes souvent."],
+    h_have: ["Misschien vind je nog een andere plaat van ze.", "You may find another record of theirs.", "Vielleicht findest du noch eine andere Platte von ihnen.", "Tu trouveras peut-être un autre disque d'eux."],
+    h_label: ["Labels die je vaak koopt. Niet elke verkoper zet het label in de titel.", "Labels you often buy. Not every seller puts the label in the title.", "Labels, die du oft kaufst. Nicht jeder Verkäufer nennt das Label im Titel.", "Les labels que tu achètes souvent. Tous les vendeurs ne mettent pas le label dans le titre."],
+    h_style: ["Breed zoeken. Discogs kijkt daarna na wat bij je past.", "A broad search. Discogs then checks what suits you.", "Breit suchen. Discogs prüft danach, was zu dir passt.", "Une recherche large. Discogs vérifie ensuite ce qui te correspond."],
+    ask: ["Of typ zelf een naam", "Or type a name yourself", "Oder tippe selbst einen Namen", "Ou tape un nom toi-même"],
+    askgo: ["Zoek", "Search", "Suchen", "Chercher"],
+    incoll: ["{0} in je collectie", "{0} in your collection", "{0} in der Sammlung", "{0} dans ta collection"],
+    onl: ["op {0}", "on {0}", "auf {0}", "sur {0}"],
+    isdone: ["gedaan", "done", "erledigt", "fait"],
+    nomatch: ["Niet in je lijsten. Klik op Zoek om het toch op Vinted te proberen.", "Not in your lists. Click Search to try it on Vinted anyway.", "Nicht in deinen Listen. Klick auf Suchen, um es trotzdem auf Vinted zu versuchen.", "Pas dans tes listes. Clique sur Chercher pour essayer quand même sur Vinted."],
   };
 
   // {0} becomes the value, {0|match|matches} becomes "1 match" or "5 matches"
@@ -495,7 +509,7 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.13 (personal use)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.14 (personal use)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -918,6 +932,11 @@
     .found div { flex: 1; min-width: 0; }
     .found b, .found span { display: block; overflow-wrap: anywhere; }
     .found span { font-size: 13px; color: var(--mute); }
+    .ask { display: flex; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    .kinds { padding: 12px 16px 0; }
+    .hint { padding: 8px 16px 10px; font-size: 13px; }
+    .queue a.past { color: var(--mute); }
+    .queue a.past b { font-weight: 400; }
     .queue { list-style: none; margin: 0; padding: 0; }
     .queue a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 16px; border-top: 1px solid var(--line); }
     .queue a:hover { background: var(--soft); }
@@ -939,7 +958,7 @@
     .chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 16px 10px; flex: none; }
     .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 9px 0 7px; border: 1px solid #c4c3be; border-radius: 16px; font-size: 13px; }
     .chip:disabled { color: #73726d; border-style: dashed; cursor: default; background: none; }
-    .chip:hover:enabled { background: var(--soft); }
+    .chip:hover:enabled:not([aria-pressed="true"]) { background: var(--soft); }
     .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
     .count { padding: 0 16px 8px; font-size: 13px; color: var(--mute); flex: none; }
     .row { padding: 11px 16px 12px 14px; border-top: 1px solid var(--line); }
@@ -1072,7 +1091,7 @@
     cfg: { token: '', own: '', like: '' }, data: null, ix: buildIndex(null, ''), taste: null, busy: false, limit: 60,
     look: { at: Date.now(), m: {} }, pause: false, running: false, edit: false, down: false, late: false,
     sellers: {}, hide: {}, done: {}, back: {}, sent: new Map(), wide: new Set(), all: false, sure: false,
-    likes: {}, names: {}, deals: {}, mode: 'you', drawn: false, bundle: false,
+    likes: {}, names: {}, deals: {}, mode: 'you', drawn: false, bundle: false, list: 'want', ask: '', many: 12,
   };
 
   const host = el('div', { id: 'sleeves-panel' });
@@ -1129,7 +1148,15 @@
   ui.pill = el('button', { class: 'pill', type: 'button', onclick: () => setOpen(true) });
 
   // Tab 1: work through your wantlist
-  ui.find = el('div', { class: 'view', role: 'tabpanel' }, el('div', { class: 'scroll' }));
+  ui.ask = el('input', {
+    type: 'search', autocomplete: 'off',
+    oninput: () => { S.ask = ui.ask.value; S.many = 12; render(); },
+    onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); askVinted(); } },
+  });
+  ui.findTop = el('div');
+  ui.findList = el('div');
+  ui.find = el('div', { class: 'view', role: 'tabpanel' }, el('div', { class: 'scroll' }, ui.findTop,
+    ui.askRow = el('div', { class: 'ask' }, ui.ask, say1('button', 'askgo', { class: 'btn', type: 'button', onclick: () => askVinted() })), ui.findList));
   ui.how = el('details', {}, say1('summary', 'how'), el('ol', {}, say1('li', 'how1'), say1('li', 'how2'), say1('li', 'how3'), say1('li', 'how4')));
 
   // Tab 2: what is on this page
@@ -1219,6 +1246,8 @@
     ui.token.setAttribute('aria-label', tr('token'));
     ui.own.draw();
     ui.like.draw();
+    ui.ask.placeholder = tr('ask');
+    ui.ask.setAttribute('aria-label', tr('ask'));
     ui.q.placeholder = tr('search');
     ui.q.setAttribute('aria-label', tr('search'));
     ui.prev.setAttribute('aria-label', tr('prev'));
@@ -1370,57 +1399,74 @@
   }
 
   function drawFind(tips) {
-    const out = [];
+    const scroller = ui.find.firstChild;
+    const top = scroller.scrollTop;
+    const ready = S.data || S.ix.own.length;
+    ui.askRow.hidden = !ready;
     // Open the explanation the first time, until there are sellers to show
     if (!ui.how.dataset.set) { ui.how.dataset.set = '1'; ui.how.open = !Object.keys(S.sellers).length; }
-    if (!S.data && S.busy) {
-      fill(ui.find.firstChild, [el('div', { class: 'pad hero' }, el('h2', { textContent: tr('loading') }), el('p', { textContent: tr('loading2') })), ui.how]);
+    if (!ready) {
+      fill(ui.findTop, [S.busy
+        ? el('div', { class: 'pad hero' }, el('h2', { textContent: tr('loading') }), el('p', { textContent: tr('loading2') }))
+        : el('div', { class: 'pad hero' }, el('h2', { textContent: tr('start') }), el('p', { textContent: tr('start2') }),
+          el('div', { style: 'margin-top:12px' }, el('button', { class: 'btn main', type: 'button', textContent: tr('start3'), onclick: () => { S.settings = true; layout(); ui.token.focus(); } })))]);
+      fill(ui.findList, [ui.how]);
       return;
     }
-    if (!S.data && !S.ix.own.length) {
-      out.push(el('div', { class: 'pad hero' }, el('h2', { textContent: tr('start') }), el('p', { textContent: tr('start2') }),
-        el('div', { style: 'margin-top:12px' }, el('button', { class: 'btn main', type: 'button', textContent: tr('start3'), onclick: () => { S.settings = true; layout(); ui.token.focus(); } }))), ui.how);
-      fill(ui.find.firstChild, out);
-      return;
-    }
-    const list = queue();
+    const lists = ideas();
+    const kinds = Object.keys(lists).filter((k) => lists[k].length);
+    if (kinds.length && !lists[S.list].length) S.list = kinds[0];
+    const list = lists[S.list];
     const open = list.filter((x) => !isDone(x.q));
     const now = open[0];
-    const link = (x, cls, ...kids) => el('a', { class: cls, href: searchUrl(x.q), onclick: () => { markDone(x.q); GM.setValue('tab', 'find'); } }, ...kids);
+    const link = (x, cls, ...kids) => el('a', { class: cls, href: searchUrl(x.q), onclick: () => leave(x.q) }, ...kids);
 
+    const head = [];
     if (S.page === 'catalog') {
       const text = new URLSearchParams(location.search).get('search_text') || '';
-      out.push(el('div', { class: 'pad found' },
+      head.push(el('div', { class: 'pad found' },
         el('div', {}, el('b', { textContent: text || tr('thispage') }), el('span', { textContent: tr('found', S.items.size, tips) })),
         tips ? el('button', { class: 'btn go', type: 'button', textContent: tr('show'), onclick: () => setTab('page') }) : null,
         nextPage() ? el('a', { class: 'btn', href: nextPage(), textContent: tr('nextpage') }) : null));
     }
     if (now) {
-      out.push(el('div', { class: 'pad hero' },
+      head.push(el('div', { class: 'pad hero' },
         link(now, 'btn main', tr('searchfor', now.q)),
-        el('div', { class: 'under' }, el('span', { textContent: tr('progress', list.length - open.length, list.length) }),
+        el('div', { class: 'under' }, el('span', { textContent: `${tr(`l_${S.list}`)}: ${tr('progress', list.length - open.length, list.length)}` }),
           el('button', { class: 'btn quiet', type: 'button', textContent: tr('skip'), onclick: () => { markDone(now.q); render(); } }))));
     } else if (list.length) {
-      out.push(el('div', { class: 'pad hero' }, el('h2', { textContent: tr('finished') }), el('p', { textContent: tr('finished2') }),
+      head.push(el('div', { class: 'pad hero' }, el('h2', { textContent: tr('finished') }), el('p', { textContent: tr('finished2') }),
         el('div', { class: 'btns', style: 'margin-top:12px' },
           el('button', { class: 'btn main', type: 'button', textContent: tr('tosellers'), onclick: () => setTab('sellers') }),
-          el('button', { class: 'btn', type: 'button', textContent: tr('again'), onclick: () => { S.done = {}; GM.setValue('done', S.done); render(); } }))));
+          el('button', { class: 'btn', type: 'button', textContent: tr('again'), onclick: () => { for (const x of list) delete S.done[norm(x.q)]; GM.setValue('done', S.done); render(); } }))));
     } else {
-      out.push(el('div', { class: 'pad hero' }, el('h2', { textContent: tr('nowants') }), el('p', { textContent: tr('nowants2') })));
+      head.push(el('div', { class: 'pad hero' }, el('h2', { textContent: tr('nowants') }), el('p', { textContent: tr('nowants2') })));
     }
-    const rest = open.slice(1, 7);
-    if (rest.length) {
-      out.push(el('div', { class: 'pad', style: 'padding-bottom:6px' }, el('h2', { style: 'margin:0', textContent: tr('after') })),
-        el('ul', { class: 'queue' }, ...rest.map((x) => el('li', {}, link(x, '', bead(x.kind === 'own' ? 'want' : 'artist'), el('b', { textContent: x.q }),
-          el('span', { textContent: x.kind === 'own' ? tr('keyword') : tr('onlist', x.n) }))))));
+    fill(ui.findTop, head);
+
+    // One list at a time. While you type, all lists are searched together
+    const typed = norm(S.ask);
+    const body = [];
+    let rows;
+    if (typed) {
+      const seen = new Set();
+      rows = Object.values(lists).flat().filter((x) => norm(x.q).includes(typed) && !seen.has(norm(x.q)) && seen.add(norm(x.q)));
+    } else {
+      body.push(el('div', { class: 'btns kinds' }, ...kinds.map((k) => el('button', {
+        class: 'chip', type: 'button', 'aria-pressed': String(S.list === k),
+        onclick: () => { S.list = k; S.many = 12; GM.setValue('list', k); render(); },
+      }, `${tr(`l_${k}`)} ${lists[k].length}`))), el('p', { class: 'hint', textContent: tr(`h_${S.list}`) }));
+      rows = [...open, ...list.filter((x) => isDone(x.q))];
     }
-    const st = styleSearches();
-    if (st.length) {
-      out.push(el('div', { class: 'pad', style: 'border-top:1px solid var(--line)' }, el('h2', { textContent: tr('bystyle') }),
-        el('div', { class: 'btns' }, ...st.map((x) => el('a', { class: 'btn', href: searchUrl(x), textContent: x })))));
-    }
-    out.push(ui.how);
-    fill(ui.find.firstChild, out);
+    body.push(el('ul', { class: 'queue' }, ...rows.slice(0, S.many).map((x) => {
+      const past = isDone(x.q);
+      return el('li', {}, link(x, past ? 'past' : '', el('b', { textContent: x.q }), el('span', { textContent: past ? `✓ ${tr('isdone')}` : x.why })));
+    })));
+    if (typed && !rows.length) body.push(el('p', { class: 'hint', textContent: tr('nomatch') }));
+    if (rows.length > S.many) body.push(el('div', { class: 'tail' }, el('button', { class: 'btn', type: 'button', textContent: tr('more', Math.min(30, rows.length - S.many)), onclick: () => { S.many += 30; render(); } })));
+    if (!typed) body.push(ui.how);
+    fill(ui.findList, body);
+    scroller.scrollTop = top;
   }
 
   function drawPage(n) {
@@ -1581,31 +1627,56 @@
     GM.setValue('done', S.done);
   }
 
-  // Your keywords first, then the artists you want most records of
-  function queue() {
-    const out = [];
-    const seen = new Set();
-    const add = (q, kind, n) => {
-      const k = norm(q);
-      if (!k || seen.has(k)) return;
-      seen.add(k);
-      out.push({ q, kind, n });
-    };
-    for (const x of ui.own.read()) add(x.replace(/\s+[-–—]\s+/g, ' '), 'own', 0);
-    const count = new Map();
-    for (const r of (S.data ? S.data.wants : [])) {
-      for (const a of r.a) if (!isVarious(a)) { const n = cleanArtist(a); count.set(n, (count.get(n) || 0) + 1); }
-    }
-    [...count].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).forEach(([q, n]) => add(q, 'want', n));
-    return out;
+  // You go to a search: remember it, and come back to this tab
+  function leave(q) {
+    markDone(q);
+    GM.setValue('tab', 'find');
   }
 
-  function styleSearches() {
-    const own = ui.like.read();
-    const top = S.data ? S.data.styles.slice(0, 6).map((x) => x[0]) : [];
-    const seen = new Set();
-    return [...own, ...top].map((x) => x.replace(/^drum n bass$/i, 'Drum and Bass'))
-      .filter((x) => !seen.has(norm(x)) && seen.add(norm(x))).slice(0, 8);
+  function askVinted() {
+    const q = ui.ask.value.trim();
+    if (!q) { ui.ask.focus(); return; }
+    leave(q);
+    location.href = searchUrl(q);
+  }
+
+  // Everything worth searching for, from what Discogs already told us. Made once per change
+  let made = { key: null, lists: null };
+  function ideas() {
+    const key = [S.data && S.data.at, S.cfg.own, S.cfg.like, lang].join('|');
+    if (made.key === key) return made.lists;
+    const d = S.data || { wants: [], coll: [], labels: [], liked: [], styles: [] };
+    const count = (records) => {
+      const n = new Map();
+      for (const x of records) for (const a of x.a) if (!isVarious(a)) { const k = cleanArtist(a); n.set(k, (n.get(k) || 0) + 1); }
+      return [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    };
+    const once = (list, not = new Set()) => {
+      const seen = new Set(not);
+      return list.filter((x) => norm(x.q) && !seen.has(norm(x.q)) && seen.add(norm(x.q)));
+    };
+    const want = once([...ui.own.read().map((x) => ({ q: x.replace(/\s+[-–—]\s+/g, ' '), why: tr('keyword') })),
+      ...count(d.wants).map(([q, n]) => ({ q, why: tr('onlist', n) }))]);
+    const wanted = new Set(want.map((x) => norm(x.q)));
+    const have = once(count(d.coll).map(([q, n]) => ({ q, why: tr('incoll', n) })), wanted);
+    const known = new Set([...wanted, ...have.map((x) => norm(x.q))]);
+
+    // Artists on your labels: those on several of them first, then one from each label in turn
+    const on = new Map();
+    d.labels.forEach((l, li) => [...new Set(l.artists.map(cleanArtist))].forEach((a, ai) => {
+      if (isVarious(a) || norm(a).length < 3 || known.has(norm(a))) return;
+      const x = on.get(norm(a)) || { q: a, labels: [], at: ai * 100 + li };
+      x.labels.push(cleanArtist(l.name));
+      on.set(norm(a), x);
+    }));
+    const found = [...on.values()].sort((a, b) => b.labels.length - a.labels.length || a.at - b.at).slice(0, 300)
+      .map((x) => ({ q: x.q, why: tr('onl', x.labels.slice(0, 2).join(', ')) }));
+
+    const label = once(d.liked.filter((l) => !/^(not on label|self[- ]released|white label|unknown)/i.test(l.name)).slice(0, 60)
+      .map((l) => ({ q: cleanArtist(l.name), why: l.haveN ? tr('incoll', l.haveN) : tr('onlist', l.wantN) })));
+    const style = once([...ui.like.read(), ...d.styles.slice(0, 30).map((x) => x[0])].map((x) => ({ q: x.replace(/^drum n bass$/i, 'Drum and Bass'), why: '' })));
+    made = { key, lists: { want, new: found, have, label, style } };
+    return made.lists;
   }
 
   function nextPage() {
@@ -2251,6 +2322,7 @@
     S.names = (await GM.getValue('names', null)) || {};
     S.deals = (await GM.getValue('deals', null)) || {};
     S.mode = (await GM.getValue('mode', null)) || 'you';
+    S.list = { want: 1, new: 1, have: 1, label: 1, style: 1 }[await GM.getValue('list', null)] ? await GM.getValue('list', null) : 'want';
     S.hide = (await GM.getValue('hide', null)) || {};
     S.done = (await GM.getValue('done', null)) || {};
     S.back = (await GM.getValue('back', null)) || {};

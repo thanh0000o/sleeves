@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.13-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.14-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
@@ -67,14 +67,25 @@ Klik op een kleur om alleen die platen te zien. Een kast laadt terwijl je scrolt
 
 ## Wantlist
 
-De grote knop zoekt op Vinted naar de volgende artiest van je wantlist. Klik opnieuw voor de volgende, of op **Overslaan**. Een naam die je gedaan hebt, komt na een week terug, want er komen steeds nieuwe platen bij. Je kunt ook op stijl zoeken.
+De grote knop zoekt op Vinted naar de volgende naam van je lijst. Klik opnieuw voor de volgende, of op **Overslaan**. Een naam die je gedaan hebt, komt na een week terug, want er komen steeds nieuwe platen bij.
+
+Je kiest uit vijf lijsten, allemaal gemaakt uit je eigen Discogs:
+
+| Lijst | Wat erin staat |
+| --- | --- |
+| **Wantlist** | artiesten van je wantlist, en wat je bij Altijd zoeken zette |
+| **Nieuw voor jou** | artiesten die je nog niet hebt, op labels die je vaak koopt |
+| **Artiesten die je hebt** | om nog een andere plaat van ze te vinden |
+| **Labels** | labels die je vaak koopt |
+| **Stijlen** | breed zoeken, Discogs kijkt daarna na wat bij je past |
 
 <p align="center"><img src="images/nl-wantlist.png" width="480" alt="Wantlist: Screenshot met voorbeelddata"></p>
 
-1. Opent op Vinted een zoekopdracht voor deze artiest.
-2. Hoe ver je bent. **Overslaan** gaat naar de volgende zonder te zoeken.
-3. Wie hierna komt. Klik op een naam om die eerst te doen.
-4. Zoek op een stijl in plaats van een naam.
+1. Zoekt deze naam op Vinted.
+2. In welke lijst je zit en hoe ver je bent. **Overslaan** gaat naar de volgende zonder te zoeken.
+3. Typ zelf een naam. Terwijl je typt, wordt in al je lijsten gezocht. **Zoek** gaat naar Vinted.
+4. Kies een lijst. Het cijfer zegt hoeveel namen erin staan.
+5. De namen, met de reden waarom ze er staan. Klik op een naam om er meteen op te zoeken.
 
 ## Verkopers
 

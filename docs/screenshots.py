@@ -13,8 +13,8 @@ bi, sr = ns['bi'], ns['sr']
 MS = [(2, 'Moving Shadow')]; J = ['Jungle', 'Drum n Bass']
 wants = [('Omni Trio', 'The Deepest Cut Vol 1'), ('Omni Trio', 'Skeleton Keys'), ('Omni Trio', 'Byte Size Life'), ('Source Direct', 'Exorcise The Demons'), ('Source Direct', 'Approach & Identify'), ('Foul Play', 'Suspected'), ('Peshay', 'Miles From Home'), ('Dillinja', 'Cybotron'), ('4hero', 'Parallel Universe'), ('Nookie', 'The Sound Of Music')]
 ns['W'] = [bi(i + 1, [a], t, MS, J) for i, (a, t) in enumerate(wants)]
-ns['C'] = [bi(40, ['Goldie'], 'Timeless', [(3, 'FFRR')], J, 5), bi(41, ['Photek'], 'Modus Operandi', [(4, 'Science')], J, 5), bi(42, ['Aphex Twin'], 'Drukqs', [(7, 'Warp Records')], ['IDM']), bi(43, ['Acen'], 'Trip II The Moon', [(6, 'Production House')], ['Hardcore', 'Breakbeat'], 5)]
-ns['api'] = {'/users/testuser/wants': ('wants', ns['W']), '/users/testuser/collection/folders/0/releases': ('releases', ns['C']), '/labels/2/releases': ('releases', [{'artist': 'Omni Trio'}, {'artist': '2 Bad Mice'}])}
+ns['C'] = [bi(40, ['Goldie'], 'Timeless', [(3, 'FFRR')], J, 5), bi(41, ['Photek'], 'Modus Operandi', [(4, 'Science')], J, 5), bi(42, ['Aphex Twin'], 'Drukqs', [(7, 'Warp Records')], ['IDM']), bi(43, ['Acen'], 'Trip II The Moon', [(6, 'Production House')], ['Hardcore', 'Breakbeat'], 5)] + [bi(50 + i, [a], 'x%d' % i, [(20 + i, l)], J) for i, (a, l) in enumerate([('Blu Mar Ten', 'Good Looking Records'), ('Adam F', 'Section 5'), ('Hidden Agenda', 'Metalheadz'), ('J Majik', 'Infrared')])]
+ns['api'] = {'/users/testuser/wants': ('wants', ns['W']), '/users/testuser/collection/folders/0/releases': ('releases', ns['C']), '/labels/2/releases': ('releases', [{'artist': x} for x in ('Omni Trio', '2 Bad Mice', 'Deep Blue', 'Aquasky', 'E-Z Rollers', 'Dom & Roland', 'Cloud 9', 'Hyper-On Experience', 'JMJ & Richie', 'Blame', 'Calyx', 'Technical Itch', 'Flytronix')])}
 ns['DB'] = [{**sr(900, 'Manix - Hardcore Junglism', ['Hardcore', 'Breakbeat'], ['Reinforced Records']), 'format': ['Vinyl']}, {**sr(901, 'Photek - Form & Function', J, ['Science']), 'format': ['CD']}, {**sr(902, '2 Bad Mice - Bombscare', ['Hardcore', 'Breakbeat'], ['Moving Shadow']), 'format': ['Vinyl']}]
 closet = ['Omni Trio - The Deepest Cut Vol 1 2LP', 'Photek - Form & Function CD', 'Manix - Hardcore Junglism', '2 Bad Mice Bombscare 12"', 'Goldie - Timeless CD', 'Phil Collins - But Seriously CD', 'Enya - Watermark CD', 'Simply Red - Stars CD', 'Peshay - Miles From Home CD', 'Source Direct - Approach & Identify 12"']
 price = [18, 9, 14, 11, 8, 3, 4, 2, 10, 22]
@@ -33,7 +33,7 @@ STORE = {'sellers': sellers, 'likes': likes, 'names': {'123': 'jungle_corner', '
 # What gets a number, from top to bottom
 MARKS = {
     'page': ['.head', '.search', '.load', '.chips', '.row .top', '.row .btns'],
-    'wantlist': ['.hero .main', '.under', '.queue', '.view:not([hidden]) .btns'],
+    'wantlist': ['.hero .main', '.under', '.ask', '.kinds', '.queue'],
     'sellers': ['.modes', '.sum', '.seller .name', '.seller ul', '.seller h3', '.seller .btns'],
     'settings': ['.set section:nth-of-type(1) h2', '.set section:nth-of-type(2) h2', '.set section:nth-of-type(3) h2', '.set section:nth-of-type(4) h2'],
 }
