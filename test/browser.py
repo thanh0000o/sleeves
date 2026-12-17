@@ -214,10 +214,14 @@ with sync_playwright() as p:
             pg.locator('.modes [data-m=likes]').click(); pg.wait_for_timeout(200); shot(f'12_{L}_likes')
             wide = pg.evaluate("(()=>{const r=document.querySelector('#sleeves-panel').shadowRoot;return [...r.querySelectorAll('.panel *')].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.className+':'+e.textContent.slice(0,30))})()"); check(L + ': text fits', not wide, wide)
         lines = "[...document.querySelectorAll('[data-testid=grid-item]')].filter(x=>x.style.outline||x.style.opacity).length"
-        colored = pg.evaluate(lines); pg.get_by_label('Zet Sleeves uit').click(); pg.wait_for_timeout(400)
-        check('off: window gone, colours gone', colored > 0 and pg.evaluate(lines) == 0 and not pg.locator('.panel').is_visible() and 'staat uit' in txt('.pill'), (colored, txt('.pill'))); shot('12_off')
-        pg.goto("https://www.vinted.be/member/501"); pg.wait_for_timeout(1500); check('stays off on the next page, asks nothing', pg.evaluate(lines) == 0 and len(calls()) == 0 and 'staat uit' in txt('.pill'))
-        pg.locator('.pill').click(); pg.wait_for_timeout(900); check('on again', pg.locator('.panel').is_visible() and pg.evaluate(lines) > 0 and pg.locator('.row').count() > 0)
+        spot = lambda: [round(v) for v in pg.locator('.power').bounding_box().values()]
+        colored = pg.evaluate(lines); where = spot(); pg.locator('.power').click(); pg.wait_for_timeout(400)
+        check('off: only the bar is left, colours gone', colored > 0 and pg.evaluate(lines) == 0 and not pg.locator('.tabs').is_visible() and 'Sleeves uit' in txt('.head'), (colored, txt('.head'))); shot('12_off')
+        check('the button does not move', spot() == where, (where, spot()))
+        check('page below can be clicked', pg.evaluate("(()=>{const b=document.querySelector('#sleeves-panel').shadowRoot.querySelector('.panel').getBoundingClientRect();return document.elementFromPoint(b.left+80,b.bottom+150).id!=='sleeves-panel'})()"))
+        pg.locator('.power').click(); pg.wait_for_timeout(600); check('same spot turns it on', pg.locator('.row').count() > 0 and pg.locator('.power').get_attribute('aria-label') == 'Zet Sleeves uit'); pg.locator('.power').click()
+        pg.goto("https://www.vinted.be/member/501"); pg.wait_for_timeout(1500); check('stays off on the next page, asks nothing', pg.evaluate(lines) == 0 and len(calls()) == 0 and 'Sleeves uit' in txt('.head'))
+        pg.locator('.fold').click(); pg.wait_for_timeout(200); check('can be folded while off', 'Sleeves uit' in txt('.pill')); shot('12_off_folded'); pg.locator('.pill').click(); pg.locator('.power').click(); pg.wait_for_timeout(900); check('on again', pg.evaluate(lines) > 0 and pg.locator('.row').count() > 0)
         pg.goto("https://www.vinted.be/member/123-platenman"); pg.wait_for_timeout(1500)
         n = len(pg.evaluate("localStorage.gm_sellers")); pg.reload(); pg.wait_for_timeout(2500)
         check('no new Discogs requests after a reload', len(calls()) == 0, calls()); check('sellers kept', abs(len(pg.evaluate("localStorage.gm_sellers")) - n) < 400)

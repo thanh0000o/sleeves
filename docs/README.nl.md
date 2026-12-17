@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.16-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.17-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
@@ -42,7 +42,7 @@ Open een zoekopdracht of de kast van een verkoper. Typ een naam om iets te vinde
 
 <p align="center"><img src="images/nl-page.png" width="480" alt="Deze pagina: Screenshot met voorbeelddata"></p>
 
-1. Zet Sleeves uit, lees de pagina opnieuw, open de instellingen of klap het venster in. Uit betekent dat er niets gelezen of gekleurd wordt tot je het weer aanzet.
+1. Zet Sleeves uit, lees de pagina opnieuw, open de instellingen of klap het venster in. Uit betekent dat er niets gelezen of gekleurd wordt tot je opnieuw op dezelfde knop klikt.
 2. Typ een naam om op deze pagina te zoeken.
 3. Hoeveel er van de pagina geladen is. Scroll in een kast tot alles er is.
 4. Wat de kleuren betekenen en hoeveel er van elk zijn. Klik erop om alleen die te zien.

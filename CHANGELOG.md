@@ -1,6 +1,10 @@
 # Changes
 
-## 0.16, 17 December 2026
+## 0.17, 17 December 2026
+
+- The same button turns Sleeves off and on, and it stays in the same place.
+
+## 0.16
 
 - A button to turn Sleeves off and on again.
 

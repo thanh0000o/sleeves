@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Sleeves for Vinted
 // @namespace    thanh.sleeves
-// @version      0.16
+// @version      0.17
 // @description  Find the records you want on Vinted and the sellers who have most of them, based on your Discogs. Only reads what is already loaded on your screen.
 // @homepageURL  https://github.com/thanh0000o/sleeves
 // @updateURL    https://raw.githubusercontent.com/thanh0000o/sleeves/main/sleeves.user.js
@@ -203,8 +203,8 @@
     putback: ["Zet terug", "Put back", "Zurücksetzen", "Remettre"],
     allback: ["Zet alles terug", "Put all back", "Alle zurücksetzen", "Tout remettre"],
     turnoff: ["Zet Sleeves uit", "Turn Sleeves off", "Sleeves ausschalten", "Désactiver Sleeves"],
-    isoff: ["Sleeves staat uit", "Sleeves is off", "Sleeves ist aus", "Sleeves est désactivé"],
-    turnon: ["Zet aan", "Turn on", "Einschalten", "Activer"],
+    isoff: ["Sleeves uit", "Sleeves off", "Sleeves aus", "Sleeves éteint"],
+    turnon: ["Zet Sleeves aan", "Turn Sleeves on", "Sleeves einschalten", "Activer Sleeves"],
   };
 
   // {0} becomes the value, {0|match|matches} becomes "1 match" or "5 matches"
@@ -516,7 +516,7 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.16 (personal use)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.17 (personal use)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -884,15 +884,15 @@
   const CSS = `
     :host { all: initial; --ink: #1b1b1a; --mute: #5f5e5a; --line: #dddcd7; --soft: #f4f3f0; --blue: #1d5fd1; }
     * { box-sizing: border-box; font-family: inherit; }
-    .wrap { position: fixed; right: 16px; bottom: 16px; z-index: 2147483000; font: 14px/1.4 "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+    .wrap { position: fixed; right: 16px; bottom: 16px; z-index: 2147483000; font: 14px/1.4 "Helvetica Neue", Arial, sans-serif; color: var(--ink); pointer-events: none; }
+    .pill, .panel { pointer-events: auto; }
     button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
     a { color: inherit; text-decoration: none; }
     :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     .pill { display: flex; align-items: center; gap: 10px; color: #fff; padding: 0 16px; height: 48px; border-radius: 4px; font-size: 15px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.25); background: var(--ink); }
     .pill b { background: #fff; color: var(--ink); border-radius: 12px; padding: 1px 9px; font-size: 14px; }
-    .pill.off { height: 40px; background: #fff; color: var(--mute); border: 1px solid #8f8e89; font-size: 13px; font-weight: 400; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
-    .pill.off b { background: var(--ink); color: #fff; font-size: 13px; }
-    .panel { width: 404px; height: min(700px, calc(100vh - 32px)); display: flex; flex-direction: column; background: #fff; border: 1px solid var(--ink); border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.28); overflow: hidden; }
+    .pill.off { background: #6b6a66; }
+    .panel { --h: min(700px, calc(100vh - 32px)); width: 404px; height: var(--h); display: flex; flex-direction: column; background: #fff; border: 1px solid var(--ink); border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.28); overflow: hidden; }
     .head { display: flex; align-items: center; padding-left: 16px; flex: none; background: var(--ink); color: #fff; }
     .head strong { flex: 1; font-size: 17px; font-weight: 700; }
     .head { gap: 8px; padding-right: 8px; height: 52px; }
@@ -903,8 +903,15 @@
     .head button:hover { background: #fff; color: var(--ink); border-color: #fff; }
     .redo.spin svg { transform: rotate(360deg); transition: transform .5s; }
     @media (prefers-reduced-motion: reduce) { .redo.spin svg { transition: none; } }
+    /* Off: only the bar is left, in the same place, so the same button turns it on again */
+    .panel.off { height: 54px; margin-bottom: calc(var(--h) - 54px); border-color: #6b6a66; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+    .panel.off > :not(.head) { display: none !important; }
+    .off .head { background: #6b6a66; }
+    .off .head strong { white-space: nowrap; }
+    .off .head button:disabled { opacity: .35; cursor: default; background: none; color: #fff; border-color: #fff; }
+    .off .head .power { background: #fff; border-color: #fff; color: var(--ink); }
     .wrap.up { bottom: 88px; }
-    .wrap.up .panel { height: min(640px, calc(100vh - 170px)); }
+    .wrap.up .panel { --h: min(640px, calc(100vh - 170px)); }
     .head button:focus-visible { outline-color: #fff; }
 
     .tabs { display: flex; flex: none; border-bottom: 1px solid var(--line); }
@@ -1065,8 +1072,8 @@
     @media (max-width: 560px) {
       .wrap { right: 8px; left: 8px; bottom: 8px; }
       .pill { margin-left: auto; }
-      .panel { width: 100%; height: 62vh; }
-      .wrap.up .panel { height: 46vh; }
+      .panel { --h: 62vh; width: 100%; }
+      .wrap.up .panel { --h: 46vh; }
     }
   `;
 
@@ -1163,7 +1170,7 @@
     return { box: el('div', {}, el('div', { class: 'addrow' }, input, plus), list), draw, read };
   }
 
-  ui.pill = el('button', { class: 'pill', type: 'button', onclick: () => (S.off ? power(true) : setOpen(true)) });
+  ui.pill = el('button', { class: 'pill', type: 'button', onclick: () => setOpen(true) });
 
   // Tab 1: work through your wantlist
   ui.ask = el('input', {
@@ -1237,7 +1244,7 @@
   ui.gear = el('button', { class: 'gear', type: 'button', onclick: () => { S.settings = !S.settings; layout(); render(); } });
   ui.title = el('strong');
   ui.redo = el('button', { class: 'redo', type: 'button', onclick: () => refresh() }, icon('redo'));
-  ui.power = el('button', { type: 'button', onclick: () => power(false) }, icon('power'));
+  ui.power = el('button', { class: 'power', type: 'button', onclick: () => power(S.off) }, icon('power'));
   ui.fold = el('button', { class: 'fold', type: 'button', textContent: '✕', onclick: () => setOpen(false) });
   ui.tabs = el('div', { class: 'tabs', role: 'tablist' }, ...['page', 'find', 'sellers'].map((k) => el('button', {
     type: 'button', role: 'tab', 'data-t': k, onclick: () => setTab(k),
@@ -1276,8 +1283,6 @@
     ui.fold.setAttribute('aria-label', tr('fold'));
     ui.redo.setAttribute('aria-label', tr('refresh'));
     ui.redo.title = tr('refresh');
-    ui.power.setAttribute('aria-label', tr('turnoff'));
-    ui.power.title = tr('turnoff');
     ui.fold.title = tr('fold');
     host.setAttribute('lang', lang);
     layout();
@@ -1304,7 +1309,6 @@
     S.key = null;
     layout();
     scan();
-    layout();
     if (on) { S.open = true; layout(); render(); digest(); }
   }
 
@@ -1339,15 +1343,20 @@
 
   function layout() {
     ui.wrap.className = S.bundle ? 'wrap up' : 'wrap'; // stay clear of Vinted's own bar on the bundle page
-    ui.panel.hidden = S.off || !S.open;
-    ui.pill.hidden = !S.off && S.open;
+    ui.panel.hidden = !S.open;
+    ui.panel.className = S.off ? 'panel off' : 'panel';
+    ui.pill.hidden = S.open;
     ui.pill.className = S.off ? 'pill off' : 'pill';
-    if (S.off) ui.pill.replaceChildren(tr('isoff'), el('b', { textContent: tr('turnon') }));
+    if (S.off) ui.pill.replaceChildren(tr('isoff'));
+    const label = tr(S.off ? 'turnon' : 'turnoff');
+    ui.power.setAttribute('aria-label', label);
+    ui.power.title = label;
+    ui.redo.disabled = ui.gear.disabled = S.off;
     ui.set.hidden = !S.settings;
     for (const k of ['find', 'page', 'sellers']) ui[k].hidden = S.settings || S.tab !== k;
     for (const b of ui.tabs.children) b.setAttribute('aria-selected', String(!S.settings && b.getAttribute('data-t') === S.tab));
     // Settings is a screen of its own, with one way back
-    ui.title.textContent = S.settings ? tr('settings') : 'Sleeves';
+    ui.title.textContent = S.off ? tr('isoff') : S.settings ? tr('settings') : 'Sleeves';
     ui.gear.replaceChildren(icon(S.settings ? 'back' : 'cog'), tr(S.settings ? 'back' : 'settings'));
     ui.redo.hidden = ui.power.hidden = S.settings;
     ui.tabs.hidden = S.settings || simple();
@@ -2402,6 +2411,7 @@
     ui.token.value = S.cfg.token;
     S.ix = buildIndex(S.data, S.cfg.own);
     S.taste = buildTaste(S.data, S.cfg.like);
+    if (S.off && pageKind() === 'item') S.open = false; // keep the buy button free here too
     relabel();
     if (Object.keys(S.sellers).length && !(await GM.getValue('checked', false))) await recheck();
     scan();
