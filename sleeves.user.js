@@ -1,8 +1,11 @@
 // ==UserScript==
 // @name         Sleeves for Vinted
 // @namespace    thanh.sleeves
-// @version      0.10
-// @description  Search a Vinted seller's closet for records and see what fits your Discogs. Only reads what is already loaded on your screen.
+// @version      0.11
+// @description  Find the records you want on Vinted and the sellers who have most of them, based on your Discogs. Only reads what is already loaded on your screen.
+// @homepageURL  https://github.com/thanh0000o/sleeves
+// @updateURL    https://raw.githubusercontent.com/thanh0000o/sleeves/main/sleeves.user.js
+// @downloadURL  https://raw.githubusercontent.com/thanh0000o/sleeves/main/sleeves.user.js
 // @match        https://www.vinted.be/*
 // @match        https://www.vinted.nl/*
 // @match        https://www.vinted.fr/*
@@ -39,10 +42,10 @@
     likeph: ["Bijvoorbeeld Breakcore", "For example Breakcore", "Zum Beispiel Breakcore", "Par exemple Breakcore"],
     ownph: ["Bijvoorbeeld Omni Trio", "For example Omni Trio", "Zum Beispiel Omni Trio", "Par exemple Omni Trio"],
     change: ["Wijzigen", "Change", "Ändern", "Modifier"],
-    linked2: ["{0} op je wantlist, {1} in je collectie", "{0} in your wantlist, {1} in your collection", "{0} auf der Wantlist, {1} in der Sammlung", "{0} dans la wantlist, {1} dans la collection"],
+    linked2: ["{0} op je wantlist, {1} in je collectie", "{0} in your wantlist, {1} in your collection", "{0} auf der Wantlist, {1} in der Sammlung", "{0} en wantlist, {1} en collection"],
     linked: ["Verbonden als {0}", "Connected as {0}", "Verbunden als {0}", "Connecté : {0}"],
     connect: ["Verbinden", "Connect", "Verbinden", "Connecter"],
-    search: ["Zoek in deze kast", "Search this closet", "Hier suchen", "Chercher ici"],
+    search: ["Zoek op deze pagina", "Search this page", "Auf dieser Seite suchen", "Chercher sur cette page"],
     prev: ["Vorige treffer", "Previous match", "Vorheriger Treffer", "Résultat précédent"],
     next: ["Volgende treffer", "Next match", "Nächster Treffer", "Résultat suivant"],
     settings: ["Instellen", "Settings", "Einstellungen", "Réglages"],
@@ -77,7 +80,6 @@
     styles: ["Jouw stijlen", "Your styles", "Deine Stile", "Tes styles"],
     labels: ["Jouw labels", "Your labels", "Deine Labels", "Tes labels"],
     nothing: ["nog geen", "none yet", "noch keine", "aucun pour l'instant"],
-    foot: ["{0} op je wantlist, {1} in je collectie ({2}). ", "{0} in your wantlist, {1} in your collection ({2}). ", "{0} auf deiner Wantlist, {1} in deiner Sammlung ({2}). ", "{0} dans ta wantlist, {1} dans ta collection ({2}). "],
     paused: ["Gepauzeerd, nog {0|titel|titels} na te kijken.", "Paused, {0|title|titles} left to check.", "Pausiert, noch {0|Titel|Titel} zu prüfen.", "En pause, encore {0|titre|titres} à vérifier."],
     busy: ["Discogs kijkt nog {0|titel|titels} na, ongeveer {1|minuut|minuten}.", "Checking {0|more title|more titles} on Discogs, about {1|minute|minutes}.", "Discogs prüft noch {0|Titel|Titel}, etwa {1|Minute|Minuten}.", "Encore {0|titre|titres} à vérifier sur Discogs, environ {1|minute|minutes}."],
     resume: ["Verder", "Resume", "Weiter", "Reprendre"],
@@ -101,6 +103,58 @@
     fit2: ["Past heel goed bij jouw stijlen: {0}", "Fits your styles very well: {0}", "Passt sehr gut zu deinen Stilen: {0}", "Correspond très bien à tes styles : {0}"],
     fit1: ["Past goed bij jouw stijlen: {0}", "Fits your styles: {0}", "Passt gut zu deinen Stilen: {0}", "Correspond à tes styles : {0}"],
     based: [" (afgaand op andere platen van {0})", " (based on other records by {0})", " (nach anderen Platten von {0})", " (d'après d'autres disques de {0})"],
+    tab_find: ["Zoeken", "Find", "Suchen", "Chercher"],
+    tab_page: ["Deze pagina", "This page", "Diese Seite", "Cette page"],
+    tab_sellers: ["Verkopers", "Sellers", "Verkäufer", "Vendeurs"],
+    start: ["Verbind eerst je Discogs", "Connect your Discogs first", "Verbinde zuerst dein Discogs", "Connecte d'abord ton Discogs"],
+    start2: ["Dan weet Sleeves welke platen je zoekt en wat bij je past.", "Then Sleeves knows which records you want and what suits you.", "Dann weiß Sleeves, welche Platten du suchst und was zu dir passt.", "Sleeves saura alors quels disques tu cherches et ce qui te plaît."],
+    start3: ["Discogs verbinden", "Connect Discogs", "Discogs verbinden", "Connecter Discogs"],
+    loading: ["Je Discogs wordt geladen", "Loading your Discogs", "Dein Discogs wird geladen", "Chargement de ton Discogs"],
+    loading2: ["Dat duurt meestal minder dan een minuut.", "This usually takes less than a minute.", "Das dauert meist weniger als eine Minute.", "Cela prend en général moins d'une minute."],
+    searchfor: ["Zoek {0}", "Search {0}", "{0} suchen", "Chercher {0}"],
+    progress: ["{0} van {1} gedaan", "{0} of {1} done", "{0} von {1} erledigt", "{0} sur {1} faits"],
+    skip: ["Overslaan", "Skip", "Überspringen", "Passer"],
+    after: ["Hierna", "Up next", "Danach", "Ensuite"],
+    keyword: ["trefwoord", "keyword", "Suchbegriff", "mot-clé"],
+    onlist: ["{0} op je wantlist", "{0} in your wantlist", "{0} auf der Wantlist", "{0} dans ta wantlist"],
+    bystyle: ["Zoek op stijl", "Search by style", "Nach Stil suchen", "Chercher par style"],
+    thispage: ["Deze pagina", "This page", "Diese Seite", "Cette page"],
+    found: ["{0|resultaat|resultaten}, {1} voor jou", "{0|result|results}, {1} for you", "{0|Ergebnis|Ergebnisse}, {1} für dich", "{0|résultat|résultats}, {1} pour toi"],
+    show: ["Bekijk", "Show", "Ansehen", "Voir"],
+    nextpage: ["Volgende pagina", "Next page", "Nächste Seite", "Page suivante"],
+    finished: ["Je hele lijst is gedaan", "You've been through your whole list", "Deine ganze Liste ist durch", "Toute ta liste est faite"],
+    finished2: ["Na een week komt elke naam vanzelf terug, want er komen steeds nieuwe platen bij.", "Each name comes back after a week, because new records keep appearing.", "Nach einer Woche kommt jeder Name zurück, denn es gibt ständig neue Platten.", "Chaque nom revient après une semaine, car de nouveaux disques arrivent sans cesse."],
+    tosellers: ["Naar de verkopers", "See the sellers", "Zu den Verkäufern", "Voir les vendeurs"],
+    again: ["Begin opnieuw", "Start again", "Neu beginnen", "Recommencer"],
+    nowants: ["Je wantlist is nog leeg", "Your wantlist is still empty", "Deine Wantlist ist noch leer", "Ta wantlist est encore vide"],
+    nowants2: ["Zet platen op je wantlist op Discogs, of voeg artiesten toe bij Trefwoorden in Instellen.", "Add records to your wantlist on Discogs, or add artists under Keywords in Settings.", "Füge auf Discogs Platten zu deiner Wantlist hinzu, oder trage Künstler bei Suchbegriffe in den Einstellungen ein.", "Ajoute des disques à ta wantlist sur Discogs, ou des artistes dans Mots-clés dans les réglages."],
+    how: ["Zo werkt het", "How it works", "So funktioniert es", "Comment ça marche"],
+    how1: ["Klik op de grote zwarte knop. Vinted zoekt dan de volgende artiest van je wantlist.", "Click the big black button. Vinted then searches for the next artist in your wantlist.", "Klick auf den großen schwarzen Knopf. Vinted sucht dann den nächsten Künstler deiner Wantlist.", "Clique sur le grand bouton noir. Vinted cherche alors l'artiste suivant de ta wantlist."],
+    how2: ["Sleeves herkent de platen op de pagina en onthoudt wie ze verkoopt.", "Sleeves recognises the records on the page and remembers who sells them.", "Sleeves erkennt die Platten auf der Seite und merkt sich, wer sie verkauft.", "Sleeves reconnaît les disques de la page et retient qui les vend."],
+    how3: ["Bij Verkopers zie je wie het meeste voor jou heeft. Bestel daar meer platen in een pakket.", "Under Sellers you see who has most for you. Order several records there in one parcel.", "Unter Verkäufer siehst du, wer am meisten für dich hat. Bestell dort mehrere Platten in einem Paket.", "Dans Vendeurs, tu vois qui a le plus pour toi. Commandes-y plusieurs disques en un seul colis."],
+    results: ["{0|resultaat|resultaten} op deze pagina.", "{0|result|results} on this page.", "{0|Ergebnis|Ergebnisse} auf dieser Seite.", "{0|résultat|résultats} sur cette page."],
+    nopage: ["Open een zoekopdracht of de kast van een verkoper. Dan staat hier wat er voor jou bij zit.", "Open a search or a seller's closet. You'll see here what's in it for you.", "Öffne eine Suche oder den Schrank eines Verkäufers. Dann siehst du hier, was für dich dabei ist.", "Ouvre une recherche ou le dressing d'un vendeur. Tu verras ici ce qu'il y a pour toi."],
+    b_seller: ["Verkoper", "Seller", "Verkäufer", "Vendeur"],
+    b_seller2: ["Verkoper, {0} voor jou", "Seller, {0} for you", "Verkäufer, {0} für dich", "Vendeur, {0} pour toi"],
+    nosellers: ["Nog geen verkopers", "No sellers yet", "Noch keine Verkäufer", "Pas encore de vendeurs"],
+    nosellers2: ["Zoek eerst een paar artiesten van je wantlist. Sleeves onthoudt wie er platen voor jou heeft.", "First search a few artists from your wantlist. Sleeves remembers who has records for you.", "Such zuerst ein paar Künstler deiner Wantlist. Sleeves merkt sich, wer Platten für dich hat.", "Cherche d'abord quelques artistes de ta wantlist. Sleeves retient qui a des disques pour toi."],
+    tofind: ["Begin met zoeken", "Start searching", "Suche starten", "Commencer à chercher"],
+    noname: ["Verkoper {0}", "Seller {0}", "Verkäufer {0}", "Vendeur {0}"],
+    foryou: ["{0} voor jou", "{0} for you", "{0} für dich", "{0} pour toi"],
+    together: ["Samen {0}.", "Together {0}.", "Zusammen {0}.", "Ensemble {0}."],
+    seen: ["Hele kast bekeken op {0}.", "Whole closet checked on {0}.", "Ganzer Schrank geprüft am {0}.", "Dressing entier vu le {0}."],
+    partly: ["Kast nog niet helemaal bekeken.", "Closet not fully checked yet.", "Schrank noch nicht ganz geprüft.", "Dressing pas encore vu en entier."],
+    unseen: ["Kast nog niet geopend, misschien zit er meer in.", "Closet not opened yet, there may be more.", "Schrank noch nicht geöffnet, vielleicht ist mehr drin.", "Dressing pas encore ouvert, il y a peut-être plus."],
+    tothe: ["Open de kast", "Open closet", "Schrank öffnen", "Ouvrir le dressing"],
+    youhere: ["Toon op deze pagina", "Show on this page", "Auf dieser Seite zeigen", "Voir sur cette page"],
+    less: ["Toon minder", "Show less", "Weniger zeigen", "En voir moins"],
+    allof: ["Toon alle {0}", "Show all {0}", "Alle {0} zeigen", "Voir les {0}"],
+    hide: ["Verberg", "Hide", "Ausblenden", "Masquer"],
+    unhide: ["Zet terug", "Put back", "Wieder einblenden", "Remettre"],
+    showhidden: ["Toon {0} verborgen", "Show {0} hidden", "{0} ausgeblendete zeigen", "Voir {0} masqués"],
+    hidehidden: ["Verborgen niet tonen", "Don't show hidden", "Ausgeblendete nicht zeigen", "Ne pas voir les masqués"],
+    clear: ["Lijst wissen", "Clear list", "Liste leeren", "Vider la liste"],
+    clear2: ["Zeker? Klik nog eens", "Sure? Click again", "Sicher? Noch einmal klicken", "Sûr ? Clique encore"],
   };
 
   // {0} becomes the value, {0|match|matches} becomes "1 match" or "5 matches"
@@ -147,6 +201,7 @@
   const CLOTHES = setOf(`shirt tshirt tee hoodie trui pull sweater sweat jeans broek pantalon jurk robe jas veste jacket
     schoenen chaussures shoes sneakers rok jupe top blouse maat taille size pet cap sokken socks tas sac bag poster
     boek livre book mok mug sjaal pyjama bikini legging short shorts`);
+  const SOFT = setOf(`size top short pull sweat jeans shoes cap pet bag book robe veste jacket jas rok`);
 
   // Artist names that are also ordinary words: only count them when this is clearly music
   const COMMON = setOf(`queen kiss prince blur pulp suede hole bush cream faith heart garbage placebo genesis live
@@ -314,7 +369,9 @@
     if (!tk.length) return null;
     const tkSet = new Set(tk);
     const music = tk.some((t) => MUSIC.has(t));
-    const clothes = !music && (tk.some((t) => CLOTHES.has(t)) || /\bt[- ]?shirt/i.test(title));
+    // "Omni Trio - Byte Size Life" is a record: words like size only count when we don't know the artist
+    const known = parts.dash && [...parts.names].some((n) => (ix.byFirst.get(n.split(' ')[0]) || []).some((a) => a.tk.join(' ') === n));
+    const clothes = !music && (tk.some((t) => CLOTHES.has(t) && !(known && SOFT.has(t))) || /\bt[- ]?shirt/i.test(title));
     let best = null;
     const offer = (tier, why, id) => { if (!best || RANK[tier] < RANK[best.tier]) best = { tier, why, id }; };
 
@@ -379,7 +436,7 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.10 (personal use)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.11 (personal use)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -707,7 +764,9 @@
     if (!title && m[2]) { try { title = decodeURIComponent(m[2]).replace(/-/g, ' '); } catch (e) { title = m[2].replace(/-/g, ' '); } }
     if (!title) return null;
     const price = (raw.slice(title.length).match(PRICE) || [''])[0].trim();
-    return { id: m[1], href: new URL(href, location.origin).href, title, price, card };
+    // "Sold" or "Reserved" is shown as a bar over the photo
+    const sold = !!card.querySelector('[data-testid$="--status"], [data-testid$="--status-text"]');
+    return { id: m[1], href: new URL(href, location.origin).href, title, price, card, sold };
   }
 
   /* ------------------------------------------------------------------ *
@@ -718,99 +777,158 @@
     want: { color: '#d62839' },
     artist: { color: '#1d5fd1' },
     label: { color: '#1f8a5b' },
-    taste: { color: '#7a3fc4' },
+    taste: { color: '#d98300' },
     have: { color: '#8a8a86' },
   };
+  const TIPS = ['want', 'artist', 'label', 'taste'];
 
   const CSS = `
-    :host { all: initial; }
+    :host { all: initial; --ink: #1b1b1a; --mute: #5f5e5a; --line: #dddcd7; --soft: #f4f3f0; --blue: #1d5fd1; }
     * { box-sizing: border-box; font-family: inherit; }
-    .wrap { position: fixed; right: 16px; bottom: 16px; z-index: 2147483000; font: 14px/1.4 "Helvetica Neue", Arial, sans-serif; color: #1b1b1a; }
-    button { font-size: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
-    button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid #1d5fd1; outline-offset: 1px; }
-    .pill { background: #1b1b1a; color: #fff; padding: 0 18px; height: 46px; border-radius: 4px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.25); }
-    .pill b { display: inline-block; background: #d62839; border-radius: 3px; padding: 0 7px; margin-left: 8px; }
-    .panel { width: 380px; max-height: min(640px, calc(100vh - 32px)); display: flex; flex-direction: column; background: #fbfaf7; border: 1px solid #1b1b1a; border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.28); overflow: hidden; }
-    .head { display: flex; align-items: center; background: #1b1b1a; color: #fff; padding-left: 14px; }
-    .head strong { flex: 1; font-size: 15px; }
-    .head button { height: 44px; padding: 0 13px; color: #fff; }
+    .wrap { position: fixed; right: 16px; bottom: 16px; z-index: 2147483000; font: 14px/1.4 "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .pill { display: flex; align-items: center; gap: 10px; color: #fff; padding: 0 16px; height: 48px; border-radius: 4px; font-size: 15px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.25); background: var(--ink); }
+    .pill b { background: #fff; color: var(--ink); border-radius: 12px; padding: 1px 9px; font-size: 14px; }
+    .panel { width: 404px; height: min(700px, calc(100vh - 32px)); display: flex; flex-direction: column; background: #fff; border: 1px solid var(--ink); border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.28); overflow: hidden; }
+    .head { display: flex; align-items: center; padding-left: 16px; flex: none; background: var(--ink); color: #fff; }
+    .head strong { flex: 1; font-size: 17px; font-weight: 700; }
+    .head button { height: 48px; padding: 0 14px; font-weight: 600; }
     .head button:hover { background: #3a3a38; }
-    .search { display: flex; gap: 6px; padding: 12px 12px 6px; }
-    .search input { flex: 1; min-width: 0; }
-    input, textarea { font-size: 16px; padding: 9px 10px; border: 1px solid #8f8d86; border-radius: 4px; background: #fff; color: #1b1b1a; width: 100%; }
-    .step { width: 42px; border: 1px solid #8f8d86 !important; border-radius: 4px; background: #fff !important; font-weight: 700; }
-    .step:disabled { opacity: .4; cursor: default; }
-    .load { margin: 0 12px 8px; padding: 8px 10px; font-size: 13px; background: #fff0b8; border-left: 4px solid #d99a00; }
-    .load.full { background: #e4f3ea; border-color: #1f8a5b; }
+    .head button:focus-visible { outline-offset: -5px; outline-color: #fff; }
+
+    .tabs { display: flex; flex: none; border-bottom: 1px solid var(--line); }
+    .tabs button { flex: 1; height: 48px; font-weight: 600; color: var(--mute); border-bottom: 3px solid transparent; }
+    .tabs button:hover { background: var(--soft); }
+    .tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--ink); }
+    .tabs button:focus-visible { outline-offset: -4px; }
+    .tabs b { display: inline-block; min-width: 20px; margin-left: 5px; padding: 0 6px; border-radius: 10px; background: #e9e8e4; color: var(--ink); font-size: 12px; line-height: 19px; }
+    .tabs [aria-selected="true"] b { background: var(--ink); color: #fff; }
+
+    .view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .pad { padding: 14px 16px; }
+    h2 { margin: 0 0 8px; font-size: 15px; font-weight: 700; }
+    p { margin: 0; color: var(--mute); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 12px; border: 1px solid #aaa9a4; border-radius: 4px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .btn:hover { background: var(--soft); border-color: var(--ink); }
+    .btn.main { min-height: 44px; padding: 0 18px; background: var(--ink); border-color: var(--ink); color: #fff; font-size: 15px; }
+    .btn.main:hover { background: #3a3a38; }
+    .btn.go { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn.go:hover { background: #3a3a38; }
+    .btn:disabled { opacity: .45; cursor: default; }
+    .btn.quiet { border-color: transparent; color: var(--mute); }
+    .btns { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .bead { display: inline-block; flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--c); }
+
+    /* find */
+    .hero { background: var(--soft); border-bottom: 1px solid var(--line); }
+    .hero .btn.main { width: 100%; min-height: 52px; font-size: 17px; white-space: normal; text-align: center; }
+    .hero .under { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 13px; color: var(--mute); }
+    .found { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); }
+    .found div { flex: 1; min-width: 0; }
+    .found b, .found span { display: block; overflow-wrap: anywhere; }
+    .found span { font-size: 13px; color: var(--mute); }
+    .queue { list-style: none; margin: 0; padding: 0; }
+    .queue a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 16px; border-top: 1px solid var(--line); }
+    .queue a:hover { background: var(--soft); }
+    .queue b { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+    .queue span { font-size: 13px; color: var(--mute); }
+    details { border-top: 1px solid var(--line); }
+    summary { padding: 12px 16px; cursor: pointer; font-weight: 600; }
+    details ol { margin: 0; padding: 0 16px 14px 34px; color: var(--mute); }
+    details li { margin-bottom: 4px; }
+
+    /* page */
+    .search { display: flex; gap: 6px; padding: 12px 16px 8px; flex: none; }
+    input { font: inherit; font-size: 16px; padding: 9px 11px; border: 1px solid #8f8e89; border-radius: 4px; background: #fff; color: var(--ink); width: 100%; min-width: 0; flex: 1; }
+    .step { width: 42px; padding: 0; font-size: 16px; }
+    .load { margin: 0 16px 10px; padding: 8px 10px; font-size: 13px; background: #fff4cc; border-left: 4px solid #e0a800; flex: none; }
+    .load.full { background: var(--soft); border-color: #1f8a5b; }
     .bar { height: 6px; margin-top: 6px; background: #fff; }
-    .bar i { display: block; height: 100%; background: #d99a00; }
-    .count { padding: 0 12px 8px; font-size: 13px; color: #55534d; }
-    .chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 12px 10px; border-bottom: 1px solid #d9d6cd; }
-    .chip { min-height: 32px; padding: 0 7px; border: 1px solid #b9b6ad; border-radius: 4px; background: #fff; font-size: 13px; }
-    .chip i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 1px; background: var(--c); }
-    .chip[aria-pressed="true"] { background: #1b1b1a; color: #fff; border-color: #1b1b1a; }
-    .scan { display: flex; align-items: center; gap: 10px; padding: 7px 12px; font-size: 13px; background: #f1ecfa; border-bottom: 1px solid #d9d6cd; }
+    .bar i { display: block; height: 100%; background: #e0a800; }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 16px 10px; flex: none; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 9px 0 7px; border: 1px solid #c4c3be; border-radius: 16px; font-size: 13px; }
+    .chip:hover { background: var(--soft); }
+    .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .count { padding: 0 16px 8px; font-size: 13px; color: var(--mute); flex: none; }
+    .row { padding: 11px 16px 12px 14px; border-top: 1px solid var(--line); }
+    .row.now { background: #fff4cc; }
+    .row .top { display: flex; align-items: flex-start; gap: 9px; width: 100%; text-align: left; }
+    .row .top .bead { margin-top: 4px; }
+    .row .t { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+    .row button.top:hover .t { text-decoration: underline; }
+    .row .pr { font-weight: 700; white-space: nowrap; }
+    .row .w { margin: 2px 0 0 20px; font-size: 13px; color: var(--mute); overflow-wrap: anywhere; }
+    .row .y { color: var(--ink); }
+    .row .btns { margin: 8px 0 0 20px; }
+    .empty { padding: 18px 16px; color: var(--mute); }
+
+    /* sellers */
+    .seller { padding: 14px 16px; border-top: 1px solid var(--line); }
+    .seller:first-child { border-top: 0; }
+    .seller .name { display: flex; align-items: baseline; gap: 8px; }
+    .seller .name b { flex: 1; min-width: 0; font-size: 16px; overflow-wrap: anywhere; }
+    .seller .name span { font-weight: 700; white-space: nowrap; }
+    .beads { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 5px 0 0; font-size: 13px; }
+    .beads span { display: inline-flex; align-items: center; gap: 5px; }
+    .seller .note { font-size: 13px; margin-top: 3px; }
+    .seller ul { list-style: none; margin: 8px 0 0; padding: 0; }
+    .seller li a { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; font-size: 13px; }
+    .seller li a:hover span { text-decoration: underline; }
+    .seller li .bead { width: 8px; height: 8px; margin-top: 5px; }
+    .seller li span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .seller li em { font-style: normal; white-space: nowrap; color: var(--mute); }
+    .seller .btns { margin-top: 10px; }
+    .tail { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px; border-top: 1px solid var(--line); }
+
+    .scan { display: flex; align-items: center; gap: 10px; padding: 5px 8px 5px 16px; font-size: 13px; background: var(--soft); border-top: 1px solid var(--line); flex: none; }
     .scan span { flex: 1; }
-    .scan button { min-height: 32px; padding: 0 8px; color: #5b2a9c; font-weight: 600; text-decoration: underline; }
-    .list { overflow-y: auto; flex: 1; min-height: 80px; overscroll-behavior: contain; }
-    .row { display: flex; align-items: stretch; border-bottom: 1px solid #e6e3da; border-left: 10px solid var(--c); background: #fff; }
-    .row.now { background: #fff4c7; }
-    .row .go { flex: 1; min-width: 0; text-align: left; padding: 9px 10px; }
-    .row .go:hover { background: rgba(0,0,0,.04); }
-    .row .t { display: block; font-weight: 600; overflow-wrap: anywhere; }
-    .row .w { display: block; font-size: 12.5px; color: #55534d; overflow-wrap: anywhere; }
-    .row .y { color: #1b1b1a; margin-top: 3px; }
-    .row .side { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 2px; padding: 6px 12px; font-size: 13px; white-space: nowrap; }
-    .row .side b { font-weight: 600; }
-    .row a { color: #1d4fae; text-decoration: none; padding: 2px 0; }
-    .row a:hover { text-decoration: underline; }
-    .empty { padding: 18px 14px; color: #55534d; }
-    .foot { padding: 8px 12px; font-size: 12px; color: #55534d; border-top: 1px solid #d9d6cd; }
-    .foot a { color: #1d4fae; }
-    .head button:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
-    .set { overflow-y: auto; }
-    .set section { padding: 14px; border-bottom: 1px solid #e3e0d7; }
-    .set h3 { margin: 0; font-size: 14px; font-weight: 700; }
-    .set p { margin: 1px 0 8px; font-size: 13px; color: #55534d; }
-    .set p a { color: #1d4fae; }
-    .set h3 + div { margin-top: 8px; }
+    .foot { padding: 7px 16px; font-size: 12px; color: var(--mute); border-top: 1px solid var(--line); flex: none; }
+    .foot a { color: var(--blue); text-decoration: underline; }
+
+    /* settings */
+    .set section { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+    .set h2 { margin: 0; }
+    .set p { margin: 1px 0 8px; font-size: 13px; }
+    .set p a { color: var(--blue); text-decoration: underline; }
+    .set h2 + div { margin-top: 8px; }
     .addrow { display: flex; gap: 6px; }
-    .addrow input { flex: 1; min-width: 0; }
     .addrow + p { margin: 6px 0 0; }
-    .plus { width: 42px; border: 1px solid #8f8d86 !important; border-radius: 4px; background: #fff !important; font-size: 20px !important; }
+    .plus { width: 44px; padding: 0; font-size: 20px; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .tag { display: inline-flex; align-items: center; max-width: 100%; padding-left: 10px; background: #e9e6dc; border-radius: 4px; font-size: 13px; overflow-wrap: anywhere; }
-    .tag button { width: 32px; height: 32px; flex: none; color: #55534d; }
+    .tag { display: inline-flex; align-items: center; max-width: 100%; padding-left: 12px; background: var(--soft); border: 1px solid #c4c3be; border-radius: 16px; font-size: 13px; overflow-wrap: anywhere; }
+    .tag button { width: 32px; height: 30px; flex: none; color: var(--mute); }
     .tag button:hover { color: #b01526; }
     .linked { display: flex; align-items: center; gap: 10px; }
     .linked div { flex: 1; min-width: 0; }
     .linked b, .linked span { display: block; overflow-wrap: anywhere; }
-    .linked b { font-weight: 400; }
-    .linked span { font-size: 13px; color: #55534d; }
-    .linked button { min-height: 36px; padding: 0 4px; color: #1d4fae; text-decoration: underline; }
-    .langs { display: flex; padding: 10px 14px 14px; gap: 4px; }
-    .langs button { flex: 1; min-height: 34px; font-size: 13px; border-radius: 4px; color: #55534d; }
-    .langs button:hover { background: #ece9e0; }
-    .langs button[aria-pressed="true"] { background: #1b1b1a; color: #fff; }
-    .main { background: #1b1b1a !important; color: #fff !important; min-height: 44px; padding: 0 16px !important; border-radius: 4px; font-weight: 600; white-space: nowrap; }
-    .main:disabled { opacity: .6; cursor: default; }
+    .linked span { font-size: 13px; color: var(--mute); }
+    .langs { display: flex; padding: 12px 16px 16px; gap: 6px; }
+    .langs button { flex: 1; min-height: 36px; font-size: 13px; border-radius: 4px; color: var(--mute); }
+    .langs button:hover { background: var(--soft); }
+    .langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
     .msg { margin-top: 8px; font-size: 13px; }
     .msg:empty { display: none; }
-    .mine { font-size: 13px; border-bottom: 1px solid #e3e0d7; }
-    .mine summary { padding: 12px 14px; cursor: pointer; }
-    .mine div { padding: 0 14px 12px; }
-    .mine b { display: block; margin-top: 6px; }
     .msg.bad { color: #b01526; }
+    .mine { font-size: 13px; border-top: 0; border-bottom: 1px solid var(--line); }
+    .mine div { padding: 0 16px 12px; }
+    .mine b { display: block; margin-top: 6px; }
     [hidden] { display: none !important; }
     @media (max-width: 560px) {
-      .wrap { right: 8px; left: 8px; bottom: 8px; text-align: right; }
-      .panel { width: 100%; max-height: 56vh; text-align: left; }
+      .wrap { right: 8px; left: 8px; bottom: 8px; }
+      .pill { margin-left: auto; }
+      .panel { width: 100%; height: 62vh; }
     }
   `;
 
   const el = (tag, props = {}, ...kids) => {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(props)) {
+      if (v == null) continue;
       if (k === 'class') n.className = v;
       else if (k === 'style') n.style.cssText = v;
       else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
@@ -820,11 +938,13 @@
     n.append(...kids.filter((x) => x != null));
     return n;
   };
+  const bead = (tier) => el('i', { class: 'bead', style: `--c:${TIERS[tier] ? TIERS[tier].color : '#c9c6bd'}` });
 
   const S = {
-    items: new Map(), total: 0, member: '', query: '', filter: null, now: null, open: true, settings: false,
+    items: new Map(), total: 0, page: '', key: '', query: '', filter: null, now: null, open: true, settings: false, tab: 'find',
     cfg: { token: '', own: '', like: '' }, data: null, ix: buildIndex(null, ''), taste: null, busy: false, limit: 60,
     look: { at: Date.now(), m: {} }, pause: false, running: false, edit: false, down: false, late: false,
+    sellers: {}, hide: {}, done: {}, back: {}, sent: new Map(), wide: new Set(), all: false, sure: false,
   };
 
   const host = el('div', { id: 'sleeves-panel' });
@@ -840,6 +960,10 @@
   for (const ev of ['keydown', 'keyup', 'keypress']) root.addEventListener(ev, (e) => e.stopPropagation());
 
   const ui = {};
+  // Remember fixed texts so they change along with the language
+  const fixed = [];
+  const say1 = (tag, key, props) => { const n = el(tag, props); fixed.push([n, key]); return n; };
+  const ext = (href, text) => el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: text });
 
   // List of tags: type, press Enter, click the cross to remove. Saves right away
   function tags(key, split, hint) {
@@ -852,9 +976,9 @@
         if (split.test(t)) { e.preventDefault(); add(t); }
       },
     });
-    const plus = el('button', { class: 'plus', type: 'button', textContent: '+', onclick: () => { add(input.value); input.focus(); } });
+    const plus = el('button', { class: 'btn plus', type: 'button', textContent: '+', onclick: () => { add(input.value); input.focus(); } });
     const read = () => String(S.cfg[key] || '').split(split).map((x) => x.trim()).filter(Boolean);
-    const write = (a) => { S.cfg[key] = a.join(key === 'like' ? ', ' : '\n'); GM.setValue('cfg', S.cfg); draw(); rejudge(); };
+    const write = (a) => { S.cfg[key] = a.join(key === 'like' ? ', ' : '\n'); GM.setValue('cfg', S.cfg); draw(); rejudge(true); };
     const add = (text) => {
       const now = read();
       for (const x of String(text).split(split).map((y) => y.trim()).filter(Boolean)) {
@@ -871,35 +995,45 @@
       list.replaceChildren(...a.map((x) => el('span', { class: 'tag' }, x,
         el('button', { type: 'button', 'aria-label': tr('drop', x), textContent: '✕', onclick: () => write(read().filter((y) => y !== x)) }))));
     };
-    return { box: el('div', {}, el('div', { class: 'addrow' }, input, plus), list), draw };
+    return { box: el('div', {}, el('div', { class: 'addrow' }, input, plus), list), draw, read };
   }
+
   ui.pill = el('button', { class: 'pill', type: 'button', onclick: () => setOpen(true) });
+
+  // Tab 1: work through your wantlist
+  ui.find = el('div', { class: 'view', role: 'tabpanel' }, el('div', { class: 'scroll' }));
+  ui.how = el('details', {}, say1('summary', 'how'), el('ol', {}, say1('li', 'how1'), say1('li', 'how2'), say1('li', 'how3')));
+
+  // Tab 2: what is on this page
   ui.q = el('input', {
     type: 'search', autocomplete: 'off',
     oninput: () => { S.query = ui.q.value; S.now = null; S.limit = 60; render(); },
     onkeydown: (e) => { if (e.key === 'Enter') { e.preventDefault(); step(e.shiftKey ? -1 : 1); } },
   });
-  ui.prev = el('button', { class: 'step', type: 'button', textContent: '↑', onclick: () => step(-1) });
-  ui.next = el('button', { class: 'step', type: 'button', textContent: '↓', onclick: () => step(1) });
-  ui.count = el('div', { class: 'count', role: 'status' });
+  ui.prev = el('button', { class: 'btn step', type: 'button', textContent: '↑', onclick: () => step(-1) });
+  ui.next = el('button', { class: 'btn step', type: 'button', textContent: '↓', onclick: () => step(1) });
   ui.loadText = el('span');
   ui.fill = el('i');
   ui.bar = el('div', { class: 'bar' }, ui.fill);
   ui.load = el('div', { class: 'load', role: 'status' }, ui.loadText, ui.bar);
+  ui.count = el('div', { class: 'count', role: 'status' });
   ui.chips = el('div', { class: 'chips' });
-  ui.list = el('div', { class: 'list' });
-  ui.foot = el('div', { class: 'foot' });
+  ui.list = el('div', { class: 'scroll list' });
+  ui.tools = el('div', { style: 'display:contents' }, el('div', { class: 'search' }, ui.q, ui.prev, ui.next), ui.load, ui.chips, ui.count);
+  ui.page = el('div', { class: 'view', role: 'tabpanel' }, ui.tools, ui.list);
+
+  // Tab 3: who has most for you
+  ui.sellers = el('div', { class: 'view', role: 'tabpanel' }, el('div', { class: 'scroll' }));
+
   ui.scan = el('div', { class: 'scan' });
+  ui.foot = el('div', { class: 'foot' });
+
+  // Settings
   ui.token = el('input', { type: 'password', id: 't', autocomplete: 'off', onkeydown: (e) => { if (e.key === 'Enter') save(); } });
   ui.own = tags('own', /[\n;]+/, 'ownph');
   ui.like = tags('like', /[,\n;]+/, 'likeph');
-  ui.save = el('button', { class: 'main', type: 'button', onclick: () => save() });
+  ui.save = el('button', { class: 'btn main', type: 'button', onclick: () => save() });
   ui.msg = el('div', { class: 'msg', role: 'status' });
-  const ext = (href, text) => el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: text });
-
-  // Remember fixed texts so they change along with the language
-  const fixed = [];
-  const say1 = (tag, key, props) => { const n = el(tag, props); fixed.push([n, key]); return n; };
   ui.lang = el('div', { class: 'langs', role: 'group' }, ...Object.entries(LANGS).map(([k, n]) => el('button', {
     type: 'button', lang: k, 'data-l': k, textContent: n, onclick: () => setLang(k),
   })));
@@ -907,10 +1041,25 @@
   ui.who = el('b');
   ui.sums = el('span');
   ui.linked = el('div', { class: 'linked' }, el('div', {}, ui.who, ui.sums),
-    say1('button', 'change', { type: 'button', onclick: () => { S.edit = true; account(); ui.token.focus(); } }));
+    say1('button', 'change', { class: 'btn', type: 'button', onclick: () => { S.edit = true; account(); ui.token.focus(); } }));
   ui.login = el('div', {}, el('div', { class: 'addrow' }, ui.token, ui.save),
     el('p', {}, say1('span', 'tok1'), say1('a', 'tok2', { href: 'https://www.discogs.com/settings/developers', target: '_blank', rel: 'noopener noreferrer' }), say1('span', 'tok3')));
+  ui.set = el('div', { class: 'scroll set' },
+    el('section', {}, el('h2', { textContent: 'Discogs' }), ui.linked, ui.login, ui.msg),
+    el('section', {}, el('h2', {}, say1('label', 'own', { htmlFor: 'f_own' })), say1('p', 'own2'), ui.own.box),
+    el('section', {}, el('h2', {}, say1('label', 'like', { htmlFor: 'f_like' })), say1('p', 'like2'), ui.like.box),
+    ui.mine,
+    ui.lang);
+
+  ui.gear = el('button', { type: 'button', onclick: () => { S.settings = !S.settings; layout(); render(); } });
   ui.fold = el('button', { type: 'button', textContent: '✕', onclick: () => setOpen(false) });
+  ui.tabs = el('div', { class: 'tabs', role: 'tablist' }, ...['find', 'page', 'sellers'].map((k) => el('button', {
+    type: 'button', role: 'tab', 'data-t': k, onclick: () => setTab(k),
+  })));
+  ui.panel = el('section', { class: 'panel', 'aria-label': 'Sleeves' },
+    el('div', { class: 'head' }, el('strong', { textContent: 'Sleeves' }), ui.gear, ui.fold),
+    ui.tabs, ui.find, ui.page, ui.sellers, ui.set, ui.scan, ui.foot);
+  root.append(el('div', { class: 'wrap' }, ui.pill, ui.panel));
 
   // Connected? One line is enough, otherwise show the token field
   function account() {
@@ -949,41 +1098,36 @@
     rejudge();
   }
 
-  ui.search = el('div', { style: 'display:contents' },
-    el('div', { class: 'search' }, ui.q, ui.prev, ui.next), ui.load, ui.count, ui.chips, ui.scan, ui.list, ui.foot);
-  ui.set = el('div', { class: 'set' },
-    el('section', {},
-      el('h3', { textContent: 'Discogs' }),
-      ui.linked, ui.login, ui.msg),
-    el('section', {}, el('h3', {}, say1('label', 'own', { htmlFor: 'f_own' })), say1('p', 'own2'), ui.own.box),
-    el('section', {}, el('h3', {}, say1('label', 'like', { htmlFor: 'f_like' })), say1('p', 'like2'), ui.like.box),
-    ui.mine,
-    ui.lang);
-  ui.gear = el('button', { type: 'button', onclick: () => { S.settings = !S.settings; layout(); } });
-  ui.panel = el('section', { class: 'panel', 'aria-label': 'Sleeves' },
-    el('div', { class: 'head' }, el('strong', { textContent: 'Sleeves' }), ui.gear,
-      ui.fold),
-    ui.search, ui.set);
-  root.append(el('div', { class: 'wrap' }, ui.pill, ui.panel));
+  function setOpen(v) { S.open = v; GM.setValue('open', v); layout(); render(); }
 
-  function setOpen(v) { S.open = v; GM.setValue('open', v); layout(); }
+  function setTab(k) {
+    S.tab = k; S.settings = false; S.sure = false;
+    GM.setValue('tab', k);
+    layout();
+    render();
+  }
 
   function layout() {
     ui.panel.hidden = !S.open;
     ui.pill.hidden = S.open;
-    ui.search.style.display = S.settings ? 'none' : 'contents';
     ui.set.hidden = !S.settings;
+    for (const k of ['find', 'page', 'sellers']) ui[k].hidden = S.settings || S.tab !== k;
+    for (const b of ui.tabs.children) b.setAttribute('aria-selected', String(!S.settings && b.getAttribute('data-t') === S.tab));
     ui.gear.textContent = tr(S.settings ? 'back' : 'settings');
   }
+
+  /* --- drawing ------------------------------------------------------ */
+
+  const isTip = (it) => !!it.hit && it.hit.tier !== 'have' && !it.sold;
 
   // What should the list show right now?
   function hits() {
     const q = norm(S.query).split(' ').filter(Boolean);
     const all = [...S.items.values()];
-    const byFilter = (it) => !S.filter || (it.hit && it.hit.tier === S.filter);
+    const byFilter = (it) => !S.filter || (it.hit && it.hit.tier === S.filter && !it.sold);
     if (q.length) return all.filter((it) => byFilter(it) && q.every((w) => it.norm.includes(w)));
     if (S.filter) return all.filter(byFilter);
-    return all.filter((it) => it.hit && it.hit.tier !== 'have')
+    return all.filter(isTip)
       .sort((a, b) => RANK[a.hit.tier] - RANK[b.hit.tier] || (b.hit.score || 0) - (a.hit.score || 0) || a.order - b.order);
   }
 
@@ -992,7 +1136,7 @@
     const on = new Set(hits().map((h) => h.id));
     for (const it of S.items.values()) {
       const st = it.card.style;
-      const c = it.hit && it.hit.tier !== 'have' ? TIERS[it.hit.tier].color : '';
+      const c = isTip(it) ? TIERS[it.hit.tier].color : '';
       const isHit = searching ? on.has(it.id) : !!c;
       const line = it.id === S.now ? '5px solid #f2b705' : isHit ? `3px solid ${c || '#1b1b1a'}` : '';
       // Cards fade instead of disappearing: hiding them would shift the page and make Vinted load everything by itself
@@ -1005,63 +1149,23 @@
 
   function render() {
     if (S.down) { S.late = true; return; } // don't refresh during a click
-    const total = S.items.size;
-    const found = hits();
-    const searching = !!norm(S.query);
     const n = { want: 0, artist: 0, label: 0, taste: 0, have: 0 };
-    for (const it of S.items.values()) if (it.hit) n[it.hit.tier]++;
-    const tips = n.want + n.artist + n.label + n.taste;
+    for (const it of S.items.values()) if (it.hit && !it.sold) n[it.hit.tier]++;
+    const tips = TIPS.reduce((a, k) => a + n[k], 0);
+    const ranked = ranking();
 
     ui.pill.replaceChildren('Sleeves', ...(tips ? [el('b', { textContent: String(tips) })] : []));
-    ui.count.textContent = searching || S.filter ? tr('count_hits', found.length, total) : '';
-    ui.count.hidden = !ui.count.textContent;
-    // We can only search what is loaded: show how far you have scrolled
-    const full = S.total > 0 && total >= S.total;
-    ui.load.className = full ? 'load full' : 'load';
-    ui.loadText.textContent = full ? tr('all', total) : S.total ? tr('scroll', total, S.total) : tr('scroll0', total);
-    ui.bar.hidden = full || !S.total;
-    ui.fill.style.width = `${S.total ? Math.min(100, total / S.total * 100) : 0}%`;
-    ui.prev.disabled = ui.next.disabled = !found.length;
-
-    ui.chips.hidden = !S.data && !S.ix.own.length;
-    ui.chips.replaceChildren(...Object.entries(TIERS).map(([k, t]) => el('button', {
-      class: 'chip', type: 'button', 'aria-pressed': String(S.filter === k), style: `--c:${t.color}`,
-      onclick: () => { S.filter = S.filter === k ? null : k; S.now = null; S.limit = 60; render(); },
-    }, el('i'), `${tr(`t_${k}`)} ${n[k]}`)));
-
-    const rows = found.slice(0, S.limit).map((it) => {
-      const tier = it.hit && TIERS[it.hit.tier];
-      const dc = discogsLink(it);
-      return el('div', { class: `row${it.id === S.now ? ' now' : ''}`, style: `--c:${tier ? tier.color : '#c9c6bd'}` },
-        el('button', { class: 'go', type: 'button', onclick: () => jump(it) },
-          el('span', { class: 't', textContent: it.title }),
-          it.look && !it.look.half ? el('span', { class: 'w', textContent: [it.look.l[0], it.look.y, it.look.s.slice(0, 4).join(', ')].filter(Boolean).join(' | ') }) : null,
-          it.hit ? el('span', { class: 'w y', textContent: it.hit.why }) : null),
-        el('div', { class: 'side' },
-          it.price ? el('b', { textContent: it.price }) : null,
-          el('a', { href: it.href, target: '_blank', rel: 'noopener', 'aria-label': tr('a_open', it.title), textContent: 'Vinted' }),
-          dc ? el('a', { href: dc.href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': tr(dc.exact ? 'a_view' : 'a_find', it.title), textContent: dc.exact ? 'Discogs' : tr('find_dc') }) : null));
-    });
-    if (found.length > S.limit) {
-      rows.push(el('button', { class: 'empty', type: 'button', textContent: tr('more', found.length - S.limit), onclick: () => { S.limit += 200; render(); } }));
+    const num = { find: 0, page: tips, sellers: ranked.length };
+    for (const b of ui.tabs.children) {
+      const k = b.getAttribute('data-t');
+      b.replaceChildren(tr(`tab_${k}`), ...(num[k] ? [el('b', { textContent: String(num[k]) })] : []));
     }
-    if (!rows.length) {
-      rows.push(el('div', { class: 'empty', textContent: searching || S.filter
-        ? tr('none_found')
-        : S.data || S.ix.own.length
-          ? tr('none_tips')
-          : tr('hello') }));
+    if (S.open && !S.settings) {
+      if (S.tab === 'find') drawFind(tips);
+      if (S.tab === 'page') drawPage(n);
+      if (S.tab === 'sellers') drawSellers(ranked);
     }
-    const top = ui.list.scrollTop;
-    ui.list.replaceChildren(...rows);
-    ui.list.scrollTop = top;
 
-    if (S.data) {
-      const when = new Date(S.data.at).toLocaleTimeString(lang === 'en' ? 'en-GB' : lang, { hour: '2-digit', minute: '2-digit' });
-      const st = S.data.styles.slice(0, 4).map((x) => x[0]).join(', ');
-      ui.foot.replaceChildren(`${st ? `${tr('styles')}: ${st}. ` : ''}${tr('foot', S.data.wants.length, S.data.coll.length, when)}`,
-        ext('https://www.discogs.com', 'Data provided by Discogs.'));
-    }
     account();
     ui.mine.hidden = !S.data || !S.data.styles.length;
     if (!ui.mine.hidden) {
@@ -1069,10 +1173,165 @@
         el('b', { textContent: tr('styles') }), S.data.styles.slice(0, 12).map((x) => x[0]).join(', '),
         el('b', { textContent: tr('labels') }), S.data.liked.slice(0, 25).map((l) => `${l.name} (${l.n})`).join(', ') || tr('nothing'));
     }
+    if (S.data) ui.foot.replaceChildren(`${tr('linked2', S.data.wants.length, S.data.coll.length)}. `, ext('https://www.discogs.com', 'Data provided by Discogs.'));
     ui.foot.hidden = !S.data && !ui.foot.textContent;
     status();
     paint();
   }
+
+  // Keep the scroll position and keyboard focus when a list is redrawn
+  function fill(box, nodes) {
+    const top = box.scrollTop;
+    const stops = () => [...box.querySelectorAll('a, button, summary')];
+    const at = box.contains(root.activeElement) ? stops().indexOf(root.activeElement) : -1;
+    box.replaceChildren(...nodes.filter(Boolean));
+    box.scrollTop = top;
+    if (at >= 0 && stops()[at]) stops()[at].focus({ preventScroll: true });
+  }
+
+  function drawFind(tips) {
+    const out = [];
+    // Open the explanation the first time, until there are sellers to show
+    if (!ui.how.dataset.set) { ui.how.dataset.set = '1'; ui.how.open = !Object.keys(S.sellers).length; }
+    if (!S.data && S.busy) {
+      fill(ui.find.firstChild, [el('div', { class: 'pad hero' }, el('h2', { textContent: tr('loading') }), el('p', { textContent: tr('loading2') })), ui.how]);
+      return;
+    }
+    if (!S.data && !S.ix.own.length) {
+      out.push(el('div', { class: 'pad hero' }, el('h2', { textContent: tr('start') }), el('p', { textContent: tr('start2') }),
+        el('div', { style: 'margin-top:12px' }, el('button', { class: 'btn main', type: 'button', textContent: tr('start3'), onclick: () => { S.settings = true; layout(); ui.token.focus(); } }))), ui.how);
+      fill(ui.find.firstChild, out);
+      return;
+    }
+    const list = queue();
+    const open = list.filter((x) => !isDone(x.q));
+    const now = open[0];
+    const link = (x, cls, ...kids) => el('a', { class: cls, href: searchUrl(x.q), onclick: () => markDone(x.q) }, ...kids);
+
+    if (S.page === 'catalog') {
+      const text = new URLSearchParams(location.search).get('search_text') || '';
+      out.push(el('div', { class: 'pad found' },
+        el('div', {}, el('b', { textContent: text || tr('thispage') }), el('span', { textContent: tr('found', S.items.size, tips) })),
+        tips ? el('button', { class: 'btn go', type: 'button', textContent: tr('show'), onclick: () => setTab('page') }) : null,
+        nextPage() ? el('a', { class: 'btn', href: nextPage(), textContent: tr('nextpage') }) : null));
+    }
+    if (now) {
+      out.push(el('div', { class: 'pad hero' },
+        link(now, 'btn main', tr('searchfor', now.q)),
+        el('div', { class: 'under' }, el('span', { textContent: tr('progress', list.length - open.length, list.length) }),
+          el('button', { class: 'btn quiet', type: 'button', textContent: tr('skip'), onclick: () => { markDone(now.q); render(); } }))));
+    } else if (list.length) {
+      out.push(el('div', { class: 'pad hero' }, el('h2', { textContent: tr('finished') }), el('p', { textContent: tr('finished2') }),
+        el('div', { class: 'btns', style: 'margin-top:12px' },
+          el('button', { class: 'btn main', type: 'button', textContent: tr('tosellers'), onclick: () => setTab('sellers') }),
+          el('button', { class: 'btn', type: 'button', textContent: tr('again'), onclick: () => { S.done = {}; GM.setValue('done', S.done); render(); } }))));
+    } else {
+      out.push(el('div', { class: 'pad hero' }, el('h2', { textContent: tr('nowants') }), el('p', { textContent: tr('nowants2') })));
+    }
+    const rest = open.slice(1, 7);
+    if (rest.length) {
+      out.push(el('div', { class: 'pad', style: 'padding-bottom:6px' }, el('h2', { style: 'margin:0', textContent: tr('after') })),
+        el('ul', { class: 'queue' }, ...rest.map((x) => el('li', {}, link(x, '', bead(x.kind === 'own' ? 'want' : 'artist'), el('b', { textContent: x.q }),
+          el('span', { textContent: x.kind === 'own' ? tr('keyword') : tr('onlist', x.n) }))))));
+    }
+    const st = styleSearches();
+    if (st.length) {
+      out.push(el('div', { class: 'pad', style: 'border-top:1px solid var(--line)' }, el('h2', { textContent: tr('bystyle') }),
+        el('div', { class: 'btns' }, ...st.map((x) => el('a', { class: 'btn', href: searchUrl(x), textContent: x })))));
+    }
+    out.push(ui.how);
+    fill(ui.find.firstChild, out);
+  }
+
+  function drawPage(n) {
+    const total = S.items.size;
+    const found = hits();
+    const searching = !!norm(S.query);
+    const here = S.page === 'member' || S.page === 'catalog';
+    ui.tools.style.display = here ? 'contents' : 'none';
+    if (!here) { fill(ui.list, [el('div', { class: 'empty', textContent: tr('nopage') })]); return; }
+
+    ui.count.textContent = searching || S.filter ? tr('count_hits', found.length, total) : '';
+    ui.count.hidden = !ui.count.textContent;
+    // We can only search what is loaded: show how far you have scrolled
+    const member = S.page === 'member';
+    const full = !member || (S.total > 0 && total >= S.total);
+    ui.load.className = full ? 'load full' : 'load';
+    ui.loadText.textContent = !member ? tr('results', total) : full ? tr('all', total) : S.total ? tr('scroll', total, S.total) : tr('scroll0', total);
+    ui.bar.hidden = full || !S.total;
+    ui.fill.style.width = `${S.total ? Math.min(100, total / S.total * 100) : 0}%`;
+    ui.prev.disabled = ui.next.disabled = !found.length;
+
+    ui.chips.hidden = !S.data && !S.ix.own.length;
+    ui.chips.replaceChildren(...Object.keys(TIERS).map((k) => el('button', {
+      class: 'chip', type: 'button', 'aria-pressed': String(S.filter === k),
+      onclick: () => { S.filter = S.filter === k ? null : k; S.now = null; S.limit = 60; render(); },
+    }, bead(k), `${tr(`t_${k}`)} ${n[k]}`)));
+
+    const mates = new Map();
+    if (!member) for (const it of S.items.values()) if (it.seller && isTip(it)) mates.set(it.seller, (mates.get(it.seller) || 0) + 1);
+    const rows = found.slice(0, S.limit).map((it) => {
+      const dc = discogsLink(it);
+      const more = mates.get(it.seller) || 0;
+      return el('div', { class: `row${it.id === S.now ? ' now' : ''}` },
+        el('button', { class: 'top', type: 'button', onclick: () => jump(it) }, bead(it.hit && it.hit.tier),
+          el('span', { class: 't', textContent: it.title }), it.price ? el('span', { class: 'pr', textContent: it.price }) : null),
+        it.look && !it.look.half ? el('div', { class: 'w', textContent: [it.look.l[0], it.look.y, it.look.s.slice(0, 4).join(', ')].filter(Boolean).join(' | ') }) : null,
+        it.hit ? el('div', { class: 'w y', textContent: it.hit.why }) : null,
+        el('div', { class: 'btns' },
+          el('a', { class: 'btn go', href: it.href, target: '_blank', rel: 'noopener', 'aria-label': tr('a_open', it.title), textContent: 'Vinted' }),
+          dc ? el('a', { class: 'btn', href: dc.href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': tr(dc.exact ? 'a_view' : 'a_find', it.title), textContent: dc.exact ? 'Discogs' : tr('find_dc') }) : null,
+          !member && it.seller ? el('a', { class: 'btn', href: sellerUrl(it.seller), target: '_blank', rel: 'noopener', textContent: more > 1 ? tr('b_seller2', more) : tr('b_seller') }) : null));
+    });
+    if (found.length > S.limit) {
+      rows.push(el('div', { class: 'tail' }, el('button', { class: 'btn', type: 'button', textContent: tr('more', found.length - S.limit), onclick: () => { S.limit += 200; render(); } })));
+    }
+    if (!rows.length) {
+      rows.push(el('div', { class: 'empty', textContent: searching || S.filter ? tr('none_found') : S.data || S.ix.own.length ? tr('none_tips') : tr('hello') }));
+    }
+    if (!member && nextPage()) rows.push(el('div', { class: 'tail' }, el('a', { class: 'btn', href: nextPage(), textContent: tr('nextpage') })));
+    fill(ui.list, rows);
+  }
+
+  function drawSellers(ranked) {
+    const out = [];
+    if (!ranked.length) {
+      out.push(el('div', { class: 'pad hero' }, el('h2', { textContent: tr('nosellers') }), el('p', { textContent: tr('nosellers2') }),
+        el('div', { style: 'margin-top:12px' }, el('button', { class: 'btn main', type: 'button', textContent: tr('tofind'), onclick: () => setTab('find') }))));
+    }
+    for (const r of ranked.slice(0, 60)) {
+      const all = recordsOf(r.s);
+      const list = S.wide.has(r.id) ? all : all.slice(0, 3);
+      const sum = sumPrices(all.map((x) => x.price));
+      const here = S.page === 'member' && r.id === memberId();
+      const count = {};
+      all.forEach((x) => { count[x.tier] = (count[x.tier] || 0) + 1; });
+      out.push(el('div', { class: 'seller' },
+        el('div', { class: 'name' }, el('b', { textContent: r.s.n || tr('noname', r.id) }), el('span', { textContent: tr('foryou', all.length) })),
+        el('div', { class: 'beads' }, ...TIPS.filter((k) => count[k]).map((k) => el('span', {}, bead(k), `${tr(`t_${k}`)} ${count[k]}`))),
+        el('p', { class: 'note', textContent: [sum && all.length > 1 ? tr('together', sum) : '', r.s.full ? tr('seen', day(r.s.full)) : r.s.v ? tr('partly') : tr('unseen')].filter(Boolean).join(' ') }),
+        el('ul', {}, ...list.map((x) => el('li', {}, el('a', { href: `${location.origin}/items/${x.id}`, target: '_blank', rel: 'noopener' },
+          bead(x.tier), el('span', { textContent: x.title }), el('em', { textContent: x.price }))))),
+        el('div', { class: 'btns' },
+          here ? el('button', { class: 'btn go', type: 'button', textContent: tr('youhere'), onclick: () => setTab('page') })
+            : el('a', { class: 'btn go', href: sellerUrl(r.id), textContent: tr('tothe') }),
+          all.length > 3 ? el('button', { class: 'btn', type: 'button', textContent: S.wide.has(r.id) ? tr('less') : tr('allof', all.length), onclick: () => { if (!S.wide.delete(r.id)) S.wide.add(r.id); render(); } }) : null,
+          el('button', { class: 'btn quiet', type: 'button', textContent: S.hide[r.id] ? tr('unhide') : tr('hide'), onclick: () => { if (S.hide[r.id]) delete S.hide[r.id]; else S.hide[r.id] = 1; GM.setValue('hide', S.hide); render(); } }))));
+    }
+    const hidden = Object.keys(S.hide).filter((id) => S.sellers[id]).length;
+    if (ranked.length || hidden) {
+      out.push(el('div', { class: 'tail' },
+        hidden ? el('button', { class: 'btn', type: 'button', textContent: S.all ? tr('hidehidden') : tr('showhidden', hidden), onclick: () => { S.all = !S.all; render(); } }) : null,
+        el('button', { class: 'btn quiet', type: 'button', textContent: tr(S.sure ? 'clear2' : 'clear'), onclick: () => {
+          if (!S.sure) { S.sure = true; render(); return; }
+          S.sure = false; S.wide.clear(); trackNow();
+          commit((db) => { for (const k of Object.keys(db)) delete db[k]; });
+        } })));
+    }
+    fill(ui.sellers.firstChild, out);
+  }
+
+  const day = (ts) => new Date(ts).toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { day: 'numeric', month: 'long' });
 
   function jump(it) {
     S.now = it.id;
@@ -1092,6 +1351,181 @@
     const row = ui.list.querySelector('.now');
     if (row) row.scrollIntoView({ block: 'nearest' });
   }
+
+  /* ------------------------------------------------------------------ *
+   * 6. Your search queue
+   * ------------------------------------------------------------------ */
+
+  const WEEK = 7 * 24 * 60 * 60 * 1000;
+  const MUSIC_PATH = '/catalog/3036-music'; // Vinted's category for records and CDs
+  const searchUrl = (q) => `${location.origin}${MUSIC_PATH}?search_text=${encodeURIComponent(q)}`;
+  const sellerUrl = (id) => `${location.origin}/member/${id}`;
+  const isDone = (q) => Date.now() - (S.done[norm(q)] || 0) < WEEK;
+
+  function markDone(q) {
+    S.done[norm(q)] = Date.now();
+    for (const k of Object.keys(S.done)) if (Date.now() - S.done[k] > WEEK) delete S.done[k];
+    GM.setValue('done', S.done);
+  }
+
+  // Your keywords first, then the artists you want most records of
+  function queue() {
+    const out = [];
+    const seen = new Set();
+    const add = (q, kind, n) => {
+      const k = norm(q);
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      out.push({ q, kind, n });
+    };
+    for (const x of ui.own.read()) add(x.replace(/\s+[-–—]\s+/g, ' '), 'own', 0);
+    const count = new Map();
+    for (const r of (S.data ? S.data.wants : [])) {
+      for (const a of r.a) if (!isVarious(a)) { const n = cleanArtist(a); count.set(n, (count.get(n) || 0) + 1); }
+    }
+    [...count].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).forEach(([q, n]) => add(q, 'want', n));
+    return out;
+  }
+
+  function styleSearches() {
+    const own = ui.like.read();
+    const top = S.data ? S.data.styles.slice(0, 6).map((x) => x[0]) : [];
+    const seen = new Set();
+    return [...own, ...top].map((x) => x.replace(/^drum n bass$/i, 'Drum and Bass'))
+      .filter((x) => !seen.has(norm(x)) && seen.add(norm(x))).slice(0, 8);
+  }
+
+  function nextPage() {
+    const a = document.querySelector('a[data-testid="catalog-pagination--next-page"]');
+    const href = a && a.getAttribute('href');
+    if (!href || a.getAttribute('aria-disabled') === 'true') return '';
+    const page = (x) => Number(x.searchParams.get('page') || 1);
+    const here = new URL(location.href);
+    const next = page(new URL(href, location.origin));
+    if (next <= page(here)) return '';
+    // Vinted's own link forgets that you were searching in music, so we only take the page number
+    here.searchParams.set('page', next);
+    return here.href;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 7. Remembering which sellers have records for you
+   * ------------------------------------------------------------------ */
+
+  const WEIGHT = { want: 5, artist: 3, label: 2, taste: 1 };
+  const KEEP = 14 * 24 * 60 * 60 * 1000; // forget listings after two weeks
+  let chain = Promise.resolve();
+
+  // Several tabs can be open: always start from what is stored, then apply our change
+  function commit(change) {
+    chain = chain.then(async () => {
+      const db = (await GM.getValue('sellers', null)) || {};
+      change(db);
+      const now = Date.now();
+      for (const [id, s] of Object.entries(db)) {
+        for (const [k, x] of Object.entries(s.it)) if (now - x[4] > KEEP) delete s.it[k];
+        if (!Object.keys(s.it).length) delete db[id];
+      }
+      const ids = Object.keys(db);
+      if (ids.length > 250) ids.sort((a, b) => points(db[a]) - points(db[b])).slice(0, ids.length - 250).forEach((id) => delete db[id]);
+      S.sellers = db;
+      await GM.setValue('sellers', db);
+      render();
+    }).catch(() => {});
+    return chain;
+  }
+
+  const points = (s) => Object.values(s.it).reduce((a, x) => a + (WEIGHT[x[1]] || 0) + (x[2] || 0), 0);
+
+  function ranking() {
+    return Object.entries(S.sellers).filter(([id, s]) => (S.all || !S.hide[id]) && Object.keys(s.it).length)
+      .map(([id, s]) => ({ id, s, pts: points(s) })).sort((a, b) => b.pts - a.pts);
+  }
+
+  const recordsOf = (s) => Object.entries(s.it).map(([id, x]) => ({ id, title: x[0], tier: x[1], score: x[2] || 0, price: x[3] }))
+    .sort((a, b) => WEIGHT[b.tier] + b.score - WEIGHT[a.tier] - a.score);
+
+  // "€ 23,00" and "8.00 €" both become a number
+  function toNumber(p) {
+    const m = String(p || '').match(/\d[\d.,\s]*/);
+    if (!m) return null;
+    const t = m[0].replace(/\s/g, '').replace(/[.,]$/, '');
+    const cents = t.match(/[.,](\d{1,2})$/);
+    const whole = (cents ? t.slice(0, -cents[0].length) : t).replace(/[.,]/g, '');
+    return Number(whole) + (cents ? Number(cents[1].padEnd(2, '0')) / 100 : 0);
+  }
+
+  function sumPrices(list) {
+    const v = list.map(toNumber).filter((x) => x != null);
+    if (!v.length) return '';
+    const s = list.join(' ');
+    const currency = s.includes('£') ? 'GBP' : s.includes('zł') ? 'PLN' : 'EUR';
+    return new Intl.NumberFormat(lang === 'en' ? 'en-GB' : lang, { style: 'currency', currency }).format(v.reduce((a, b) => a + b, 0));
+  }
+
+  let trackTimer;
+  function track() { clearTimeout(trackTimer); trackTimer = setTimeout(trackNow, 900); }
+
+  function trackNow() {
+    clearTimeout(trackTimer);
+    if (!S.data && S.cfg.token) return; // Discogs is still loading, so we can't tell yet
+    const now = Date.now();
+    const ups = [];
+    const drops = [];
+    for (const it of S.items.values()) {
+      if (!it.seller) continue;
+      const rec = isTip(it) ? [it.title.slice(0, 140), it.hit.tier, Math.round((it.hit.score || 0) * 100) / 100, it.price, now] : null;
+      if (!rec && !it.hit && !it.sold && it.q && it.look === undefined) continue; // still to be checked
+      const sig = rec ? rec.slice(0, 4).join('|') : '';
+      if (S.sent.get(it.id) === sig) continue;
+      if (rec) ups.push([it.seller, it.id, rec]);
+      else if (S.sent.has(it.id) || (S.sellers[it.seller] && S.sellers[it.seller].it[it.id])) drops.push([it.seller, it.id]);
+      S.sent.set(it.id, sig);
+    }
+    const me = S.page === 'member' ? memberId() : '';
+    const full = me && S.total > 0 && S.items.size >= S.total;
+    const name = me ? memberName() : '';
+    const known = me && S.sellers[me];
+    const news = known && (known.n !== name || (full && now - (known.full || 0) > 60000));
+    if (!ups.length && !drops.length && !news) return;
+    const here = new Set(S.items.keys());
+    const total = S.total;
+    commit((db) => {
+      for (const [sid, id, rec] of ups) {
+        const s = db[sid] || (db[sid] = { n: '', it: {} });
+        s.it[id] = rec;
+        const ids = Object.keys(s.it);
+        if (ids.length > 80) delete s.it[ids.sort((a, b) => s.it[a][4] - s.it[b][4])[0]];
+      }
+      for (const [sid, id] of drops) if (db[sid]) delete db[sid].it[id];
+      if (me && db[me]) {
+        db[me].n = name || db[me].n;
+        db[me].v = now;
+        // The whole closet is loaded: what is no longer there has been sold
+        if (full) { db[me].full = now; db[me].tot = total; for (const id of Object.keys(db[me].it)) if (!here.has(id)) delete db[me].it[id]; }
+      }
+    });
+  }
+
+  // Your Discogs or keywords changed: look at the stored listings again
+  function reassess() {
+    if (!S.data && S.cfg.token) return;
+    commit((db) => {
+      const now = Date.now();
+      for (const s of Object.values(db)) {
+        for (const [id, x] of Object.entries(s.it)) {
+          const j = judge(x[0], S.ix);
+          if (j && j.tier === 'have') delete s.it[id];
+          else if (j && WEIGHT[j.tier] >= (WEIGHT[x[1]] || 0)) s.it[id] = [x[0], j.tier, x[2], x[3], x[4] || now];
+          else if (!j && (x[1] === 'want' || x[1] === 'artist')) delete s.it[id];
+        }
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 8. Checking titles on Discogs in the background
+   * ------------------------------------------------------------------ */
 
   function verdict(it) {
     const j = judge(it.title, S.ix);
@@ -1114,11 +1548,13 @@
     return { href: `https://www.discogs.com/search/?type=release&q=${encodeURIComponent(it.q)}`, exact: false };
   }
 
-  function rejudge() {
+  function rejudge(changed) {
     S.ix = buildIndex(S.data, S.cfg.own);
     S.taste = buildTaste(S.data, S.cfg.like);
     for (const it of S.items.values()) it.hit = verdict(it);
+    if (changed) reassess();
     render();
+    track();
     digest();
   }
 
@@ -1133,21 +1569,47 @@
     for (const it of S.items.values()) {
       if (it.music) music++;
       // Matches without an exact record too, so they get a direct Discogs link
-      if (it.q && it.look === undefined && !(it.hit && it.hit.id)) open.push(it);
+      if (it.q && it.look === undefined && !it.sold && !(it.hit && it.hit.id)) open.push(it);
     }
-    const shop = music >= S.items.size * 0.3; // is this closet mostly music?
+    const shop = inMusic() || music >= S.items.size * 0.3; // is this page mostly music?
     return open.filter((it) => it.music || it.hit || shop)
       .sort((a, b) => turn(a) - turn(b) || (b.music > 0) - (a.music > 0) || a.order - b.order);
   }
 
+  // Titles from search pages you already left: they are checked when this page is done
+  const waiting = () => (S.data && S.data.styles.length ? Object.entries(S.back).filter(([id]) => !S.items.has(id)) : []);
+
+  let backTimer = 0;
+  const gone = new Set();
+  function saveBack(id) {
+    if (id) { gone.add(id); delete S.back[id]; }
+    if (backTimer) return;
+    backTimer = setTimeout(() => {
+      backTimer = 0;
+      const now = Date.now();
+      const add = {};
+      if (S.page === 'catalog') for (const it of todo()) if (it.seller && !it.hit) add[it.id] = [it.title, it.price, it.seller, now];
+      chain = chain.then(async () => {
+        const db = { ...((await GM.getValue('back', null)) || {}), ...add };
+        for (const k of gone) if (!add[k]) delete db[k];
+        gone.clear();
+        S.back = Object.fromEntries(Object.entries(db).filter(([, x]) => now - x[3] < 2 * 24 * 60 * 60 * 1000)
+          .sort((x, y) => y[1][3] - x[1][3]).slice(0, 400));
+        await GM.setValue('back', S.back);
+        status();
+        digest();
+      }).catch(() => {});
+    }, 1200);
+  }
+
   function status() {
-    const left = new Set(todo().map((it) => it.q)).size;
-    ui.scan.hidden = !left;
+    const left = new Set(todo().map((it) => it.q)).size + waiting().length;
+    ui.scan.hidden = !left || S.settings;
     if (!left) return;
     const min = Math.ceil(left * 1.6 / 60);
     const text = S.pause ? tr('paused', left) : tr('busy', left, min);
     if (!ui.scan.firstChild) {
-      ui.scan.append(el('span'), el('button', { type: 'button', onclick: () => { S.pause = !S.pause; status(); digest(); } }));
+      ui.scan.append(el('span'), el('button', { class: 'btn quiet', type: 'button', onclick: () => { S.pause = !S.pause; status(); digest(); } }));
     }
     ui.scan.firstChild.textContent = text;
     ui.scan.lastChild.textContent = tr(S.pause ? 'resume' : 'pause');
@@ -1161,8 +1623,15 @@
     try {
       while (!S.pause && !S.busy && S.data) {
         if (document.hidden) { await sleep(2000); continue; }
-        const it = todo()[0];
-        if (!it) break;
+        let it = todo()[0];
+        let old = null;
+        if (!it) {
+          old = waiting()[0];
+          if (!old) break;
+          it = makeItem({ id: old[0], title: old[1][0], price: old[1][1] });
+          it.seller = old[1][2];
+          if (!it.q) { saveBack(old[0]); continue; }
+        }
         if (!(it.q in S.look.m)) {
           let found = null;
           try {
@@ -1175,11 +1644,23 @@
           S.look.m[it.q] = found;
           if (++since % 15 === 0) GM.setValue('look2', S.look);
         }
+        if (old) {
+          it.look = S.look.m[it.q];
+          it.hit = verdict(it);
+          saveBack(it.id);
+          if (isTip(it)) {
+            const rec = [it.title.slice(0, 140), it.hit.tier, Math.round((it.hit.score || 0) * 100) / 100, it.price, old[1][3]];
+            await commit((db) => { (db[it.seller] || (db[it.seller] = { n: '', it: {} })).it[it.id] = rec; });
+          } else status();
+          continue;
+        }
         for (const x of S.items.values()) {
           if (x.q !== it.q || x.look !== undefined) continue;
           x.look = S.look.m[it.q];
           x.hit = verdict(x);
         }
+        if (S.back[it.id]) saveBack(it.id);
+        track();
         if (it.hit) render(); else status();
       }
     } finally {
@@ -1199,6 +1680,7 @@
     if (S.busy || !S.cfg.token) return;
     S.busy = true;
     ui.save.disabled = true;
+    render();
     try {
       const d = await fetchDiscogs(S.cfg.token, say);
       S.data = d;
@@ -1206,13 +1688,14 @@
       S.busy = false;
       S.pause = false;
       S.edit = false;
-      rejudge();
+      rejudge(true);
       say(d.wants.length + d.coll.length ? '' : tr('empty', d.user));
     } catch (e) {
       say(e.message, true);
     } finally {
       S.busy = false;
       ui.save.disabled = false;
+      render();
     }
   }
 
@@ -1231,10 +1714,57 @@
   for (const ev of ['pointerup', 'pointercancel']) window.addEventListener(ev, lift, true);
 
   /* ------------------------------------------------------------------ *
-   * 6. Following the page
+   * 9. Following the page
    * ------------------------------------------------------------------ */
 
   const memberId = () => (location.pathname.match(/^\/member\/(\d+)/) || [])[1] || '';
+  const inMusic = () => /^\/catalog\/30(36|37|38|39|40|41)\b/.test(location.pathname) || /[?&]catalog(\[\]|%5B%5D)=30(36|37|38|39|40|41)\b/.test(location.search);
+
+  function memberName() {
+    const n = document.querySelector('[data-testid="profile-username"]') || document.querySelector('h1');
+    return n ? n.textContent.trim().slice(0, 60) : '';
+  }
+
+  function pageKind() {
+    if (memberId()) return 'member';
+    if (/^\/catalog(\/|$)/.test(location.pathname)) return 'catalog';
+    return location.pathname === '/' ? 'home' : '';
+  }
+
+  // Search pages don't show the seller, but the page itself knows: read it there, without asking Vinted anything
+  function readSellers() {
+    const map = new Map();
+    const climb = (card, id) => {
+      for (const n of [card, card.firstElementChild]) {
+        const key = n && Object.keys(n).find((k) => k.startsWith('__reactFiber'));
+        let f = key && n[key];
+        for (let i = 0; f && i < 40 && !map.has(id); i++, f = f.return) {
+          const list = f.memoizedProps && f.memoizedProps.items;
+          if (!Array.isArray(list)) continue;
+          for (const x of list) {
+            const p = x && ((x.data && x.data.productItem) || x.productItem || x);
+            if (p && p.id && p.user && p.user.id) map.set(String(p.id), String(p.user.id));
+          }
+        }
+      }
+    };
+    try {
+      let misses = 0;
+      for (const link of document.querySelectorAll('[data-testid="grid-item"] a[href*="/items/"]')) {
+        const id = (link.getAttribute('href').match(/\/items\/(\d+)/) || [])[1];
+        if (!id || map.has(id)) continue;
+        climb(link.closest('[data-testid="grid-item"]'), id);
+        if (!map.has(id) && ++misses > 3) break;
+      }
+    } catch (e) { /* not reachable here, the page source is next */ }
+    if (map.size) return map;
+    for (const s of document.scripts) {
+      const t = s.textContent;
+      if (!t.includes('productItem')) continue;
+      for (const m of t.matchAll(/productItem\\?":\s*\{\\?"id\\?":\s*\\?"?(\d+)[\s\S]{0,6000}?\\?"user\\?":\s*\{\\?"id\\?":\s*\\?"?(\d+)/g)) map.set(m[1], m[2]);
+    }
+    return map;
+  }
 
   // Discogs asks to refresh data after six hours
   function fresh() {
@@ -1255,36 +1785,62 @@
     return 0;
   }
 
+  function makeItem(c) {
+    const it = { ...c, norm: norm(c.title), order: 0, music: 0, q: '' };
+    const tk = tokens(c.title);
+    // Many sellers just write "Artist - Title", without mentioning cd or vinyl
+    it.music = tk.some((t) => MUSIC.has(t)) ? 2 : parseTitle(c.title).dash || cleanTitle(c.title) !== c.title.trim() ? 1 : 0;
+    it.q = !it.music && tk.some((t) => CLOTHES.has(t)) ? '' : queryFor(c.title);
+    it.look = it.q in S.look.m ? S.look.m[it.q] : undefined;
+    it.hit = verdict(it);
+    return it;
+  }
+
   function scan() {
-    const m = memberId();
-    if (m !== S.member) {
-      S.member = m; S.items.clear(); S.now = null; S.filter = null; S.query = ''; ui.q.value = ''; S.limit = 60;
-      if (m) fresh();
+    const kind = pageKind();
+    const key = kind === 'member' ? `m${memberId()}` : kind === 'catalog' ? location.pathname + location.search : kind;
+    if (key !== S.key) {
+      const was = S.page;
+      if (was === 'catalog') trackNow(); // keep what we found before the cards change
+      S.key = key; S.page = kind; S.items.clear(); S.sent.clear(); S.total = 0; S.now = null; S.filter = null; S.query = ''; ui.q.value = ''; S.limit = 60;
+      // A seller's page opens on the list, a search page keeps your place in the queue
+      const tab = kind === 'member' ? 'page' : kind === 'catalog' && S.tab === 'sellers' ? 'find' : kind === 'home' && S.tab === 'page' ? 'find' : S.tab;
+      if (tab !== S.tab || was !== kind) { S.tab = tab; layout(); }
+      const asked = kind === 'catalog' && new URLSearchParams(location.search).get('search_text');
+      if (asked) markDone(asked);
+      if (kind) fresh();
+      ui.loadText.textContent = '';
     }
-    if (!m) { host.remove(); return; }
+    if (!kind) { host.remove(); return; }
     if (!host.isConnected) document.body.append(host);
-    const total = readTotal();
+    if (kind === 'home') { if (!ui.tabs.firstChild.firstChild || !ui.find.firstChild.firstChild) render(); return; }
+
+    const total = kind === 'member' ? readTotal() : 0;
     let changed = total !== S.total;
     S.total = total;
+    const me = memberId();
+    let owners = null;
+    if (kind === 'catalog') {
+      // The next page replaces the cards: forget the ones that are gone
+      for (const [id, it] of S.items) if (!it.card.isConnected) { S.items.delete(id); changed = true; }
+    }
     for (const link of document.querySelectorAll('a[href*="/items/"]')) {
       const c = readCard(link);
       if (!c) continue;
       const old = S.items.get(c.id);
       if (old && old.title === c.title) {
         if (old.card !== c.card) { old.card = c.card; changed = true; }
+        if (old.sold !== c.sold) { old.sold = c.sold; changed = true; }
+        if (!old.seller && kind === 'catalog' && (owners = owners || readSellers()).has(c.id)) { old.seller = owners.get(c.id); changed = true; }
         continue;
       }
-      const it = { ...c, norm: norm(c.title), order: old ? old.order : S.items.size, music: 0, q: '' };
-      const tk = tokens(c.title);
-      // Many sellers just write "Artist - Title", without mentioning cd or vinyl
-      it.music = tk.some((t) => MUSIC.has(t)) ? 2 : parseTitle(c.title).dash || cleanTitle(c.title) !== c.title.trim() ? 1 : 0;
-      it.q = !it.music && tk.some((t) => CLOTHES.has(t)) ? '' : queryFor(c.title);
-      it.look = it.q in S.look.m ? S.look.m[it.q] : undefined;
-      it.hit = verdict(it);
+      const it = makeItem(c);
+      it.order = old ? old.order : S.items.size;
+      it.seller = me || (owners = owners || readSellers()).get(c.id) || '';
       S.items.set(c.id, it);
       changed = true;
     }
-    if (changed || !ui.loadText.textContent) { render(); digest(); } else paint();
+    if (changed || !ui.loadText.textContent) { render(); track(); if (kind === 'catalog') saveBack(); digest(); } else paint();
   }
 
   async function start() {
@@ -1293,9 +1849,13 @@
     // Your own choice first, then Vinted's language, then your browser's
     const guess = [S.cfg.lang, document.documentElement.lang, navigator.language].map((x) => String(x || '').slice(0, 2).toLowerCase());
     lang = guess.find((x) => LANGS[x]) || 'en';
-    S.cfg.lang = cfg.lang || '';
     S.data = (await GM.getValue('data4', null)) || null;
     S.look = (await GM.getValue('look2', null)) || S.look;
+    S.sellers = (await GM.getValue('sellers', null)) || {};
+    S.hide = (await GM.getValue('hide', null)) || {};
+    S.done = (await GM.getValue('done', null)) || {};
+    S.back = (await GM.getValue('back', null)) || {};
+    S.tab = (await GM.getValue('tab', null)) || 'find';
     const small = window.matchMedia('(max-width: 560px)').matches;
     S.open = (await GM.getValue('open', !small)) !== false;
     if (S.data && Date.now() - S.data.at > MAX_AGE) S.data = null;
@@ -1305,12 +1865,22 @@
     S.taste = buildTaste(S.data, S.cfg.like);
     relabel();
     scan();
+    render();
+    digest();
     let t;
     new MutationObserver(() => { clearTimeout(t); t = setTimeout(scan, 200); })
       .observe(document.documentElement, { childList: true, subtree: true });
-    let path = location.pathname;
-    setInterval(() => { if (location.pathname !== path) { path = location.pathname; scan(); } }, 700);
-    setInterval(() => { if (S.member && !document.hidden) fresh(); }, 10 * 60 * 1000);
+    let path = location.href;
+    setInterval(() => { if (location.href !== path) { path = location.href; scan(); } }, 700);
+    setInterval(() => { if (S.page && !document.hidden) fresh(); }, 10 * 60 * 1000);
+    // Coming back from another tab: show what was found there
+    document.addEventListener('visibilitychange', async () => {
+      if (document.hidden) return;
+      S.sellers = (await GM.getValue('sellers', null)) || S.sellers;
+      S.done = (await GM.getValue('done', null)) || S.done;
+      S.hide = (await GM.getValue('hide', null)) || S.hide;
+      render();
+    });
   }
 
   start();

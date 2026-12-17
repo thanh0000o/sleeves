@@ -25,6 +25,7 @@ const T=[
  ['2 Bad Mice Bombscare 12"','label'],['Dom and Roland Industry cd','label'],['EZ Rollers cd',null],['E-Z Rollers Dimensions of Sound cd','label'],
  ['Moving Shadow 98.1 compilatie cd','label'],['Boards of Canada Geogaddi','label'],['LFO Frequencies vinyl','label'],
  ['Origin Unknown Valley of the Shadows','want'],['LTJ Bukem presents Logical Progression','want'],['LTJ Bukem Journey inwards cd',null],
+ ['Omni Trio - Byte Size Life','artist'],['Nirvana - hoodie maat L',null],['Nike - Short size M',null],
  ['Zwarte jurk Zara',null],['Massive Attack Blue Lines cd','artist'],['Lot 10 cds Radiohead, Massive Attack, Moby','artist'],['Deep blue jeans Levis',null],['Deep Blue sea dvd','label'],
 ];
 let bad=0; for(const [t,e] of T){const j=judge(t,ix); const g=j?j.tier:null; if(g!==e){bad++;console.log('MISMATCH',t,'| got',g,j&&j.why,'| expected',e);} }

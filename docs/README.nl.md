@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.10-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.11-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
@@ -11,7 +11,7 @@
 
 # Sleeves
 
-Vind de platen die je zoekt in elke Vinted-kast, op basis van je Discogs.
+Vind de platen die je zoekt op Vinted en de verkopers die er het meeste van hebben, op basis van je Discogs.
 
 </div>
 
@@ -19,14 +19,20 @@ Vind de platen die je zoekt in elke Vinted-kast, op basis van je Discogs.
 
 ## Wat het doet
 
-Sommige verkopers hebben honderden platen en je kunt er niet in zoeken. Sleeves zet een klein venster op hun Vinted-pagina. Typ een naam om iets te vinden, of laat je Discogs tonen wat jij goed vindt.
+Wie platen zoekt op Vinted, moet elke naam zelf intypen. En in de kast van een verkoper kun je niet zoeken. Sleeves zet er een klein venster bij met drie knoppen.
+
+| Knop | Wat hij doet |
+| --- | --- |
+| **Zoeken** | Gaat je wantlist af. Elke klik opent op Vinted een zoekopdracht voor de volgende artiest. |
+| **Deze pagina** | Toont welke platen op de pagina bij je passen. Je kunt er ook op naam zoeken, handig in een kast met honderden spullen. |
+| **Verkopers** | Zet de verkopers die je tegenkwam op volgorde van hoeveel platen ze voor jou hebben, zodat je er meer in een pakket kunt bestellen. |
 
 | Kleur | Tip | Betekenis |
 | :---: | --- | --- |
 | 🔴 | **Gezocht** | staat op je wantlist of bij je trefwoorden |
 | 🔵 | **Artiest** | een artiest die je hebt of zoekt, maar een andere plaat |
 | 🟢 | **Label** | een label dat je vaak hebt, als de stijl ook past |
-| 🟣 | **Jouw smaak** | past bij je stijlen, ook als je de artiest niet kent |
+| 🟠 | **Jouw smaak** | past bij je stijlen, ook als je de artiest niet kent |
 | ⚪ | **Heb je al** | zit in je collectie |
 
 Bij elke tip staat waarom hij er staat, met links naar de advertentie en naar Discogs.
@@ -35,23 +41,25 @@ Bij elke tip staat waarom hij er staat, met links naar de advertentie en naar Di
 
 1. Installeer [Tampermonkey](https://www.tampermonkey.net/) in je browser.
 2. Klik in Chrome rechts op het icoon, kies **Extensie beheren** en zet **Gebruikersscripts toestaan** aan.
-3. Maak een nieuw script, wis alles wat erin staat, plak [`sleeves.user.js`](../sleeves.user.js) en druk op Ctrl+S.
+3. Open [**sleeves.user.js**](https://raw.githubusercontent.com/thanh0000o/sleeves/main/sleeves.user.js) en klik op **Installeren**. Updates komen daarna vanzelf.
 4. Maak een token bij [Developers](https://www.discogs.com/settings/developers) op Discogs.
-5. Open een verkoper op Vinted, klik op **Instellen**, plak je token en klik op **Verbinden**.
+5. Open Vinted, klik op **Instellen**, plak je token en klik op **Verbinden**.
 
 > Iedereen gebruikt zijn eigen token. Deel het nooit en zet het niet in deze repo.
 
 ## Gebruiken
 
-- Scroll eerst helemaal naar beneden. Het venster toont hoeveel er geladen is en wordt groen als alles er is.
+- Begin bij **Zoeken**, doe een paar artiesten en kijk dan bij **Verkopers**.
+- Scroll in een kast eerst helemaal naar beneden. Het venster toont hoeveel er geladen is.
 - Voeg bij **Instellen** trefwoorden en stijlen toe om ze voorrang te geven.
 - Een titel nakijken op Discogs duurt ongeveer een seconde, dus een grote kast vraagt een paar minuten.
+- De lijst met verkopers blijft op je eigen computer. Advertenties ouder dan twee weken verdwijnen eruit.
 - Het venster bestaat in het Nederlands, Engels, Duits en Frans.
 
 ## Goed om te weten
 
 - Het leest alleen titels. Platen die je enkel op een foto ziet, vindt het niet.
-- Het leest alleen wat Vinted al in je browser geladen heeft en vraagt zelf niets extra op.
+- Het leest alleen pagina's die je zelf opent en vraagt niets extra op bij Vinted.
 - Vinted verbiedt in zijn voorwaarden externe tools die het niet heeft goedgekeurd. Gebruik is dus op eigen risico.
 - Dit is een persoonlijk project, los van Vinted en Discogs. Data provided by Discogs.
 
