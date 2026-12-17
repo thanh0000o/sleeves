@@ -58,7 +58,7 @@ with sync_playwright() as p:
             else: pg.locator(f".tabs [data-t={dict(page='page', wantlist='find', sellers='sellers')[name]}]").click()
             pg.mouse.move(5, 5); pg.wait_for_timeout(300)
             if name == 'sellers': pg.locator('.modes [data-m=likes]').click(); pg.mouse.move(5, 5); pg.wait_for_timeout(300)
-            if name == 'wantlist': pg.evaluate("document.querySelector('#sleeves-panel').shadowRoot.querySelector('details').open=false")
+            if name == 'wantlist': pg.evaluate("document.querySelector('#sleeves-panel').shadowRoot.querySelectorAll('details').forEach(x=>x.open=false)")
             pg.screenshot(path=f'{OUT}/{lang}-{name}.png', clip=pg.evaluate(DRAW, marks))
         cx.close()
     b.close()

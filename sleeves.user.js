@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Sleeves for Vinted
 // @namespace    thanh.sleeves
-// @version      0.14
+// @version      0.15
 // @description  Find the records you want on Vinted and the sellers who have most of them, based on your Discogs. Only reads what is already loaded on your screen.
 // @homepageURL  https://github.com/thanh0000o/sleeves
 // @updateURL    https://raw.githubusercontent.com/thanh0000o/sleeves/main/sleeves.user.js
@@ -123,7 +123,6 @@
     finished: ["Je hele lijst is gedaan", "You've been through your whole list", "Deine ganze Liste ist durch", "Toute ta liste est faite"],
     finished2: ["Na een week komt elke naam vanzelf terug, want er komen steeds nieuwe platen bij.", "Each name comes back after a week, because new records keep appearing.", "Nach einer Woche kommt jeder Name zurück, denn es gibt ständig neue Platten.", "Chaque nom revient après une semaine, car de nouveaux disques arrivent sans cesse."],
     tosellers: ["Naar de verkopers", "See the sellers", "Zu den Verkäufern", "Voir les vendeurs"],
-    again: ["Begin opnieuw", "Start again", "Neu beginnen", "Recommencer"],
     nowants: ["Je wantlist is nog leeg", "Your wantlist is still empty", "Deine Wantlist ist noch leer", "Ta wantlist est encore vide"],
     nowants2: ["Zet platen op je wantlist op Discogs, of voeg artiesten toe bij Altijd zoeken in Instellingen.", "Add records to your wantlist on Discogs, or add artists under Always look for in Settings.", "Füge auf Discogs Platten zu deiner Wantlist hinzu, oder trage Künstler unter Immer suchen in den Einstellungen ein.", "Ajoute des disques à ta wantlist sur Discogs, ou des artistes dans Toujours chercher dans les réglages."],
     how: ["Zo werkt het", "How it works", "So funktioniert es", "Comment ça marche"],
@@ -196,8 +195,13 @@
     askgo: ["Zoek", "Search", "Suchen", "Chercher"],
     incoll: ["{0} in je collectie", "{0} in your collection", "{0} in der Sammlung", "{0} dans ta collection"],
     onl: ["op {0}", "on {0}", "auf {0}", "sur {0}"],
-    isdone: ["gedaan", "done", "erledigt", "fait"],
     nomatch: ["Niet in je lijsten. Klik op Zoek om het toch op Vinted te proberen.", "Not in your lists. Click Search to try it on Vinted anyway.", "Nicht in deinen Listen. Klick auf Suchen, um es trotzdem auf Vinted zu versuchen.", "Pas dans tes listes. Clique sur Chercher pour essayer quand même sur Vinted."],
+    upnext: ["Volgende in {0}", "Next in {0}", "Als Nächstes in {0}", "Suivant dans {0}"],
+    donelist: ["Gedaan ({0})", "Done ({0})", "Erledigt ({0})", "Fait ({0})"],
+    donehint: ["Deze namen heb je al gezocht. Ze komen na een week vanzelf terug in de lijst, want er komen steeds nieuwe platen bij.", "You already searched for these. They return to the list after a week, because new records keep appearing.", "Nach diesen Namen hast du schon gesucht. Sie kommen nach einer Woche zurück in die Liste, denn es gibt ständig neue Platten.", "Tu as déjà cherché ces noms. Ils reviennent dans la liste après une semaine, car de nouveaux disques arrivent sans cesse."],
+    backin: ["terug over {0|dag|dagen}", "back in {0|day|days}", "zurück in {0|Tag|Tagen}", "revient dans {0|jour|jours}"],
+    putback: ["Zet terug", "Put back", "Zurücksetzen", "Remettre"],
+    allback: ["Zet alles terug", "Put all back", "Alle zurücksetzen", "Tout remettre"],
   };
 
   // {0} becomes the value, {0|match|matches} becomes "1 match" or "5 matches"
@@ -509,7 +513,7 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.14 (personal use)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.15 (personal use)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -935,8 +939,15 @@
     .ask { display: flex; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
     .kinds { padding: 12px 16px 0; }
     .hint { padding: 8px 16px 10px; font-size: 13px; }
-    .queue a.past { color: var(--mute); }
-    .queue a.past b { font-weight: 400; }
+    .queue svg { flex: none; width: 15px; height: 15px; fill: none; stroke: #73726d; stroke-width: 2.2; stroke-linecap: round; }
+    .queue a:hover svg { stroke: var(--ink); }
+    .next { margin: 0 0 6px; font-size: 13px; }
+    .steps { height: 6px; margin-top: 10px; border-radius: 3px; background: #dddcd7; overflow: hidden; }
+    .steps i { display: block; height: 100%; background: #1f8a5b; }
+    .queue.past li { display: flex; align-items: center; gap: 8px; padding: 4px 16px; border-top: 1px solid var(--line); }
+    .queue.past a { flex: 1; min-width: 0; padding: 4px 0; border: 0; min-height: 0; display: block; }
+    .queue.past b { display: block; font-weight: 400; }
+    .queue.past a:hover { background: none; text-decoration: underline; }
     .queue { list-style: none; margin: 0; padding: 0; }
     .queue a { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 4px 16px; border-top: 1px solid var(--line); }
     .queue a:hover { background: var(--soft); }
@@ -1074,6 +1085,7 @@
     cog: 'M12 5.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM12 9.8a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4zM12 5.5V2.5M12 21.5v-3M5.5 12h-3M21.5 12h-3M7.4 7.4L5.3 5.3M18.7 18.7l-2.1-2.1M7.4 16.6l-2.1 2.1M18.7 5.3l-2.1 2.1',
     redo: 'M20 11.5a8 8 0 1 0-2.4 6.2M20 5v6.5h-6.5',
     back: 'M19 12H5M11 6l-6 6l6 6',
+    find: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM15.5 15.5L20.5 20.5',
   };
   function icon(name) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -1158,6 +1170,8 @@
   ui.find = el('div', { class: 'view', role: 'tabpanel' }, el('div', { class: 'scroll' }, ui.findTop,
     ui.askRow = el('div', { class: 'ask' }, ui.ask, say1('button', 'askgo', { class: 'btn', type: 'button', onclick: () => askVinted() })), ui.findList));
   ui.how = el('details', {}, say1('summary', 'how'), el('ol', {}, say1('li', 'how1'), say1('li', 'how2'), say1('li', 'how3'), say1('li', 'how4')));
+
+  ui.past = el('details', {}, el('summary'), el('div'));
 
   // Tab 2: what is on this page
   ui.q = el('input', {
@@ -1431,14 +1445,16 @@
     }
     if (now) {
       head.push(el('div', { class: 'pad hero' },
+        el('p', { class: 'next', textContent: tr('upnext', tr(`l_${S.list}`)) }),
         link(now, 'btn main', tr('searchfor', now.q)),
-        el('div', { class: 'under' }, el('span', { textContent: `${tr(`l_${S.list}`)}: ${tr('progress', list.length - open.length, list.length)}` }),
+        el('div', { class: 'steps' }, el('i', { style: `width:${(list.length - open.length) / list.length * 100}%` })),
+        el('div', { class: 'under' }, el('span', { textContent: tr('progress', list.length - open.length, list.length) }),
           el('button', { class: 'btn quiet', type: 'button', textContent: tr('skip'), onclick: () => { markDone(now.q); render(); } }))));
     } else if (list.length) {
       head.push(el('div', { class: 'pad hero' }, el('h2', { textContent: tr('finished') }), el('p', { textContent: tr('finished2') }),
         el('div', { class: 'btns', style: 'margin-top:12px' },
           el('button', { class: 'btn main', type: 'button', textContent: tr('tosellers'), onclick: () => setTab('sellers') }),
-          el('button', { class: 'btn', type: 'button', textContent: tr('again'), onclick: () => { for (const x of list) delete S.done[norm(x.q)]; GM.setValue('done', S.done); render(); } }))));
+          el('button', { class: 'btn', type: 'button', textContent: tr('allback'), onclick: () => putBack(list) }))));
     } else {
       head.push(el('div', { class: 'pad hero' }, el('h2', { textContent: tr('nowants') }), el('p', { textContent: tr('nowants2') })));
     }
@@ -1456,14 +1472,24 @@
         class: 'chip', type: 'button', 'aria-pressed': String(S.list === k),
         onclick: () => { S.list = k; S.many = 12; GM.setValue('list', k); render(); },
       }, `${tr(`l_${k}`)} ${lists[k].length}`))), el('p', { class: 'hint', textContent: tr(`h_${S.list}`) }));
-      rows = [...open, ...list.filter((x) => isDone(x.q))];
+      rows = open;
     }
-    body.push(el('ul', { class: 'queue' }, ...rows.slice(0, S.many).map((x) => {
-      const past = isDone(x.q);
-      return el('li', {}, link(x, past ? 'past' : '', el('b', { textContent: x.q }), el('span', { textContent: past ? `✓ ${tr('isdone')}` : x.why })));
-    })));
+    if (rows.length) {
+      body.push(el('ul', { class: 'queue' }, ...rows.slice(0, S.many).map((x) => el('li', {}, link(x, '', icon('find'), el('b', { textContent: x.q }),
+        el('span', { textContent: isDone(x.q) ? tr('backin', daysLeft(x.q)) : x.why }))))));
+    }
     if (typed && !rows.length) body.push(el('p', { class: 'hint', textContent: tr('nomatch') }));
     if (rows.length > S.many) body.push(el('div', { class: 'tail' }, el('button', { class: 'btn', type: 'button', textContent: tr('more', Math.min(30, rows.length - S.many)), onclick: () => { S.many += 30; render(); } })));
+    // What you already did has its own place: when it returns, and a way to get it back now
+    const past = typed ? [] : list.filter((x) => isDone(x.q)).sort((x, y) => S.done[norm(y.q)] - S.done[norm(x.q)]);
+    if (past.length) {
+      ui.past.firstChild.textContent = tr('donelist', past.length);
+      ui.past.lastChild.replaceChildren(el('p', { class: 'hint', textContent: tr('donehint') }),
+        el('ul', { class: 'queue past' }, ...past.slice(0, 100).map((x) => el('li', {}, link(x, '', el('b', { textContent: x.q }), el('span', { textContent: tr('backin', daysLeft(x.q)) })),
+          el('button', { class: 'btn', type: 'button', 'aria-label': `${tr('putback')}: ${x.q}`, textContent: tr('putback'), onclick: () => putBack([x]) })))),
+        past.length > 1 ? el('div', { class: 'tail' }, el('button', { class: 'btn', type: 'button', textContent: tr('allback'), onclick: () => putBack(past) })) : '');
+      body.push(ui.past);
+    }
     if (!typed) body.push(ui.how);
     fill(ui.findList, body);
     scroller.scrollTop = top;
@@ -1638,6 +1664,14 @@
     if (!q) { ui.ask.focus(); return; }
     leave(q);
     location.href = searchUrl(q);
+  }
+
+  const daysLeft = (q) => Math.max(1, Math.ceil((S.done[norm(q)] + WEEK - Date.now()) / (24 * 60 * 60 * 1000)));
+
+  function putBack(list) {
+    for (const x of list) delete S.done[norm(x.q)];
+    GM.setValue('done', S.done);
+    render();
   }
 
   // Everything worth searching for, from what Discogs already told us. Made once per change

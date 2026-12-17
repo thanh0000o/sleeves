@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.14-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.15-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
@@ -67,7 +67,7 @@ Klicke auf eine Farbe, um nur diese Platten zu sehen. Ein Kleiderschrank lädt b
 
 ## Wantlist
 
-Der große Knopf sucht auf Vinted nach dem nächsten Namen deiner Liste. Klicke noch einmal für den nächsten, oder auf **Überspringen**. Ein erledigter Name kommt nach einer Woche zurück, denn es gibt ständig neue Platten.
+Der große Knopf sucht auf Vinted nach dem nächsten Namen deiner Liste. Klicke noch einmal für den nächsten, oder auf **Überspringen**. Ein erledigter Name wandert unten zu **Erledigt**. Nach einer Woche kommt er zurück, denn es gibt ständig neue Platten, oder sofort mit **Zurücksetzen**.
 
 Du wählst aus fünf Listen, alle aus deinem eigenen Discogs:
 

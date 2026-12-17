@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.14-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.15-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-8230fb?style=for-the-badge" alt="Read in English"></a>
@@ -67,7 +67,7 @@ Click a colour to see only those records. A closet loads while you scroll, so sc
 
 ## Wantlist
 
-The big button searches Vinted for the next name in your list. Click again for the one after that, or **Skip**. A name you have done comes back after a week, because new records keep appearing.
+The big button searches Vinted for the next name in your list. Click again for the one after that, or **Skip**. A name you have done moves to **Done** at the bottom. It comes back after a week, because new records keep appearing, or right away with **Put back**.
 
 There are five lists to pick from, all made from your own Discogs:
 

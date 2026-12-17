@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.14-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.15-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
@@ -67,7 +67,7 @@ Klik op een kleur om alleen die platen te zien. Een kast laadt terwijl je scrolt
 
 ## Wantlist
 
-De grote knop zoekt op Vinted naar de volgende naam van je lijst. Klik opnieuw voor de volgende, of op **Overslaan**. Een naam die je gedaan hebt, komt na een week terug, want er komen steeds nieuwe platen bij.
+De grote knop zoekt op Vinted naar de volgende naam van je lijst. Klik opnieuw voor de volgende, of op **Overslaan**. Een naam die je gedaan hebt, gaat naar **Gedaan** onderaan. Na een week komt hij terug, want er komen steeds nieuwe platen bij, of meteen met **Zet terug**.
 
 Je kiest uit vijf lijsten, allemaal gemaakt uit je eigen Discogs:
 

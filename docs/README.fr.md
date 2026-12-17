@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.14-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.15-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
@@ -67,7 +67,7 @@ Clique sur une couleur pour ne voir que ces disques. Un dressing se charge penda
 
 ## Wantlist
 
-Le grand bouton cherche sur Vinted le nom suivant de ta liste. Clique encore pour le suivant, ou sur **Passer**. Un nom déjà fait revient après une semaine, car de nouveaux disques arrivent sans cesse.
+Le grand bouton cherche sur Vinted le nom suivant de ta liste. Clique encore pour le suivant, ou sur **Passer**. Un nom déjà fait passe dans **Fait**, en bas. Il revient après une semaine, car de nouveaux disques arrivent sans cesse, ou tout de suite avec **Remettre**.
 
 Tu choisis parmi cinq listes, toutes tirées de ton propre Discogs :
 
