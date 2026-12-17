@@ -1,15 +1,17 @@
 <div align="center">
 
-<img src="docs/logo.png" width="240" alt="A smiling record on a clothes hanger">
+<img src="docs/logo.png" width="200" alt="A clothes hanger hooked over the centre hole of a record">
 
-![status](https://img.shields.io/badge/status-in_development-f47a4d)
-![version](https://img.shields.io/badge/version-0.8-1d6b64)
-![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-23262b)
+<br>
 
-  <a href="README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-1d6b64?style=for-the-badge" alt="Read in English"></a>
-  <a href="docs/README.nl.md"><img src="https://img.shields.io/badge/LEES_IN_HET_NEDERLANDS-f47a4d?style=for-the-badge" alt="Lees in het Nederlands"></a>
-  <a href="docs/README.de.md"><img src="https://img.shields.io/badge/AUF_DEUTSCH_LESEN-23262b?style=for-the-badge" alt="Auf Deutsch lesen"></a>
-  <a href="docs/README.fr.md"><img src="https://img.shields.io/badge/LIRE_EN_FRAN%C3%87AIS-b07d10?style=for-the-badge" alt="Lire en français"></a>
+![status](https://img.shields.io/badge/status-in_development-6fb52c)
+![version](https://img.shields.io/badge/version-0.8-1d6b3a)
+![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-0d3321)
+
+  <a href="README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-1d6b3a?style=for-the-badge" alt="Read in English"></a>
+  <a href="docs/README.nl.md"><img src="https://img.shields.io/badge/LEES_IN_HET_NEDERLANDS-3f8a33?style=for-the-badge" alt="Lees in het Nederlands"></a>
+  <a href="docs/README.de.md"><img src="https://img.shields.io/badge/AUF_DEUTSCH_LESEN-3f8a33?style=for-the-badge" alt="Auf Deutsch lesen"></a>
+  <a href="docs/README.fr.md"><img src="https://img.shields.io/badge/LIRE_EN_FRAN%C3%87AIS-3f8a33?style=for-the-badge" alt="Lire en français"></a>
 
 # Platenzoeker
 
