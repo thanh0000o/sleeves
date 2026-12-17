@@ -1,4 +1,4 @@
-const fs=require('fs'); let s=fs.readFileSync(require('path').join(__dirname,'../closet-digger.user.js'),'utf8');
+const fs=require('fs'); let s=fs.readFileSync(require('path').join(__dirname,'../sleeves.user.js'),'utf8');
 // load only the matching logic: everything before part 3
 const body=s.slice(s.indexOf("'use strict';"), s.indexOf('* 3. Loading Discogs')).replace(/\/\* -+ \*\s*$/,'');
 const {judge,buildIndex,norm}=new Function(body+';return {judge,buildIndex,norm};')();

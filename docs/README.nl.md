@@ -1,19 +1,19 @@
 <div align="center">
 
-<img src="logo.png" width="264" alt="Pixelicoon van een platenhoes aan een kleerhanger">
+<img src="logo.png" width="272" alt="Pixelicoon van een platenhoes aan een kleerhanger">
 
 <br>
 
-![status](https://img.shields.io/badge/status-in_development-ff0099)
-![version](https://img.shields.io/badge/version-0.9-3300ff)
-![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-330066)
+![status](https://img.shields.io/badge/status-in_development-993333)
+![version](https://img.shields.io/badge/version-0.10-cc9933)
+![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-663333)
 
-  <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-ff0099?style=for-the-badge" alt="Read in English"></a>
-  <a href="README.nl.md"><img src="https://img.shields.io/badge/LEES_IN_HET_NEDERLANDS-3300ff?style=for-the-badge" alt="Lees in het Nederlands"></a>
-  <a href="README.de.md"><img src="https://img.shields.io/badge/AUF_DEUTSCH_LESEN-3300ff?style=for-the-badge" alt="Auf Deutsch lesen"></a>
-  <a href="README.fr.md"><img src="https://img.shields.io/badge/LIRE_EN_FRAN%C3%87AIS-3300ff?style=for-the-badge" alt="Lire en français"></a>
+  <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-993333?style=for-the-badge" alt="Read in English"></a>
+  <a href="README.nl.md"><img src="https://img.shields.io/badge/LEES_IN_HET_NEDERLANDS-336666?style=for-the-badge" alt="Lees in het Nederlands"></a>
+  <a href="README.de.md"><img src="https://img.shields.io/badge/AUF_DEUTSCH_LESEN-336666?style=for-the-badge" alt="Auf Deutsch lesen"></a>
+  <a href="README.fr.md"><img src="https://img.shields.io/badge/LIRE_EN_FRAN%C3%87AIS-336666?style=for-the-badge" alt="Lire en français"></a>
 
-# Closet Digger
+# Sleeves
 
 Vind de platen die je zoekt in elke Vinted-kast, op basis van je Discogs.
 
@@ -23,7 +23,7 @@ Vind de platen die je zoekt in elke Vinted-kast, op basis van je Discogs.
 
 ## Wat het doet
 
-Sommige verkopers hebben honderden platen en je kunt er niet in zoeken. Closet Digger zet een klein venster op hun Vinted-pagina. Typ een naam om iets te vinden, of laat je Discogs tonen wat jij goed vindt.
+Sommige verkopers hebben honderden platen en je kunt er niet in zoeken. Sleeves zet een klein venster op hun Vinted-pagina. Typ een naam om iets te vinden, of laat je Discogs tonen wat jij goed vindt.
 
 | Kleur | Tip | Betekenis |
 | :---: | --- | --- |
@@ -39,7 +39,7 @@ Bij elke tip staat waarom hij er staat, met links naar de advertentie en naar Di
 
 1. Installeer [Tampermonkey](https://www.tampermonkey.net/) in je browser.
 2. Klik in Chrome rechts op het icoon, kies **Extensie beheren** en zet **Gebruikersscripts toestaan** aan.
-3. Maak een nieuw script, wis alles wat erin staat, plak [`closet-digger.user.js`](../closet-digger.user.js) en druk op Ctrl+S.
+3. Maak een nieuw script, wis alles wat erin staat, plak [`sleeves.user.js`](../sleeves.user.js) en druk op Ctrl+S.
 4. Maak een token bij [Developers](https://www.discogs.com/settings/developers) op Discogs.
 5. Open een verkoper op Vinted, klik op **Instellen**, plak je token en klik op **Verbinden**.
 
@@ -70,6 +70,6 @@ python3 test/browser.py
 
 <div align="center">
 
-<img src="button.gif" width="264" height="93" alt="Closet Digger">
+<img src="button.gif" width="264" height="93" alt="Dig vinyl">
 
 </div>

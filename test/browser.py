@@ -1,7 +1,7 @@
 import json, os, random
 HERE=os.path.dirname(os.path.abspath(__file__))
 from playwright.sync_api import sync_playwright
-script=open(os.path.join(HERE,'../closet-digger.user.js')).read()
+script=open(os.path.join(HERE,'../sleeves.user.js')).read()
 random.seed(4)
 real=["FFF - FR028 **Near Mint**","Manix Hardcore Junglism 12\"","Nebula II Seance vinyl","Aphex Twin - Selected Ambient Works 85-92 2LP","Aphex Twin Syro vinyl","Cd Goldie Timeless","Foul Play Suspected cd","2 Bad Mice Bombscare 12\"","Moving Shadow 98.1 compilatie cd","Björk – Homogenic CD","Omni Trio The Deepest Cut vol 1","Massive Attack Mezzanine cd","Massive Attack Blue Lines cd"]
 fill=["Phil Collins But Seriously cd","Zwarte jurk Zara","Marco Borsato De Bestemming","Lot van 50 cd's","Nirvana t-shirt maat L","Clouseau Adrenaline cd","Harry Potter boek","K3 Alle kleuren cd","Enya Watermark lp","Simply Red Stars cd"]
@@ -53,17 +53,17 @@ with sync_playwright() as p:
         pg.get_by_text("Terug",exact=True).click()
         for _ in range(8): pg.evaluate("window.scrollTo(0,document.body.scrollHeight)"); pg.wait_for_timeout(350)
         pg.evaluate("window.scrollTo(0,300)"); pg.wait_for_timeout(300); pg.screenshot(path=f"{HERE}/{name}_busy.png"); print(" status:",pg.locator(".scan").inner_text().replace("\n"," | "))
-        pg.wait_for_function("document.querySelector('#closet-digger').shadowRoot.querySelector('.scan').hidden",timeout=60000)
+        pg.wait_for_function("document.querySelector('#sleeves-panel').shadowRoot.querySelector('.scan').hidden",timeout=60000)
         q=[x['q'] for x in pg.evaluate("__calls") if x['path']=='/database/search']; print(" lookups:",len(q),"unique:",len(set(q)),sorted(set(q)))
         print(' after scrolling:',pg.locator(".load").inner_text()+" / "+pg.locator(".count").inner_text(),'|',[x.inner_text() for x in pg.locator(".chip").all()])
         print(' footer:',pg.locator(".foot").inner_text())
         pg.screenshot(path=f"{HERE}/{name}_tips.png")
-        links=pg.evaluate("[...document.querySelector('#closet-digger').shadowRoot.querySelectorAll('.row')].map(r=>r.querySelector('.t').textContent+' => '+[...r.querySelectorAll('.side a')].slice(1).map(a=>a.textContent+' '+a.href))"); print(*sorted(set('   '+l for l in links)),sep="\n")
+        links=pg.evaluate("[...document.querySelector('#sleeves-panel').shadowRoot.querySelectorAll('.row')].map(r=>r.querySelector('.t').textContent+' => '+[...r.querySelectorAll('.side a')].slice(1).map(a=>a.textContent+' '+a.href))"); print(*sorted(set('   '+l for l in links)),sep="\n")
         pg.locator(".chip").nth(3).click(); pg.locator(".step").nth(1).click(); pg.wait_for_timeout(1200)
         pg.screenshot(path=f"{HERE}/{name}_filter.png")
         # leave the seller page and open another seller without reloading
-        pg.evaluate("history.pushState({},'','/catalog')"); pg.wait_for_timeout(900); print(' panel on catalogue:',pg.locator("#closet-digger").count())
-        pg.evaluate("history.pushState({},'','/member/456-x')"); pg.wait_for_timeout(1000); print(' panel back:',pg.locator("#closet-digger").count())
+        pg.evaluate("history.pushState({},'','/catalog')"); pg.wait_for_timeout(900); print(' panel on catalogue:',pg.locator("#sleeves-panel").count())
+        pg.evaluate("history.pushState({},'','/member/456-x')"); pg.wait_for_timeout(1000); print(' panel back:',pg.locator("#sleeves-panel").count())
         pg.get_by_text("Instellen",exact=True).click()
         for L in ("en","de","fr","nl"):
             pg.locator(f".langs [data-l={L}]").click(); pg.wait_for_timeout(250)

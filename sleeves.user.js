@@ -1,9 +1,9 @@
 // ==UserScript==
-// @name         Closet Digger for Vinted
-// @namespace    thanh.closet-digger
-// @version      0.9
+// @name         Sleeves for Vinted
+// @namespace    thanh.sleeves
+// @version      0.10
 // @description  Search a Vinted seller's closet for records and see what fits your Discogs. Only reads what is already loaded on your screen.
-// @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACEElEQVR42u1abbKDIAzcdLwRngnOJGcKZ8r7YXlFnijlS9t5mWEcWyfssoQktoRGJiIS3hMR4VNMRERBSeq+pz16OCUiYmGMIDG1AoxvspFb6B/81eCbBXEIfCQJagWchTefzzQDABwc3ZJADNwD9hZ/3osItQIeA8x9bhiBUkC9iVAv4KOI0OgJW/ul0ZK3nodSZfGoYzAmUl1XKahLSoHSeR+pbApABo+iLE7psoaHKkDrlqWm/YDDPAS8tTfryGoK2o8moKDfJnE3BUISMqwnnhOhx1JFAg5WzgJ7agFcJRZrfuakXCKLXmCsGRMDM63APXjN2+GJKUhSodiMNVj08lZMTDXgPXAA0HaL0gbzriQoSwlPwiuhoA+30qMWvLb0BzwAsCawpohEmRJdtpAHf2YhicvfSoSrX3a6lKlwFAuPnqtfq0LOidQ0kZFdx+1fbNkZt7GppTPR4wmcKmDc9vob0DY/mPeeTfmNM3M1gUW9riyAq3gb6fBKZqHfs7LCwaI4kR2tVI4K8TOxvyMFqlvKVEe2lw/iozIGHq7+XkdmzasKjYu6pgoYt7+VZiubEYNXnK9ALvhiBXLLaU/yrIiLFcgFX6xAqITiFeje8N+f+en0axGLYggLul/1sraQCloUtLzTUh4SGAFe8ZZALfBLFWgF/jIFmucBM7Bqe56c1IzARcXld/1lIcd+AFxMhIBqyRvsAAAAAElFTkSuQmCC
+// @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACGklEQVR42u1abbKDIAwMjjcKZyJnkjORM/F+tLQUPwAJaDuPGcdRbNxlA1mZKhBq3jsfXyulFXxL8955g+j3rnu2uUdQpbTy3nnQ5C2zuj2Br0qXMyn1D/6XwU9SgWLgI0koKeCLWz7ukyYAALjtKpQCD4BDexHS5HsSmaWArwA+gfcmosSBC/1OjIAUgF5E1OgXSsdVoyWXfo/as8WjlsGUSLOvMoiXWIGz7532qikA+MHHqSq+J5dfnBuqAGl9yhkcFjJr7RDwzHy9mZMytF9NABGrSdxNgZiEH/ZNzDtzBY1pIQHM7HMTe5YA7hbc7Ndkq4gYY6oXjrkFfAwczZL006tfky0iYa39IIGIWRXmVvABuE0+aDDC6xbsRmJqBW81rcA/nnscMQkuTI9AousqFMDnCd9oVyLN+9p2VoWj+jD1HP1WFUpWJNFCRsxADb5mmBdiS3CXJrq9viAOJzCVWt3U8qKpmTPlcdPK3Ewg+BJEBDQGNJ3PcU38KmZx3JyteJJUogqUqpA+k8bjxklfpUAwZrEKaLaJpPfD6K/ibShQY+qqFWDmzVQKgLcIaWKAt0XOKhCDP0qf7Ed9bhTydpqL7DQzAzCv1MiBL1pG+Rl482wMMPPuxA79uTjd6sAh+Pj8tr2nzzu7FKqJQCuoBvBKZBUaAT7O+1rwWQIXKFC9M3e4ChENNG0nRv+QwEXm8rf+slDS/gBiRE4bxuVDnwAAAABJRU5ErkJggg==
 // @match        https://www.vinted.be/*
 // @match        https://www.vinted.nl/*
 // @match        https://www.vinted.fr/*
@@ -380,7 +380,7 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'ClosetDigger/0.9 (personal use)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.10 (personal use)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -828,7 +828,7 @@
     look: { at: Date.now(), m: {} }, pause: false, running: false, edit: false, down: false, late: false,
   };
 
-  const host = el('div', { id: 'closet-digger' });
+  const host = el('div', { id: 'sleeves-panel' });
   const root = host.attachShadow({ mode: 'open' });
   try {
     const sheet = new CSSStyleSheet();
@@ -961,8 +961,8 @@
     ui.mine,
     ui.lang);
   ui.gear = el('button', { type: 'button', onclick: () => { S.settings = !S.settings; layout(); } });
-  ui.panel = el('section', { class: 'panel', 'aria-label': 'Closet Digger' },
-    el('div', { class: 'head' }, el('strong', { textContent: 'Closet Digger' }), ui.gear,
+  ui.panel = el('section', { class: 'panel', 'aria-label': 'Sleeves' },
+    el('div', { class: 'head' }, el('strong', { textContent: 'Sleeves' }), ui.gear,
       ui.fold),
     ui.search, ui.set);
   root.append(el('div', { class: 'wrap' }, ui.pill, ui.panel));
@@ -1013,7 +1013,7 @@
     for (const it of S.items.values()) if (it.hit) n[it.hit.tier]++;
     const tips = n.want + n.artist + n.label + n.taste;
 
-    ui.pill.replaceChildren('Closet Digger', ...(tips ? [el('b', { textContent: String(tips) })] : []));
+    ui.pill.replaceChildren('Sleeves', ...(tips ? [el('b', { textContent: String(tips) })] : []));
     ui.count.textContent = searching || S.filter ? tr('count_hits', found.length, total) : '';
     ui.count.hidden = !ui.count.textContent;
     // We can only search what is loaded: show how far you have scrolled

@@ -1,5 +1,5 @@
 // Real titles from a drum & bass and breakbeat seller who never writes "vinyl"
-const fs=require('fs'); const s=fs.readFileSync(require('path').join(__dirname,'../closet-digger.user.js'),'utf8');
+const fs=require('fs'); const s=fs.readFileSync(require('path').join(__dirname,'../sleeves.user.js'),'utf8');
 const body=s.slice(s.indexOf("'use strict';"), s.indexOf("  /* ------------------------------------------------------------------ *\n   * 4. Reading the cards"));
 const T=new Function('GM',body+';return {judge,buildIndex,buildTaste,makeTaste,tasteScore,likedStyles,queryFor,shortQuery,parseTitle,cleanTitle,pickResult,lookup,judgeLookup};')({});
 const ix=T.buildIndex({wants:[{id:1,a:['Burial'],t:'Untrue'},{id:2,a:['Various'],t:'Total Science: Volume One'},{id:3,a:['Makoto'],t:'Human Elements'},{id:4,a:['Blame'],t:'360° Clic / Overhead Projections'},{id:5,a:['Digital'],t:'Deadline'}],coll:[],labels:[]},'');

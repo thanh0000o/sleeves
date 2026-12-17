@@ -1,4 +1,4 @@
-const fs=require('fs'); const s=fs.readFileSync(require('path').join(__dirname,'../closet-digger.user.js'),'utf8');
+const fs=require('fs'); const s=fs.readFileSync(require('path').join(__dirname,'../sleeves.user.js'),'utf8');
 const body=s.slice(s.indexOf("'use strict';"), s.indexOf("  /* ------------------------------------------------------------------ *\n   * 4. Reading the cards"));
 const T=new Function('GM',body+';return {judge,buildIndex,makeTaste,buildTaste,tasteScore,queryFor,pickResult,judgeLookup};')({});
 const R=(id,m,a,t,st,l,stars=0)=>({id,m,a:[a],t,s:st,l:l.map((n,i)=>({id:n.length*100+i,name:n})),stars});
