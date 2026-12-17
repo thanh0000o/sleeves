@@ -1,6 +1,6 @@
-const fs=require('fs'); let s=fs.readFileSync(require('path').join(__dirname,'../platenzoeker.user.js'),'utf8');
-// alleen de rekenlogica laden: alles voor deel 3
-const body=s.slice(s.indexOf("'use strict';"), s.indexOf('* 3. Discogs ophalen')).replace(/\/\* -+ \*\s*$/,'');
+const fs=require('fs'); let s=fs.readFileSync(require('path').join(__dirname,'../closet-digger.user.js'),'utf8');
+// load only the matching logic: everything before part 3
+const body=s.slice(s.indexOf("'use strict';"), s.indexOf('* 3. Loading Discogs')).replace(/\/\* -+ \*\s*$/,'');
 const {judge,buildIndex,norm}=new Function(body+';return {judge,buildIndex,norm};')();
 const R=(a,t)=>({a:[].concat(a),t});
 const data={
@@ -27,9 +27,9 @@ const T=[
  ['Origin Unknown Valley of the Shadows','want'],['LTJ Bukem presents Logical Progression','want'],['LTJ Bukem Journey inwards cd',null],
  ['Zwarte jurk Zara',null],['Massive Attack Blue Lines cd','artist'],['Lot 10 cds Radiohead, Massive Attack, Moby','artist'],['Deep blue jeans Levis',null],['Deep Blue sea dvd','label'],
 ];
-let bad=0; for(const [t,e] of T){const j=judge(t,ix); const g=j?j.tier:null; if(g!==e){bad++;console.log('AFWIJKING',t,'| kreeg',g,j&&j.why,'| verwacht',e);} }
-console.log(T.length,'titels,',bad,'afwijkingen');
-// snelheid: grote collectie en 2000 advertenties
+let bad=0; for(const [t,e] of T){const j=judge(t,ix); const g=j?j.tier:null; if(g!==e){bad++;console.log('MISMATCH',t,'| got',g,j&&j.why,'| expected',e);} }
+console.log(T.length,'titles,',bad,'mismatches');
+// speed: large collection and 2000 listings
 const big={wants:[],coll:[],labels:[]}; for(let i=0;i<3000;i++) big.coll.push(R('Artist'+i%1500+' Group','Album '+i+' name'));
 for(let l=0;l<12;l++) big.labels.push({name:'Label Nr'+l,artists:Array.from({length:250},(_,i)=>'Name'+l+'x'+i+' Crew')});
-let t0=Date.now(); const bi=buildIndex(big,''); for(let i=0;i<2000;i++) judge('Artist'+i+' Group - Album '+i+' name cd',bi); console.log('2000 titels in',Date.now()-t0,'ms');
+let t0=Date.now(); const bi=buildIndex(big,''); for(let i=0;i<2000;i++) judge('Artist'+i+' Group - Album '+i+' name cd',bi); console.log('2000 titles in',Date.now()-t0,'ms');

@@ -1,19 +1,19 @@
 <div align="center">
 
-<img src="logo.png" width="200" alt="Un cintre accroché au trou central d'un disque">
+<img src="logo.png" width="264" alt="Icône en pixels d'une pochette de disque sur un cintre">
 
 <br>
 
-![status](https://img.shields.io/badge/status-in_development-6fb52c)
-![version](https://img.shields.io/badge/version-0.8-1d6b3a)
-![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-0d3321)
+![status](https://img.shields.io/badge/status-in_development-ff0099)
+![version](https://img.shields.io/badge/version-0.9-3300ff)
+![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-330066)
 
-  <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-1d6b3a?style=for-the-badge" alt="Read in English"></a>
-  <a href="README.nl.md"><img src="https://img.shields.io/badge/LEES_IN_HET_NEDERLANDS-3f8a33?style=for-the-badge" alt="Lees in het Nederlands"></a>
-  <a href="README.de.md"><img src="https://img.shields.io/badge/AUF_DEUTSCH_LESEN-3f8a33?style=for-the-badge" alt="Auf Deutsch lesen"></a>
-  <a href="README.fr.md"><img src="https://img.shields.io/badge/LIRE_EN_FRAN%C3%87AIS-3f8a33?style=for-the-badge" alt="Lire en français"></a>
+  <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-ff0099?style=for-the-badge" alt="Read in English"></a>
+  <a href="README.nl.md"><img src="https://img.shields.io/badge/LEES_IN_HET_NEDERLANDS-3300ff?style=for-the-badge" alt="Lees in het Nederlands"></a>
+  <a href="README.de.md"><img src="https://img.shields.io/badge/AUF_DEUTSCH_LESEN-3300ff?style=for-the-badge" alt="Auf Deutsch lesen"></a>
+  <a href="README.fr.md"><img src="https://img.shields.io/badge/LIRE_EN_FRAN%C3%87AIS-3300ff?style=for-the-badge" alt="Lire en français"></a>
 
-# Platenzoeker
+# Closet Digger
 
 Trouve les disques que tu cherches dans n'importe quel dressing Vinted, grâce à ton Discogs.
 
@@ -23,7 +23,7 @@ Trouve les disques que tu cherches dans n'importe quel dressing Vinted, grâce �
 
 ## À quoi ça sert
 
-Certains vendeurs ont des centaines de disques, sans moyen de chercher dedans. Platenzoeker ajoute une petite fenêtre à leur page Vinted. Tape un nom, ou laisse ton Discogs te montrer ce qui pourrait te plaire.
+Certains vendeurs ont des centaines de disques, sans moyen de chercher dedans. Closet Digger ajoute une petite fenêtre à leur page Vinted. Tape un nom, ou laisse ton Discogs te montrer ce qui pourrait te plaire.
 
 | Couleur | Suggestion | Signification |
 | :---: | --- | --- |
@@ -39,7 +39,7 @@ Chaque suggestion indique sa raison, avec des liens vers l'annonce et vers Disco
 
 1. Installe [Tampermonkey](https://www.tampermonkey.net/) dans ton navigateur.
 2. Dans Chrome, fais un clic droit sur l'icône, choisis **Gérer l'extension** et active **Autoriser les scripts utilisateur**.
-3. Crée un nouveau script, efface tout, colle [`platenzoeker.user.js`](../platenzoeker.user.js) et appuie sur Ctrl+S.
+3. Crée un nouveau script, efface tout, colle [`closet-digger.user.js`](../closet-digger.user.js) et appuie sur Ctrl+S.
 4. Crée un jeton sous [Developers](https://www.discogs.com/settings/developers) sur Discogs.
 5. Ouvre un vendeur sur Vinted, clique sur **Réglages**, colle ton jeton et clique sur **Connecter**.
 
@@ -62,8 +62,14 @@ Chaque suggestion indique sa raison, avec des liens vers l'annonce et vers Disco
 ## Tests
 
 ```
-node test/titels.js
-node test/smaak.js
-node test/winkel.js
+node test/titles.js
+node test/taste.js
+node test/shop.js
 python3 test/browser.py
 ```
+
+<div align="center">
+
+<img src="button.gif" width="264" height="93" alt="Closet Digger">
+
+</div>

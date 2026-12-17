@@ -1,8 +1,9 @@
 // ==UserScript==
-// @name         Platenzoeker voor Vinted
-// @namespace    thanh.platenzoeker
-// @version      0.8
-// @description  Zoek in de kast van een Vinted-verkoper en zie wat bij je Discogs past. Leest alleen wat al op je scherm geladen is.
+// @name         Closet Digger for Vinted
+// @namespace    thanh.closet-digger
+// @version      0.9
+// @description  Search a Vinted seller's closet for records and see what fits your Discogs. Only reads what is already loaded on your screen.
+// @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACEElEQVR42u1abbKDIAzcdLwRngnOJGcKZ8r7YXlFnijlS9t5mWEcWyfssoQktoRGJiIS3hMR4VNMRERBSeq+pz16OCUiYmGMIDG1AoxvspFb6B/81eCbBXEIfCQJagWchTefzzQDABwc3ZJADNwD9hZ/3osItQIeA8x9bhiBUkC9iVAv4KOI0OgJW/ul0ZK3nodSZfGoYzAmUl1XKahLSoHSeR+pbApABo+iLE7psoaHKkDrlqWm/YDDPAS8tTfryGoK2o8moKDfJnE3BUISMqwnnhOhx1JFAg5WzgJ7agFcJRZrfuakXCKLXmCsGRMDM63APXjN2+GJKUhSodiMNVj08lZMTDXgPXAA0HaL0gbzriQoSwlPwiuhoA+30qMWvLb0BzwAsCawpohEmRJdtpAHf2YhicvfSoSrX3a6lKlwFAuPnqtfq0LOidQ0kZFdx+1fbNkZt7GppTPR4wmcKmDc9vob0DY/mPeeTfmNM3M1gUW9riyAq3gb6fBKZqHfs7LCwaI4kR2tVI4K8TOxvyMFqlvKVEe2lw/iozIGHq7+XkdmzasKjYu6pgoYt7+VZiubEYNXnK9ALvhiBXLLaU/yrIiLFcgFX6xAqITiFeje8N+f+en0axGLYggLul/1sraQCloUtLzTUh4SGAFe8ZZALfBLFWgF/jIFmucBM7Bqe56c1IzARcXld/1lIcd+AFxMhIBqyRvsAAAAAElFTkSuQmCC
 // @match        https://www.vinted.be/*
 // @match        https://www.vinted.nl/*
 // @match        https://www.vinted.fr/*
@@ -27,7 +28,7 @@
   'use strict';
 
   /* ------------------------------------------------------------------ *
-   * 0. Talen
+   * 0. Languages
    * ------------------------------------------------------------------ */
 
   const LANGS = { nl: 'Nederlands', en: 'English', de: 'Deutsch', fr: 'Français' };
@@ -103,7 +104,7 @@
     based: [" (afgaand op andere platen van {0})", " (based on other records by {0})", " (nach anderen Platten von {0})", " (d'après d'autres disques de {0})"],
   };
 
-  // {0} wordt de waarde, {0|treffer|treffers} wordt "1 treffer" of "5 treffers"
+  // {0} becomes the value, {0|match|matches} becomes "1 match" or "5 matches"
   function tr(key, ...v) {
     const t = TEXT[key][Object.keys(LANGS).indexOf(lang)];
     return t.replace(/\{(\d)(?:\|([^|}]*)\|([^}]*))?\}/g, (m, i, one, many) => (one === undefined ? v[i] : `${v[i]} ${v[i] === 1 ? one : many}`));
@@ -111,12 +112,12 @@
   const listed = (names, n) => (n > names.length ? tr('plus', names.join('; '), n - names.length) : names.join('; '));
 
   /* ------------------------------------------------------------------ *
-   * 1. Tekst vergelijkbaar maken
+   * 1. Making text comparable
    * ------------------------------------------------------------------ */
 
   const EXTRA = { 'ø': 'o', 'æ': 'ae', 'œ': 'oe', 'ß': 'ss', 'ł': 'l', 'đ': 'd', 'ð': 'd', 'þ': 'th' };
 
-  // "Björk  - Début (CD)" wordt "bjork debut cd"
+  // "Björk  - Début (CD)" becomes "bjork debut cd"
   function norm(s) {
     return String(s || '')
       .toLowerCase()
@@ -132,23 +133,23 @@
   const tokens = (s) => norm(s).split(' ').filter((t) => t && !JOINERS.has(t));
   const setOf = (s) => new Set(s.trim().split(/\s+/));
 
-  // Woorden die tonen dat het over muziek gaat
+  // Words that show this is about music
   const MUSIC = setOf(`cd cds cdr 2cd 3cd 4cd cdsingle maxi vinyl vinyle vinyles vinyls vinile vinilo schallplatte
     lp lps 2lp 3lp 2xlp ep eps elpee plaat platen langspeelplaat album albums single singles 33t 45t 33tours 45tours
     disque disques cassette cassettes tape k7 minidisc promo picture boxset remix remixes soundtrack ost`);
 
-  // Woorden die niets over de titel zeggen
+  // Words that say nothing about the title
   const NOISE = new Set([...MUSIC, ...setOf(`the a an de het een le la les un une of van du des op in inch inches
     12inch 7inch 10inch tours rpm nieuw nieuwe new neuf neuve sealed zgan goed goede staat tres bon etat good very
     edition editie deluxe limited remaster remastered reissue original originele vol volume deel part lot set
     x stuk stuks jaar uk us eu import rare zeldzaam`)]);
 
-  // Een "Nirvana t-shirt" is geen plaat
+  // A "Nirvana t-shirt" is not a record
   const CLOTHES = setOf(`shirt tshirt tee hoodie trui pull sweater sweat jeans broek pantalon jurk robe jas veste jacket
     schoenen chaussures shoes sneakers rok jupe top blouse maat taille size pet cap sokken socks tas sac bag poster
     boek livre book mok mug sjaal pyjama bikini legging short shorts`);
 
-  // Artiestennamen die ook gewone woorden zijn: alleen tellen als het duidelijk over muziek gaat
+  // Artist names that are also ordinary words: only count them when this is clearly music
   const COMMON = setOf(`queen kiss prince blur pulp suede hole bush cream faith heart garbage placebo genesis live
     texas berlin europe japan train orange moby seal sade dido adele beck basement future shine baby enigma zero
     orbital goldie shadow photek vibes red blue black white pink gold classic summer angel energy rhythm
@@ -172,7 +173,7 @@
     return t;
   }
 
-  // "**Near Mint**", "(VG+/VG)" en "NM" zeggen iets over de staat, niet over de plaat
+  // "**Near Mint**", "(VG+/VG)" and "NM" describe the condition, not the record
   function cleanTitle(title) {
     return String(title || '')
       .replace(/\*+[^*]*\**\s*$/, ' ')
@@ -181,7 +182,7 @@
       .trim();
   }
 
-  // "Blame & Justice - Essence / Nemesis (Digital Remix)" in stukken: artiesten, kant A en B, remixers
+  // "Blame & Justice - Essence / Nemesis (Digital Remix)" split up: artists, A and B side, remixers
   function parseTitle(title) {
     const t = cleanTitle(title);
     const m = t.match(/^(.+?)\s+[-–—]\s+(.+)$/) || t.match(/^([^:]{2,40}):\s+(.+)$/);
@@ -198,7 +199,7 @@
     add(m[1]); add(artist); add(artist.replace(/\([^)]*\)/g, ' '));
     m[1].split(/\s+\/\s+/).forEach(add);
     m[1].split(/\s*(?:\/|&|,|\+|\(|\)|\b(?:feat|ft|featuring|vs|and|x|aka|with|presents|pres)\b\.?)\s*/i).forEach(add);
-    add(m[2].replace(/\([^)]*\)/g, ' ')); // sommigen schrijven "Titel - Artiest"
+    add(m[2].replace(/\([^)]*\)/g, ' ')); // some sellers write "Title - Artist"
     for (const x of m[2].matchAll(/\(([^)]*?)\s+(?:remix|mix|version|dub|vip|rmx|edit)\b/gi)) add(x[1]);
     return { dash: true, artist, rest: m[2], names, various: isVarious(artist) };
   }
@@ -206,13 +207,13 @@
   const isVarious = (n) => /^(various|various artists|unknown artist|no artist|v\/?a)$/i.test(cleanArtist(n));
 
   /* ------------------------------------------------------------------ *
-   * 2. Je Discogs omzetten in een zoekindex
+   * 2. Turning your Discogs into a search index
    * ------------------------------------------------------------------ */
 
   function buildIndex(data, ownList) {
-    const artists = new Map();   // "aphex twin" -> gegevens
-    const byFirst = new Map();   // eerste woord -> artiesten
-    const comps = [];            // verzamelaars (Various)
+    const artists = new Map();   // "aphex twin" -> data
+    const byFirst = new Map();   // first word -> artists
+    const comps = [];            // compilations (Various)
     const compsByTok = new Map();
     const labels = [];
 
@@ -254,7 +255,7 @@
       (data.coll || []).forEach((r) => addRelease(r, 'have'));
       for (const l of data.labels || []) {
         const tk = tokens(l.name);
-        // Labelnaam zelf zoeken we alleen als ze uit minstens twee woorden bestaat
+        // Only look for the label name itself if it has at least two words
         if (tk.length >= 2) labels.push({ name: l.name, tk });
         for (const n of l.artists) {
           if (isVarious(n)) continue;
@@ -277,9 +278,9 @@
     return -1;
   }
 
-  // Hoort de rest van de advertentietitel bij deze plaat?
+  // Does the rest of the listing title belong to this record?
   function titleMatches(rel, rest, artistTk) {
-    // "Led Zeppelin II" van Led Zeppelin: dan telt alleen "II"
+    // "Led Zeppelin II" by Led Zeppelin: only "II" counts
     const own = artistTk.length && rel.tk.length > artistTk.length && seqAt(rel.tk, artistTk, 0)
       ? rel.tk.slice(artistTk.length) : rel.tk;
     const sig = own.filter((t) => !NOISE.has(t));
@@ -287,7 +288,7 @@
     const restSet = new Set(rest);
     const restSig = rest.filter((t) => !NOISE.has(t) && !isYear(t));
 
-    // Plaat met dezelfde naam als de artiest: alleen als er verder niets in de titel staat
+    // Self-titled record: only if the listing title says nothing else
     if (want.join(' ') === artistTk.join(' ')) {
       return restSig.length === 0 || findSeq(rest, want) !== -1;
     }
@@ -297,7 +298,7 @@
     const wordHit = words.filter((t) => restSet.has(t)).length;
     if (!hit || (words.length && !wordHit)) return false;
 
-    // Deel 3 is niet deel 5
+    // Volume 3 is not volume 5
     const missing = want.filter((t) => isNumeral(t) && !restSet.has(t));
     const others = restSig.filter((t) => isNumeral(t) && !want.includes(t));
     if (missing.length && others.length) return false;
@@ -326,7 +327,7 @@
     for (let i = 0; i < tk.length; i++) {
       for (const a of ix.byFirst.get(tk[i]) || []) {
         if (!seqAt(tk, a.tk, i)) continue;
-        // "Burial Squad" is geen plaat van Burial
+        // "Burial Squad" is not a record by Burial
         if (parts.names && !parts.names.has(a.tk.join(' '))) continue;
         const rest = tk.slice(0, i).concat(tk.slice(i + a.tk.length));
         const w = a.want.find((r) => titleMatches(r, rest, a.tk));
@@ -346,7 +347,7 @@
       }
       for (const c of ix.compsByTok.get(tk[i]) || []) {
         if (!titleMatches(c, tk, [])) continue;
-        // Verzamelaars: bijna alle woorden moeten kloppen, en niet de naam van een andere artiest zijn
+        // Compilations: nearly all words must match, and not be the name of another artist
         const where = parts.dash && !parts.various ? restTk : tkSet;
         if (c.sig.filter((t) => where.has(t)).length / c.sig.length < (c.sig.length <= 3 || where === restTk ? 1 : 0.75)) continue;
         if (c.kind === 'want') offer('want', tr('w_want', c.title), c.id);
@@ -369,17 +370,17 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * 3. Discogs ophalen (officiële API, rustig tempo)
+   * 3. Loading Discogs (official API, gentle pace)
    * ------------------------------------------------------------------ */
 
   const API = 'https://api.discogs.com';
-  const MAX_AGE = 6 * 60 * 60 * 1000; // Discogs: gegevens mogen hoogstens 6 uur oud zijn
+  const MAX_AGE = 6 * 60 * 60 * 1000; // Discogs: data may be at most 6 hours old
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   let lastCall = 0;
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Platenzoeker/0.8 (persoonlijk gebruik)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'ClosetDigger/0.9 (personal use)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -392,7 +393,7 @@
   }
 
   async function get(path, token) {
-    const gap = 1100; // Discogs laat 60 aanvragen per minuut toe
+    const gap = 1100; // Discogs allows 60 requests per minute
     for (let attempt = 0; attempt < 3; attempt++) {
       const wait = lastCall + gap - Date.now();
       if (wait > 0) await sleep(wait);
@@ -431,10 +432,10 @@
     return out;
   }
 
-  // "Hardcore" is op Discogs zowel rave als punk: alleen de elektronische telt
+  // On Discogs "Hardcore" is both rave and punk: only the electronic one counts
   const styleList = (styles, genres) => (styles || []).filter((x) => x !== 'Hardcore' || !(genres || []).length || genres.includes('Electronic'));
 
-  // Stijlen die dicht bij elkaar liggen: wie veel jungle heeft, wil ook breakcore zien
+  // Closely related styles: if you own a lot of jungle, you want to see breakcore too
   const FAMILIES = [
     ['Drum n Bass', 'Jungle', 'Breakbeat', 'Breakcore', 'Breaks', 'Hardcore', 'Halftime'],
     ['UK Garage', 'Speed Garage', 'Bassline', 'Dubstep', 'Grime', 'UK Funky', 'Bass Music'],
@@ -446,7 +447,7 @@
   const ROUGH = new Set(['Gabber', 'Hardstyle', 'Happy Hardcore', 'Speedcore', 'Hard Trance', 'Jumpstyle'].map(norm));
   const ALIAS = { dnb: 'drum n bass', 'd n b': 'drum n bass', 'd b': 'drum n bass', 'drum bass': 'drum n bass', garage: 'uk garage', ukg: 'uk garage', '2 step': 'uk garage', triphop: 'trip hop', 'breakbeat hardcore': 'breakbeat', rave: 'hardcore' };
 
-  // Je stijlen uit Discogs, je eigen gekozen stijlen en hun familie
+  // Your styles from Discogs, the ones you picked yourself, and their relatives
   function likedStyles(styles, own) {
     const liked = new Map(styles.map(([n, v]) => [norm(n), v]));
     for (const x of String(own || '').split(/[,\n;]/)) {
@@ -464,7 +465,7 @@
 
   const labelKey = (n) => norm(String(n).replace(/\s*\(\d+\)$/, ''));
 
-  // Wat vind je goed? Stijlen en labels tellen, en je eigen sterren laten meewegen
+  // What do you like? Count styles and labels, and weigh in your own star ratings
   function makeTaste(wants, coll) {
     const styles = new Map();
     const labels = new Map();
@@ -487,7 +488,7 @@
     coll.forEach((r) => add(r, [1, 0, 0, 1, 1.5, 2][r.stars] ?? 1, 'have'));
     const least = wants.length + coll.length >= 10 ? 2 : 1;
     const top = [...styles].filter(([, w]) => w >= least).sort((a, b) => b[1] - a[1]);
-    // Een op de acht platen in een stijl is al een echte voorliefde
+    // One record in eight in a style already means you really like it
     const all = wants.length + coll.length || 1;
     return {
       styles: top.map(([name, w]) => [name, Math.min(1, Math.sqrt(w / all / 0.12))]),
@@ -495,7 +496,7 @@
     };
   }
 
-  // Hoe goed passen deze stijlen bij jou? 0 is niet, 1 is perfect
+  // How well do these styles fit you? 0 is not at all, 1 is perfect
   function tasteScore(styles, liked) {
     if (!styles.length) return 0;
     const v = styles.map((x) => liked.get(norm(x)) || 0).sort((a, b) => b - a);
@@ -505,7 +506,7 @@
     return base * (0.7 + 0.3 * share) * (rough ? 0.6 : 1);
   }
 
-  // "Van Moving Shadow heb je: Foul Play - Open Your Mind. Je zoekt: Omni Trio - ..."
+  // "You have from Moving Shadow: Foul Play - Open Your Mind. You want: Omni Trio - ..."
   function labelInfo(l) {
     return [l.haveN && tr('from_have', l.name, listed(l.have, l.haveN)), l.wantN && tr('from_want', l.name, listed(l.want, l.wantN))].filter(Boolean).join(' ');
   }
@@ -523,7 +524,7 @@
     const coll = await pages(`/users/${u}/collection/folders/0/releases`, 'releases', token, (x, y) => say(tr('of', tr('coll'), x, y)));
     const taste = makeTaste(wants, coll);
 
-    // Andere artiesten op de labels waar je het meest van hebt
+    // Other artists on the labels you own most of
     const labels = [];
     const top = taste.labels.filter((l) => l.id).slice(0, 12);
     for (let i = 0; i < top.length; i++) {
@@ -535,7 +536,7 @@
         for (let page = 1; page <= Math.min(total, 3); page++) {
           const d = await get(`/labels/${l.id}/releases?per_page=100&page=${page}`, token);
           total = (d.pagination && d.pagination.pages) || 1;
-          if (total > 15) { l.big = true; break; } // een major als Sony zegt niets over je smaak
+          if (total > 15) { l.big = true; break; } // a major like Sony says nothing about your taste
           (d.releases || []).forEach((x) => String(x.artist || '').split(' / ').forEach((n) => names.add(n.trim())));
         }
         if (names.size) labels.push({ name: l.name, n: l.n, artists: [...names].filter(Boolean) });
@@ -551,7 +552,7 @@
     };
   }
 
-  /* Onbekende titels opzoeken: zo komt een plaat boven van iemand die je nog niet kent */
+  /* Look up unknown titles: this surfaces records by people you don't know yet */
 
   const DROP = new Set([...MUSIC, ...setOf(`nieuw nieuwe neuf neuve sealed zgan goede staat etat tres bon rare zeldzaam
     origineel originele inch 12inch 7inch 10inch tours rpm`)]);
@@ -560,8 +561,8 @@
 
   function words(text) {
     const bare = text
-      .replace(/[([][^)\]]*[)\]]/g, (m) => (tokens(m).some((t) => MUSIC.has(t) || t === 'aka') ? ' ' : m)) // "(3x Vinyl Album Lp)" weg
-      .replace(/\b(7|10|12)\s*(["”″]|''|inch)/gi, ' '); // 12" is een formaat, geen titel
+      .replace(/[([][^)\]]*[)\]]/g, (m) => (tokens(m).some((t) => MUSIC.has(t) || t === 'aka') ? ' ' : m)) // drop "(3x Vinyl Album Lp)"
+      .replace(/\b(7|10|12)\s*(["”″]|''|inch)/gi, ' '); // 12" is a format, not a title
     return tokens(bare).filter((t) => !DROP.has(t) && !/^(x|\d+x|x\d+|vol|volume|pt|part|artists)$/.test(t));
   }
 
@@ -572,7 +573,7 @@
     return q.length > 1 || (q[0] || '').length > 4 ? q.slice(0, 12).join(' ') : '';
   }
 
-  // Tweede poging: alleen de artiest en kant A, zonder haakjes
+  // Second try: only the artist and the A side, without brackets
   function shortQuery(title) {
     const p = parseTitle(title);
     if (!p.dash) return '';
@@ -580,7 +581,7 @@
     return [...words(bare(p.artist)), ...words(bare(p.rest).split(/\s+\/\s+/)[0])].join(' ');
   }
 
-  // Derde poging: wat maakt deze artiest meestal?
+  // Third try: what does this artist usually make?
   function artistStyles(name, results) {
     const key = artistTokens(name).join(' ');
     const mine = results.filter((x) => {
@@ -611,7 +612,7 @@
     return memo[key] || half;
   }
 
-  // Is wat Discogs teruggeeft echt deze plaat?
+  // Is what Discogs returns really this record?
   function pickResult(title, results) {
     const p = parseTitle(title);
     const tk = tokens(cleanTitle(title));
@@ -655,7 +656,7 @@
       if (inList(taste.have)) return { tier: 'have', why: tr('w_have', f.t) };
     }
     const score = tasteScore(f.s, taste.styles) * (f.half ? 0.85 : 1);
-    // Een bekend label telt alleen als de stijl ook klopt, anders tipt het alles van Columbia
+    // A known label only counts if the style fits too, or it would recommend everything on Columbia
     if (!f.half && (score >= 0.4 || !f.s.length)) {
       for (const l of f.l) {
         const k = taste.labels.get(labelKey(l));
@@ -668,13 +669,13 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * 4. Kaartjes op de pagina lezen
+   * 4. Reading the cards on the page
    * ------------------------------------------------------------------ */
 
   const FIELD = /,\s*(?:brand|merk|toestand|conditie|kwaliteit|marque|marke|marca|marka|condition|staat|état|etat|zustand|condizioni?|condición|condição|estado|stan|size|maat|taille|größe|taglia|talla|tamanho|rozmiar|model|modèle|modello|modelo)\s*:/i;
   const PRICE = /(?:€|£)\s?\d[\d.\s]*(?:[.,]\d{2})?|\d[\d.\s]*[.,]\d{2}\s?(?:€|£|zł)/;
 
-  // Vinted verplaatst de volledige titel soms: we proberen alle plekken waar hij kan staan
+  // Vinted sometimes moves the full title: try every place it can be
   function cardText(link, card) {
     const by = link.getAttribute('aria-labelledby');
     const inner = link.querySelector('[title]');
@@ -696,7 +697,7 @@
     const card = link.closest('[data-testid="grid-item"], .feed-grid__item') || link.parentElement;
     if (!card) return null;
     const raw = cardText(link, card);
-    // Wat onder de foto staat is meestal de titel, maar bij een merkartikel het merk
+    // The text under the photo is usually the title, but for branded items it is the brand
     const shown = (card.querySelector('[data-testid$="--description-title"]') || {}).textContent || '';
     const exact = shown.trim() && raw.startsWith(`${shown.trim()},`);
     let title = exact ? shown.trim() : raw.split(FIELD)[0].trim() || shown.trim();
@@ -711,7 +712,7 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * 5. Het paneel
+   * 5. The panel
    * ------------------------------------------------------------------ */
 
   const TIERS = {
@@ -827,7 +828,7 @@
     look: { at: Date.now(), m: {} }, pause: false, running: false, edit: false, down: false, late: false,
   };
 
-  const host = el('div', { id: 'platenzoeker' });
+  const host = el('div', { id: 'closet-digger' });
   const root = host.attachShadow({ mode: 'open' });
   try {
     const sheet = new CSSStyleSheet();
@@ -836,12 +837,12 @@
   } catch (e) {
     root.append(el('style', { textContent: CSS }));
   }
-  // Toetsen in ons venster mogen geen sneltoetsen van Vinted starten
+  // Keys pressed in our window must not trigger Vinted shortcuts
   for (const ev of ['keydown', 'keyup', 'keypress']) root.addEventListener(ev, (e) => e.stopPropagation());
 
   const ui = {};
 
-  // Lijstje met labels: typen, Enter, en wegklikken met het kruisje. Bewaart meteen
+  // List of tags: type, press Enter, click the cross to remove. Saves right away
   function tags(key, split, hint) {
     const list = el('div', { class: 'tags' });
     const input = el('input', {
@@ -897,7 +898,7 @@
   ui.msg = el('div', { class: 'msg', role: 'status' });
   const ext = (href, text) => el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: text });
 
-  // Vaste teksten onthouden, zodat ze mee veranderen met de taal
+  // Remember fixed texts so they change along with the language
   const fixed = [];
   const say1 = (tag, key, props) => { const n = el(tag, props); fixed.push([n, key]); return n; };
   ui.lang = el('div', { class: 'langs', role: 'group' }, ...Object.entries(LANGS).map(([k, n]) => el('button', {
@@ -912,7 +913,7 @@
     el('p', {}, say1('span', 'tok1'), say1('a', 'tok2', { href: 'https://www.discogs.com/settings/developers', target: '_blank', rel: 'noopener noreferrer' }), say1('span', 'tok3')));
   ui.fold = el('button', { type: 'button', textContent: '✕', onclick: () => setOpen(false) });
 
-  // Verbonden? Dan volstaat één regel, anders het veld voor je token
+  // Connected? One line is enough, otherwise show the token field
   function account() {
     const on = !!S.data && !S.edit;
     ui.linked.hidden = !on;
@@ -960,8 +961,8 @@
     ui.mine,
     ui.lang);
   ui.gear = el('button', { type: 'button', onclick: () => { S.settings = !S.settings; layout(); } });
-  ui.panel = el('section', { class: 'panel', 'aria-label': 'Platenzoeker' },
-    el('div', { class: 'head' }, el('strong', { textContent: 'Platenzoeker' }), ui.gear,
+  ui.panel = el('section', { class: 'panel', 'aria-label': 'Closet Digger' },
+    el('div', { class: 'head' }, el('strong', { textContent: 'Closet Digger' }), ui.gear,
       ui.fold),
     ui.search, ui.set);
   root.append(el('div', { class: 'wrap' }, ui.pill, ui.panel));
@@ -976,7 +977,7 @@
     ui.gear.textContent = tr(S.settings ? 'back' : 'settings');
   }
 
-  // Wat moet er nu in de lijst staan?
+  // What should the list show right now?
   function hits() {
     const q = norm(S.query).split(' ').filter(Boolean);
     const all = [...S.items.values()];
@@ -995,7 +996,7 @@
       const c = it.hit && it.hit.tier !== 'have' ? TIERS[it.hit.tier].color : '';
       const isHit = searching ? on.has(it.id) : !!c;
       const line = it.id === S.now ? '5px solid #f2b705' : isHit ? `3px solid ${c || '#1b1b1a'}` : '';
-      // Kaartjes verdwijnen niet maar worden vaag: anders schuift de pagina op en laadt Vinted vanzelf alles bij
+      // Cards fade instead of disappearing: hiding them would shift the page and make Vinted load everything by itself
       const op = searching ? (isHit ? '' : '0.15') : (it.hit && it.hit.tier === 'have' ? '0.45' : '');
       if (st.outline !== line) st.outline = line;
       if (st.outlineOffset !== '2px') st.outlineOffset = '2px';
@@ -1004,7 +1005,7 @@
   }
 
   function render() {
-    if (S.down) { S.late = true; return; } // niet verversen terwijl je klikt
+    if (S.down) { S.late = true; return; } // don't refresh during a click
     const total = S.items.size;
     const found = hits();
     const searching = !!norm(S.query);
@@ -1012,10 +1013,10 @@
     for (const it of S.items.values()) if (it.hit) n[it.hit.tier]++;
     const tips = n.want + n.artist + n.label + n.taste;
 
-    ui.pill.replaceChildren('Platenzoeker', ...(tips ? [el('b', { textContent: String(tips) })] : []));
+    ui.pill.replaceChildren('Closet Digger', ...(tips ? [el('b', { textContent: String(tips) })] : []));
     ui.count.textContent = searching || S.filter ? tr('count_hits', found.length, total) : '';
     ui.count.hidden = !ui.count.textContent;
-    // Alleen wat geladen is, kunnen we doorzoeken: toon hoever je bent met scrollen
+    // We can only search what is loaded: show how far you have scrolled
     const full = S.total > 0 && total >= S.total;
     ui.load.className = full ? 'load full' : 'load';
     ui.loadText.textContent = full ? tr('all', total) : S.total ? tr('scroll', total, S.total) : tr('scroll0', total);
@@ -1077,7 +1078,7 @@
   function jump(it) {
     S.now = it.id;
     if (it.card.isConnected) {
-      // Bovenaan zetten, zodat ons venster het kaartje niet bedekt
+      // Align to the top so our window doesn't cover the card
       it.card.style.scrollMarginTop = '90px';
       it.card.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
@@ -1096,17 +1097,17 @@
   function verdict(it) {
     const j = judge(it.title, S.ix);
     const k = judgeLookup(it.look, S.taste);
-    // Discogs herkent soms de exacte plaat waar wij alleen de artiest of het label zagen
+    // Discogs sometimes knows the exact record where we only saw the artist or label
     if (j && k && (j.tier === 'artist' || j.tier === 'label') && (k.tier === 'want' || k.tier === 'have')) return k;
     if (j && j.tier === 'label' && it.look && !it.look.half) {
-      // Nu kennen we de stijl: past die niet bij je, dan is het label alleen geen goede tip
+      // Now we know the style: if it doesn't fit you, the label alone is not a good tip
       if (it.look.s.length && S.taste && tasteScore(it.look.s, S.taste.styles) < 0.4) return null;
       if (k) return k;
     }
     return j || k;
   }
 
-  // Rechtstreeks naar de pagina van de plaat, of naar de zoekresultaten als we die nog niet kennen
+  // Straight to the record's page, or to the search results if we don't know it yet
   function discogsLink(it) {
     if (it.look && it.look.u && !it.look.half) return { href: `https://www.discogs.com${it.look.u}`, exact: true };
     if (it.hit && it.hit.id) return { href: `https://www.discogs.com/release/${it.hit.id}`, exact: true };
@@ -1122,20 +1123,20 @@
     digest();
   }
 
-  // Eerst nieuwe ontdekkingen zoeken, treffers die je al ziet komen daarna
+  // New discoveries first, matches you can already see come after
   const turn = (it) => (!it.hit || it.hit.tier === 'label' ? 0 : 1);
 
-  // Welke titels kan Discogs nog voor je nakijken? Eerst die waar zeker cd of vinyl in staat
+  // Which titles are left to check on Discogs? The ones that surely are records go first
   function todo() {
     if (!S.data || !S.data.styles.length) return [];
     const open = [];
     let music = 0;
     for (const it of S.items.values()) {
       if (it.music) music++;
-      // Ook treffers zonder exacte plaat: zo krijgen ze een rechtstreekse link naar Discogs
+      // Matches without an exact record too, so they get a direct Discogs link
       if (it.q && it.look === undefined && !(it.hit && it.hit.id)) open.push(it);
     }
-    const shop = music >= S.items.size * 0.3; // vooral muziek in deze kast?
+    const shop = music >= S.items.size * 0.3; // is this closet mostly music?
     return open.filter((it) => it.music || it.hit || shop)
       .sort((a, b) => turn(a) - turn(b) || (b.music > 0) - (a.music > 0) || a.order - b.order);
   }
@@ -1231,12 +1232,12 @@
   for (const ev of ['pointerup', 'pointercancel']) window.addEventListener(ev, lift, true);
 
   /* ------------------------------------------------------------------ *
-   * 6. De pagina volgen
+   * 6. Following the page
    * ------------------------------------------------------------------ */
 
   const memberId = () => (location.pathname.match(/^\/member\/(\d+)/) || [])[1] || '';
 
-  // Discogs vraagt om gegevens na zes uur te vernieuwen
+  // Discogs asks to refresh data after six hours
   function fresh() {
     if (Date.now() - S.look.at > MAX_AGE) {
       S.look = { at: Date.now(), m: {} };
@@ -1246,7 +1247,7 @@
     if (!S.data) load();
   }
 
-  // Vinted zet het totaal als kop boven de spullen: "329 artikelen"
+  // Vinted shows the total as a heading above the items: "329 items"
   function readTotal() {
     for (const h of document.querySelectorAll('h2, h3')) {
       const m = h.textContent.match(/^\s*(\d[\d.,\s]*?)\s*\p{L}+\s*$/u);
@@ -1276,7 +1277,7 @@
       }
       const it = { ...c, norm: norm(c.title), order: old ? old.order : S.items.size, music: 0, q: '' };
       const tk = tokens(c.title);
-      // Veel verkopers schrijven gewoon "Artiest - Titel", zonder cd of vinyl erbij
+      // Many sellers just write "Artist - Title", without mentioning cd or vinyl
       it.music = tk.some((t) => MUSIC.has(t)) ? 2 : parseTitle(c.title).dash || cleanTitle(c.title) !== c.title.trim() ? 1 : 0;
       it.q = !it.music && tk.some((t) => CLOTHES.has(t)) ? '' : queryFor(c.title);
       it.look = it.q in S.look.m ? S.look.m[it.q] : undefined;
@@ -1290,7 +1291,7 @@
   async function start() {
     const cfg = (await GM.getValue('cfg', {})) || {};
     S.cfg = { token: cfg.token || '', own: cfg.own || '', like: cfg.like || '', lang: cfg.lang || '' };
-    // Eerst je eigen keuze, dan de taal van Vinted, dan die van je browser
+    // Your own choice first, then Vinted's language, then your browser's
     const guess = [S.cfg.lang, document.documentElement.lang, navigator.language].map((x) => String(x || '').slice(0, 2).toLowerCase());
     lang = guess.find((x) => LANGS[x]) || 'en';
     S.cfg.lang = cfg.lang || '';
