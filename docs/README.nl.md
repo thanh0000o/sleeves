@@ -19,25 +19,12 @@ Vind de platen die je zoekt op Vinted en de verkopers die er het meeste van hebb
 
 ## Wat het doet
 
-Wie platen zoekt op Vinted, moet elke naam zelf intypen. En in de kast van een verkoper kun je niet zoeken. Sleeves zet er een klein venster bij dat allebei doet. Verbind je Discogs, open een zoekopdracht of een kast, en het toont welke platen bij je passen. Je kunt ook op naam zoeken op de pagina.
+Op Vinted moet je elke artiest zelf intypen, en in de kast van een verkoper kun je niet zoeken. Sleeves zet een klein venster op Vinted dat bij allebei helpt. Het vergelijkt de platen op je scherm met je Discogs en toont welke bij je passen, en waarom.
 
-| Kleur | Tip | Betekenis |
-| :---: | --- | --- |
-| 🔴 | **Gezocht** | staat op je wantlist of bij Altijd zoeken |
-| 🔵 | **Artiest** | een artiest die je hebt of zoekt, maar een andere plaat |
-| 🟢 | **Label** | een label dat je vaak hebt, als de stijl ook past |
-| 🟠 | **Jouw smaak** | past bij je stijlen, ook als je de artiest niet kent |
-| ⚪ | **Heb je al** | zit in je collectie |
+Bij **Instellingen** kies je hoeveel je ziet:
 
-Bij elke tip staat waarom hij er staat, met links naar de advertentie en naar Discogs.
-
-Wil je meer? Kies **Alles** bij **Instellingen** en je krijgt drie tabs.
-
-| Tab | Wat hij doet |
-| --- | --- |
-| **Deze pagina** | Zoek op de pagina en zie welke platen bij je passen. |
-| **Wantlist** | Gaat je wantlist af. Elke klik opent op Vinted een zoekopdracht voor de volgende artiest. |
-| **Verkopers** | Toont wie het meeste voor jou heeft, op basis van je Discogs of van je likes. **Maak bundel** opent de bundelpagina van Vinted, met je likes vooraan. |
+- **Alleen zoeken** is één scherm met een zoekveld en tips voor de pagina waar je bent. Nieuwe gebruikers beginnen hier.
+- **Alles** voegt twee tabs toe: een om je wantlist af te lopen en een met de beste verkopers.
 
 ## Installeren
 
@@ -49,22 +36,70 @@ Wil je meer? Kies **Alles** bij **Instellingen** en je krijgt drie tabs.
 
 > Iedereen gebruikt zijn eigen token. Deel het nooit en zet het niet in deze repo.
 
-## Gebruiken
+## Deze pagina
 
-- Open een zoekopdracht of de kast van een verkoper en typ een naam, of bekijk de tips.
-- Scroll in een kast eerst helemaal naar beneden. Het venster toont hoeveel er geladen is.
-- Voeg bij **Instellingen** artiesten en stijlen toe om ze voorrang te geven.
-- Voor je likes: ga naar **Verkopers**, **Mijn likes**, open je likes en scroll helemaal naar beneden.
-- Een titel nakijken op Discogs duurt ongeveer een seconde, dus een grote kast vraagt een paar minuten.
-- Wat Sleeves onthoudt, blijft op je eigen computer.
-- Het venster bestaat in het Nederlands, Engels, Duits en Frans.
+Open een zoekopdracht of de kast van een verkoper. Typ een naam om iets te vinden, of bekijk de tips. Elke tip heeft een kleur:
+
+| Kleur | Tip | Betekenis |
+| :---: | --- | --- |
+| 🔴 | **Gezocht** | staat op je wantlist of bij Altijd zoeken |
+| 🔵 | **Artiest** | een artiest die je hebt of zoekt, maar een andere plaat |
+| 🟢 | **Label** | een label dat je vaak hebt, als de stijl ook past |
+| 🟠 | **Jouw smaak** | past bij je stijlen, ook als je de artiest niet kent |
+| ⚪ | **Heb je al** | zit in je collectie |
+
+Klik op een kleur om alleen die platen te zien. Een kast laadt terwijl je scrolt, dus scroll eerst helemaal naar beneden. Het venster toont hoe ver je bent.
+
+**CD of vinyl** komt uit de titel. Zegt de verkoper het niet, dan betekent "Waarschijnlijk vinyl" dat Discogs de plaat alleen op vinyl kent. Bij "CD of vinyl?" is het niet te achterhalen, kijk dan naar de foto.
+
+**Zelfde naam, andere artiest?** Staat de naam ergens anders in de titel, dan moet Discogs eerst bevestigen wie de plaat maakte. Discogs houdt ook artiesten met dezelfde naam uit elkaar, zoals Nirvana en Nirvana (2).
+
+## Wantlist
+
+De grote knop zoekt op Vinted naar de volgende artiest van je wantlist. Klik opnieuw voor de volgende, of op **Overslaan**. Een naam die je gedaan hebt, komt na een week terug, want er komen steeds nieuwe platen bij. Je kunt ook op stijl zoeken.
+
+## Verkopers
+
+### Waar komen die verkopers vandaan?
+
+Van de pagina's die je zelf opende. Sleeves doorzoekt niet heel Vinted. Een voorbeeld:
+
+1. Je zoekt naar Omni Trio en Vinted toont 60 platen.
+2. Sleeves leest wie elke plaat verkoopt en vergelijkt de titels met je Discogs.
+3. Vijf platen passen bij je, van vier verschillende mensen. Die vier komen in de lijst.
+
+Hoe meer je zoekt, hoe meer verkopers je krijgt. Iemand die nooit op je scherm stond, staat er niet in, ook al heeft hij je hele wantlist.
+
+### Mijn Discogs en Mijn likes
+
+| Lijst | Wie staat erin | Wie staat bovenaan |
+| --- | --- | --- |
+| **Mijn Discogs** | verkopers met platen die bij je Discogs passen, geliket of niet | een gezochte plaat telt het meest, dan artiest, label en smaak, met extra punten voor een like |
+| **Mijn likes** | verkopers van dingen die je een hartje gaf op Vinted | wie het meeste van je likes heeft |
+
+Om **Mijn likes** te vullen, klik je op **Open mijn likes** en scroll je helemaal naar beneden. Wat verkocht is, telt niet mee.
+
+### Een bundel maken
+
+1. Kies een verkoper bovenaan bij **Mijn likes**.
+2. Klik op **Maak bundel**. De bundelpagina van Vinted opent, met je likes vooraan.
+3. Voeg daar de platen toe die je wilt. Sleeves voegt zelf nooit iets toe en koopt niets.
+
+Een bundelkorting zie je zodra je de kast van de verkoper of een van zijn platen geopend hebt.
+
+## Instellingen
+
+- **Altijd zoeken**: artiesten of platen die bovenaan komen, ook als ze niet op je wantlist staan.
+- **Stijlen die je goed vindt**: platen in deze stijlen krijg je eerder als tip.
+- **Taal**: Nederlands, Engels, Duits of Frans.
 
 ## Goed om te weten
 
-- Een naam alleen is niet genoeg voor een **Artiest**-tip. Discogs kijkt ook na wie de plaat maakte en houdt artiesten met dezelfde naam uit elkaar.
-- **CD of vinyl** komt uit de titel. Zegt de verkoper het niet, dan betekent "Waarschijnlijk" dat Discogs de plaat alleen in dat formaat kent.
-- Het leest alleen titels. Platen die je enkel op een foto ziet, vindt het niet.
-- Het leest alleen pagina's die je zelf opent en vraagt niets extra op bij Vinted.
+- Alleen titels worden gelezen. Een plaat die je enkel op een foto ziet, wordt niet gevonden.
+- Een titel nakijken op Discogs duurt ongeveer een seconde, dus een grote kast vraagt een paar minuten. Tot dan kunnen de aantallen nog veranderen.
+- Je token, likes en verkopers blijven in je eigen browser. Het token gaat alleen naar Discogs.
+- Platen die twee weken niet gezien zijn, vallen uit **Mijn Discogs**. Per verkoper zijn het er hoogstens 80. Met **Lijst wissen** maak je de lijst leeg.
+- Sleeves leest alleen pagina's die je zelf opent en vraagt niets extra op bij Vinted.
 - Vinted verbiedt in zijn voorwaarden externe tools die het niet heeft goedgekeurd. Gebruik is dus op eigen risico.
 - Dit is een persoonlijk project, los van Vinted en Discogs. Data provided by Discogs.
 

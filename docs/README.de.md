@@ -19,25 +19,12 @@ Finde die Platten, die du suchst, auf Vinted und die Verkäufer, die am meisten 
 
 ## Was es macht
 
-Wer auf Vinted Platten sucht, muss jeden Namen selbst eintippen, und einen Kleiderschrank kann man nicht durchsuchen. Sleeves zeigt ein kleines Fenster, das beides kann. Verbinde dein Discogs, öffne eine Suche oder einen Kleiderschrank, und es zeigt dir die Platten, die zu dir passen. Du kannst die Seite auch nach Namen durchsuchen.
+Auf Vinted musst du jeden Künstler selbst eintippen, und einen Kleiderschrank kann man nicht durchsuchen. Sleeves zeigt auf Vinted ein kleines Fenster, das bei beidem hilft. Es vergleicht die Platten auf deinem Bildschirm mit deinem Discogs und zeigt, welche zu dir passen und warum.
 
-| Farbe | Tipp | Bedeutung |
-| :---: | --- | --- |
-| 🔴 | **Gesucht** | auf deiner Wantlist oder unter Immer suchen |
-| 🔵 | **Künstler** | ein Künstler, den du hast oder suchst, aber eine andere Platte |
-| 🟢 | **Label** | ein Label, das du oft hast, wenn auch der Stil passt |
-| 🟠 | **Dein Geschmack** | passt zu deinen Stilen, auch bei unbekannten Künstlern |
-| ⚪ | **Hast du schon** | in deiner Sammlung |
+In den **Einstellungen** wählst du, wie viel du siehst:
 
-Bei jedem Tipp steht der Grund, mit Links zur Anzeige und zu Discogs.
-
-Du willst mehr? Wähle in den **Einstellungen** **Alles**, dann bekommst du drei Tabs.
-
-| Tab | Was er macht |
-| --- | --- |
-| **Diese Seite** | Durchsuche die Seite und sieh, welche Platten zu dir passen. |
-| **Wantlist** | Geht deine Wantlist durch. Jeder Klick öffnet auf Vinted eine Suche nach dem nächsten Künstler. |
-| **Verkäufer** | Zeigt, wer am meisten für dich hat, nach deinem Discogs oder deinen Favoriten. **Bundle erstellen** öffnet die Bundle-Seite von Vinted, mit deinen Favoriten zuerst. |
+- **Nur suchen** ist ein einziger Bildschirm mit Suchfeld und Tipps für die Seite, auf der du bist. Neue Nutzer beginnen hier.
+- **Alles** ergänzt zwei Tabs: einen, um deine Wantlist durchzugehen, und einen mit den besten Verkäufern.
 
 ## Installieren
 
@@ -49,22 +36,70 @@ Du willst mehr? Wähle in den **Einstellungen** **Alles**, dann bekommst du drei
 
 > Jeder benutzt seinen eigenen Token. Teile ihn nie und lege ihn nicht in dieses Repo.
 
-## Benutzen
+## Diese Seite
 
-- Öffne eine Suche oder einen Kleiderschrank und tippe einen Namen ein, oder sieh dir die Tipps an.
-- Scrolle in einem Kleiderschrank zuerst ganz nach unten. Das Fenster zeigt, wie viel geladen ist.
-- Füge unter **Einstellungen** Künstler und Stile hinzu, um sie zu bevorzugen.
-- Für deine Favoriten: Geh zu **Verkäufer**, **Meine Favoriten**, öffne deine Favoriten und scrolle ganz nach unten.
-- Ein Titel braucht auf Discogs etwa eine Sekunde, ein großer Kleiderschrank also ein paar Minuten.
-- Was Sleeves sich merkt, bleibt auf deinem eigenen Computer.
-- Das Fenster gibt es auf Deutsch, Englisch, Niederländisch und Französisch.
+Öffne eine Suche oder einen Kleiderschrank. Tippe einen Namen ein oder sieh dir die Tipps an. Jeder Tipp hat eine Farbe:
+
+| Farbe | Tipp | Bedeutung |
+| :---: | --- | --- |
+| 🔴 | **Gesucht** | auf deiner Wantlist oder unter Immer suchen |
+| 🔵 | **Künstler** | ein Künstler, den du hast oder suchst, aber eine andere Platte |
+| 🟢 | **Label** | ein Label, das du oft hast, wenn auch der Stil passt |
+| 🟠 | **Dein Geschmack** | passt zu deinen Stilen, auch bei unbekannten Künstlern |
+| ⚪ | **Hast du schon** | in deiner Sammlung |
+
+Klicke auf eine Farbe, um nur diese Platten zu sehen. Ein Kleiderschrank lädt beim Scrollen, also scrolle zuerst ganz nach unten. Das Fenster zeigt, wie weit du bist.
+
+**CD oder Vinyl** steht im Titel. Fehlt die Angabe, bedeutet "Wahrscheinlich Vinyl", dass Discogs die Platte nur auf Vinyl kennt. Bei "CD oder Vinyl?" lässt es sich nicht feststellen, dann hilft das Foto.
+
+**Gleicher Name, anderer Künstler?** Steht der Name an einer anderen Stelle im Titel, muss Discogs erst bestätigen, von wem die Platte ist. Discogs hält auch gleichnamige Künstler auseinander, zum Beispiel Nirvana und Nirvana (2).
+
+## Wantlist
+
+Der große Knopf sucht auf Vinted nach dem nächsten Künstler deiner Wantlist. Klicke noch einmal für den nächsten, oder auf **Überspringen**. Ein erledigter Name kommt nach einer Woche zurück, denn es gibt ständig neue Platten. Du kannst auch nach Stil suchen.
+
+## Verkäufer
+
+### Woher kommen diese Verkäufer?
+
+Von den Seiten, die du selbst geöffnet hast. Sleeves durchsucht nicht ganz Vinted. Ein Beispiel:
+
+1. Du suchst nach Omni Trio und Vinted zeigt 60 Platten.
+2. Sleeves liest, wer sie verkauft, und vergleicht die Titel mit deinem Discogs.
+3. Fünf Platten passen zu dir, von vier verschiedenen Leuten. Diese vier kommen in die Liste.
+
+Je mehr du suchst, desto mehr Verkäufer bekommst du. Wer nie auf deinem Bildschirm war, steht nicht in der Liste, auch wenn er deine ganze Wantlist hat.
+
+### Mein Discogs und Meine Favoriten
+
+| Liste | Wer steht darin | Wer steht oben |
+| --- | --- | --- |
+| **Mein Discogs** | Verkäufer mit Platten, die zu deinem Discogs passen, favorisiert oder nicht | eine gesuchte Platte zählt am meisten, dann Künstler, Label und Geschmack, mit Zusatzpunkten für Favoriten |
+| **Meine Favoriten** | Verkäufer von Artikeln, denen du auf Vinted ein Herz gegeben hast | wer die meisten deiner Favoriten hat |
+
+Um **Meine Favoriten** zu füllen, klicke auf **Meine Favoriten öffnen** und scrolle ganz nach unten. Verkauftes zählt nicht.
+
+### Ein Bundle erstellen
+
+1. Wähle einen Verkäufer oben unter **Meine Favoriten**.
+2. Klicke auf **Bundle erstellen**. Die Bundle-Seite von Vinted öffnet sich, mit deinen Favoriten zuerst.
+3. Füge dort die Platten hinzu, die du willst. Sleeves fügt nie selbst etwas hinzu und kauft nichts.
+
+Einen Bundle-Rabatt siehst du, sobald du den Kleiderschrank oder eine Platte des Verkäufers geöffnet hast.
+
+## Einstellungen
+
+- **Immer suchen**: Künstler oder Platten, die oben stehen, auch wenn sie nicht auf deiner Wantlist sind.
+- **Stile, die du magst**: Platten in diesen Stilen werden dir eher empfohlen.
+- **Sprache**: Deutsch, Englisch, Niederländisch oder Französisch.
 
 ## Gut zu wissen
 
-- Ein Name allein reicht nicht für einen **Künstler**-Tipp. Discogs prüft auch, von wem die Platte ist, und hält gleichnamige Künstler auseinander.
-- **CD oder Vinyl** steht im Titel. Fehlt die Angabe, bedeutet "Wahrscheinlich", dass Discogs die Platte nur in diesem Format kennt.
-- Es liest nur Titel. Platten, die nur auf einem Foto zu sehen sind, findet es nicht.
-- Es liest nur Seiten, die du selbst öffnest, und ruft bei Vinted nichts zusätzlich ab.
+- Nur Titel werden gelesen. Eine Platte, die nur auf einem Foto zu sehen ist, wird nicht gefunden.
+- Ein Titel braucht auf Discogs etwa eine Sekunde, ein großer Kleiderschrank also ein paar Minuten. Bis dahin können sich die Zahlen noch ändern.
+- Token, Favoriten und Verkäufer bleiben in deinem eigenen Browser. Der Token geht nur an Discogs.
+- Platten, die zwei Wochen nicht zu sehen waren, fallen aus **Mein Discogs** heraus. Pro Verkäufer sind es höchstens 80. Mit **Liste leeren** löschst du alles.
+- Sleeves liest nur Seiten, die du selbst öffnest, und ruft bei Vinted nichts zusätzlich ab.
 - Vinted verbietet in seinen Bedingungen externe Tools ohne Genehmigung. Die Nutzung geschieht also auf eigenes Risiko.
 - Dies ist ein persönliches Projekt ohne Verbindung zu Vinted oder Discogs. Data provided by Discogs.
 

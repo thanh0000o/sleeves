@@ -19,25 +19,12 @@ Find the records you want on Vinted and the sellers who have most of them, based
 
 ## What it does
 
-Looking for records on Vinted means typing every name yourself, and you can't search inside a seller's closet. Sleeves adds a small window that does both. Connect your Discogs, open a search or a closet, and it points out the records that suit you. You can search the page by name too.
+On Vinted you have to type every artist yourself, and you can't search inside a seller's closet. Sleeves adds a small window to Vinted that helps with both. It compares the records on your screen with your Discogs and shows which ones suit you, and why.
 
-| Colour | Tip | Meaning |
-| :---: | --- | --- |
-| 🔴 | **Wanted** | in your wantlist or under Always look for |
-| 🔵 | **Artist** | an artist you own or want, but another record |
-| 🟢 | **Label** | a label you often buy, if the style fits too |
-| 🟠 | **Your taste** | fits your styles, even if you don't know the artist |
-| ⚪ | **Already yours** | in your collection |
+You choose how much you see in **Settings**:
 
-Each tip shows why it is there, with links to the listing and to Discogs.
-
-Want more? Choose **Everything** in **Settings** and you get three tabs.
-
-| Tab | What it does |
-| --- | --- |
-| **This page** | Search the page and see which records suit you. |
-| **Wantlist** | Goes through your wantlist. Each click opens a Vinted search for the next artist. |
-| **Sellers** | Shows who has most for you, based on your Discogs or on your likes. **Make bundle** opens Vinted's bundle page, where your likes come first. |
+- **Just search** is one screen with a search field and tips for the page you are on. New users start here.
+- **Everything** adds two tabs: one to work through your wantlist, and one with the best sellers.
 
 ## Install
 
@@ -49,22 +36,70 @@ Want more? Choose **Everything** in **Settings** and you get three tabs.
 
 > Everyone uses their own token. Never share it or put it in this repo.
 
-## Use
+## This page
 
-- Open a search or a seller's closet and type a name, or look at the tips.
-- In a closet, scroll all the way down first. The window shows how much is loaded.
-- Add artists and styles in **Settings** to push them to the top.
-- For your likes: go to **Sellers**, **My likes**, open your likes and scroll all the way down.
-- Checking titles on Discogs takes about a second each, so a big closet needs a few minutes.
-- What Sleeves remembers stays on your own computer.
-- The window speaks English, Dutch, German and French.
+Open a search or a seller's closet. Type a name to find it, or look at the tips. Each tip has a colour:
+
+| Colour | Tip | Meaning |
+| :---: | --- | --- |
+| 🔴 | **Wanted** | in your wantlist or under Always look for |
+| 🔵 | **Artist** | an artist you own or want, but another record |
+| 🟢 | **Label** | a label you often buy, if the style fits too |
+| 🟠 | **Your taste** | fits your styles, even if you don't know the artist |
+| ⚪ | **Already yours** | in your collection |
+
+Click a colour to see only those records. A closet loads while you scroll, so scroll all the way down first. The window shows how far you are.
+
+**CD or vinyl** comes from the title. If the seller doesn't say, "Probably vinyl" means Discogs only knows the record on vinyl. "CD or vinyl?" means it can't be told, so check the photo.
+
+**Same name, other artist?** If the name is somewhere else in the title, Discogs first has to confirm who made the record. Discogs also tells artists with the same name apart, like Nirvana and Nirvana (2).
+
+## Wantlist
+
+The big button searches Vinted for the next artist in your wantlist. Click again for the one after that, or **Skip**. A name you have done comes back after a week, because new records keep appearing. You can also search by style.
+
+## Sellers
+
+### Where do these sellers come from?
+
+From the pages you opened yourself. Sleeves does not search all of Vinted. An example:
+
+1. You search for Omni Trio and Vinted shows 60 records.
+2. Sleeves reads who sells each of them and compares the titles with your Discogs.
+3. Five records suit you, from four different people. Those four are added to the list.
+
+The more you search, the more sellers you get. Somebody who was never on your screen is not in the list, even if they have your whole wantlist.
+
+### My Discogs and My likes
+
+| List | Who is in it | Who comes first |
+| --- | --- | --- |
+| **My Discogs** | sellers with records that suit your Discogs, liked or not | a wanted record counts most, then artist, label and taste, with extra points for a like |
+| **My likes** | sellers of things you liked on Vinted | whoever has most of your likes |
+
+To fill **My likes**, click **Open my likes** and scroll all the way down. Sold items don't count.
+
+### Making a bundle
+
+1. Pick a seller at the top of **My likes**.
+2. Click **Make bundle**. Vinted's own bundle page opens, with your likes first.
+3. Add the records you want there. Sleeves never adds or buys anything for you.
+
+A bundle discount is shown once you have opened the seller's closet or one of their records.
+
+## Settings
+
+- **Always look for**: artists or records that come first, even if they are not in your wantlist.
+- **Styles you like**: records in these styles are tipped first.
+- **Language**: English, Dutch, German or French.
 
 ## Good to know
 
-- A name alone isn't enough for an **Artist** tip. Discogs also checks who made the record, and tells artists with the same name apart.
-- **CD or vinyl** comes from the title. If the seller doesn't say, "Probably" means Discogs only knows it in that format.
-- It only reads titles. Records that are only visible in a photo are not found.
-- It only reads pages you open yourself and requests nothing extra from Vinted.
+- Only titles are read. A record that is only visible in a photo is not found.
+- Checking titles on Discogs takes about a second each, so a big closet needs a few minutes. Numbers can still change until that is done.
+- Your token, likes and sellers stay in your own browser. The token is only sent to Discogs.
+- Records not seen for two weeks drop out of **My Discogs**, with at most 80 per seller. **Clear list** empties it.
+- Sleeves only reads pages you open yourself and requests nothing extra from Vinted.
 - Vinted's terms forbid external tools they have not approved, so use it at your own risk.
 - This is a personal project, not connected to Vinted or Discogs. Data provided by Discogs.
 

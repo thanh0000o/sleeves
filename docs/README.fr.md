@@ -19,25 +19,12 @@ Trouve sur Vinted les disques que tu cherches et les vendeurs qui en ont le plus
 
 ## À quoi ça sert
 
-Chercher des disques sur Vinted, c'est taper chaque nom soi-même, et on ne peut pas chercher dans le dressing d'un vendeur. Sleeves ajoute une petite fenêtre qui fait les deux. Connecte ton Discogs, ouvre une recherche ou un dressing, et elle te montre les disques qui te correspondent. Tu peux aussi chercher un nom sur la page.
+Sur Vinted, il faut taper chaque artiste soi-même, et on ne peut pas chercher dans le dressing d'un vendeur. Sleeves ajoute à Vinted une petite fenêtre qui aide pour les deux. Elle compare les disques à l'écran avec ton Discogs et montre lesquels te correspondent, et pourquoi.
 
-| Couleur | Suggestion | Signification |
-| :---: | --- | --- |
-| 🔴 | **Recherché** | dans ta wantlist ou dans Toujours chercher |
-| 🔵 | **Artiste** | un artiste que tu as ou cherches, mais un autre disque |
-| 🟢 | **Label** | un label que tu as souvent, si le style te correspond aussi |
-| 🟠 | **Tes goûts** | correspond à tes styles, même si tu ne connais pas l'artiste |
-| ⚪ | **Déjà à toi** | dans ta collection |
+Dans **Réglages**, tu choisis ce que tu vois :
 
-Chaque suggestion indique sa raison, avec des liens vers l'annonce et vers Discogs.
-
-Tu veux plus ? Choisis **Tout** dans **Réglages** et tu obtiens trois onglets.
-
-| Onglet | Ce qu'il fait |
-| --- | --- |
-| **Cette page** | Cherche sur la page et vois quels disques te correspondent. |
-| **Wantlist** | Parcourt ta wantlist. Chaque clic ouvre sur Vinted une recherche pour l'artiste suivant. |
-| **Vendeurs** | Montre qui a le plus pour toi, d'après ton Discogs ou tes favoris. **Créer un lot** ouvre la page des lots de Vinted, avec tes favoris en premier. |
+- **Recherche seule** tient sur un écran, avec un champ de recherche et des suggestions pour la page ouverte. Les nouveaux utilisateurs commencent ici.
+- **Tout** ajoute deux onglets : un pour parcourir ta wantlist et un avec les meilleurs vendeurs.
 
 ## Installer
 
@@ -49,22 +36,70 @@ Tu veux plus ? Choisis **Tout** dans **Réglages** et tu obtiens trois onglets.
 
 > Chacun utilise son propre jeton. Ne le partage jamais et ne le mets pas dans ce dépôt.
 
-## Utiliser
+## Cette page
 
-- Ouvre une recherche ou le dressing d'un vendeur et tape un nom, ou regarde les suggestions.
-- Dans un dressing, fais d'abord défiler la page jusqu'en bas. La fenêtre indique ce qui est chargé.
-- Ajoute des artistes et des styles dans **Réglages** pour les mettre en avant.
-- Pour tes favoris : va dans **Vendeurs**, **Mes favoris**, ouvre tes favoris et fais défiler jusqu'en bas.
-- Vérifier un titre sur Discogs prend environ une seconde, donc quelques minutes pour un grand dressing.
-- Ce que Sleeves retient reste sur ton ordinateur.
-- La fenêtre existe en français, anglais, néerlandais et allemand.
+Ouvre une recherche ou le dressing d'un vendeur. Tape un nom ou regarde les suggestions. Chaque suggestion a une couleur :
+
+| Couleur | Suggestion | Signification |
+| :---: | --- | --- |
+| 🔴 | **Recherché** | dans ta wantlist ou dans Toujours chercher |
+| 🔵 | **Artiste** | un artiste que tu as ou cherches, mais un autre disque |
+| 🟢 | **Label** | un label que tu as souvent, si le style te correspond aussi |
+| 🟠 | **Tes goûts** | correspond à tes styles, même si tu ne connais pas l'artiste |
+| ⚪ | **Déjà à toi** | dans ta collection |
+
+Clique sur une couleur pour ne voir que ces disques. Un dressing se charge pendant que tu fais défiler, donc descends d'abord jusqu'en bas. La fenêtre indique où tu en es.
+
+**CD ou vinyle** vient du titre. Si le vendeur ne le dit pas, "Probablement vinyle" veut dire que Discogs ne connaît le disque qu'en vinyle. Avec "CD ou vinyle ?", impossible de savoir, regarde alors la photo.
+
+**Même nom, autre artiste ?** Si le nom se trouve ailleurs dans le titre, Discogs doit d'abord confirmer qui a fait le disque. Discogs distingue aussi les artistes du même nom, comme Nirvana et Nirvana (2).
+
+## Wantlist
+
+Le grand bouton cherche sur Vinted l'artiste suivant de ta wantlist. Clique encore pour le suivant, ou sur **Passer**. Un nom déjà fait revient après une semaine, car de nouveaux disques arrivent sans cesse. Tu peux aussi chercher par style.
+
+## Vendeurs
+
+### D'où viennent ces vendeurs ?
+
+Des pages que tu as ouvertes toi-même. Sleeves ne parcourt pas tout Vinted. Un exemple :
+
+1. Tu cherches Omni Trio et Vinted montre 60 disques.
+2. Sleeves lit qui les vend et compare les titres avec ton Discogs.
+3. Cinq disques te correspondent, chez quatre personnes différentes. Ces quatre-là entrent dans la liste.
+
+Plus tu cherches, plus tu obtiens de vendeurs. Quelqu'un qui n'est jamais passé à l'écran n'est pas dans la liste, même s'il a toute ta wantlist.
+
+### Mon Discogs et Mes favoris
+
+| Liste | Qui s'y trouve | Qui est en haut |
+| --- | --- | --- |
+| **Mon Discogs** | les vendeurs de disques qui correspondent à ton Discogs, en favoris ou non | un disque recherché compte le plus, puis artiste, label et goûts, avec des points en plus pour un favori |
+| **Mes favoris** | les vendeurs d'articles que tu as mis en favoris sur Vinted | celui qui a le plus de tes favoris |
+
+Pour remplir **Mes favoris**, clique sur **Ouvrir mes favoris** et fais défiler jusqu'en bas. Ce qui est vendu ne compte pas.
+
+### Créer un lot
+
+1. Choisis un vendeur en haut de **Mes favoris**.
+2. Clique sur **Créer un lot**. La page des lots de Vinted s'ouvre, avec tes favoris en premier.
+3. Ajoute là les disques que tu veux. Sleeves n'ajoute et n'achète jamais rien à ta place.
+
+La réduction sur les lots s'affiche dès que tu as ouvert le dressing du vendeur ou un de ses disques.
+
+## Réglages
+
+- **Toujours chercher** : artistes ou disques affichés en premier, même hors de ta wantlist.
+- **Styles que tu aimes** : les disques de ces styles sont suggérés en premier.
+- **Langue** : français, anglais, néerlandais ou allemand.
 
 ## Bon à savoir
 
-- Un nom ne suffit pas pour une suggestion **Artiste**. Discogs vérifie aussi qui a fait le disque et distingue les artistes du même nom.
-- **CD ou vinyle** vient du titre. Si le vendeur ne le dit pas, "Probablement" veut dire que Discogs ne connaît le disque que dans ce format.
 - Seuls les titres sont lus. Un disque visible uniquement sur une photo n'est pas trouvé.
-- Seules les pages que tu ouvres toi-même sont lues, rien de plus n'est demandé à Vinted.
+- Vérifier un titre sur Discogs prend environ une seconde, donc quelques minutes pour un grand dressing. D'ici là, les nombres peuvent encore changer.
+- Ton jeton, tes favoris et les vendeurs restent dans ton navigateur. Le jeton n'est envoyé qu'à Discogs.
+- Les disques non revus depuis deux semaines sortent de **Mon Discogs**. Il y en a 80 au maximum par vendeur. **Vider la liste** efface tout.
+- Sleeves lit seulement les pages que tu ouvres toi-même et ne demande rien de plus à Vinted.
 - Les conditions de Vinted interdisent les outils externes non approuvés. Tu l'utilises donc à tes risques.
 - Projet personnel, sans lien avec Vinted ni Discogs. Data provided by Discogs.
 
