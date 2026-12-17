@@ -1,41 +1,67 @@
+<div align="center">
+
+<img src="docs/logo.png" width="240" alt="A smiling record on a clothes hanger">
+
+![status](https://img.shields.io/badge/status-in_development-f47a4d)
+![version](https://img.shields.io/badge/version-0.8-1d6b64)
+![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-23262b)
+
+  <a href="README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-1d6b64?style=for-the-badge" alt="Read in English"></a>
+  <a href="docs/README.nl.md"><img src="https://img.shields.io/badge/LEES_IN_HET_NEDERLANDS-f47a4d?style=for-the-badge" alt="Lees in het Nederlands"></a>
+  <a href="docs/README.de.md"><img src="https://img.shields.io/badge/AUF_DEUTSCH_LESEN-23262b?style=for-the-badge" alt="Auf Deutsch lesen"></a>
+  <a href="docs/README.fr.md"><img src="https://img.shields.io/badge/LIRE_EN_FRAN%C3%87AIS-b07d10?style=for-the-badge" alt="Lire en français"></a>
+
 # Platenzoeker
 
-Zoekt in de kast van één Vinted-verkoper en toont welke cd's en platen bij je Discogs passen.
+Find the records you want in any Vinted closet, based on your Discogs.
 
-Op de pagina van een verkoper verschijnt rechtsonder een venster met een zoekbalk. Typ een naam, en met de pijltjes spring je van treffer naar treffer. Met je Discogs erbij krijgt elke plaat een kleur:
+</div>
 
-| Kleur | Naam | Wat het betekent |
-| --- | --- | --- |
-| Rood | Gezocht | staat op je wantlist of op je eigen zoeklijst |
-| Blauw | Artiest | een artiest die je al hebt of zoekt, maar een andere plaat |
-| Groen | Label | een label waar je minstens twee platen van hebt of zoekt, als de stijl ook past |
-| Paars | Jouw smaak | een plaat in jouw stijlen, ook van iemand die je niet kent |
-| Grijs | Heb je al | zit in je collectie |
+---
 
-Bij elke plaat staan twee links: naar de advertentie op Vinted en naar de pagina van die plaat op Discogs. Daar kun je meestal luisteren en zien wat ze waard is. Kent het script de juiste uitgave niet, dan opent de link de zoekresultaten op Discogs.
+## What it does
 
-## Installeren op de computer
+Some sellers have hundreds of records and no way to search them. Platenzoeker adds a small window to their Vinted page. Type a name to find it, or let your Discogs point out what you would like.
 
-1. Installeer [Tampermonkey](https://www.tampermonkey.net/) in je browser.
-2. In Chrome: klik rechts op het icoon, kies "Extensie beheren" en laat gebruikersscripts toe.
-3. Maak in Tampermonkey een nieuw script, wis wat er staat en plak de inhoud van `platenzoeker.user.js` erin. Bewaar met Ctrl+S.
-4. Maak op Discogs een token bij [Developers](https://www.discogs.com/settings/developers).
-5. Open een verkoper op Vinted, klik op "Instellen", plak je token en klik op "Verbinden".
+| Colour | Tip | Meaning |
+| :---: | --- | --- |
+| 🔴 | **Wanted** | on your wantlist or in your keywords |
+| 🔵 | **Artist** | an artist you own or want, but another record |
+| 🟢 | **Label** | a label you often buy, if the style fits too |
+| 🟣 | **Your taste** | fits your styles, even if you don't know the artist |
+| ⚪ | **Already yours** | in your collection |
 
-Iedereen gebruikt zijn eigen token. Zet een token nooit in deze repo en stuur het niet door: wie het heeft, kan bij je Discogs-gegevens.
+Each tip shows why it is there, with links to the listing and to Discogs.
 
-## Hoe de tips werken
+## Install
 
-Het script telt welke stijlen en labels je het meest hebt. Je sterren op Discogs tellen mee: vijf sterren weegt dubbel, een of twee sterren telt niet. Bij "Instellen" kun je stijlen invullen die altijd zwaar tellen. Verwante stijlen tellen mee: wie veel jungle heeft, ziet ook breakcore. Titels die het niet herkent, zoekt het een voor een op bij Discogs: eerst de volledige titel, dan korter, en anders kijkt het wat de artiest meestal maakt. Dat gaat aan ongeveer 55 per minuut, omdat Discogs er hoogstens 60 toelaat.
+1. Install [Tampermonkey](https://www.tampermonkey.net/) in your browser.
+2. In Chrome, right-click its icon, choose **Manage extension** and turn on **Allow User Scripts**.
+3. Create a new script, delete everything in it, paste [`platenzoeker.user.js`](platenzoeker.user.js) and press Ctrl+S.
+4. Create a token under [Developers](https://www.discogs.com/settings/developers) on Discogs.
+5. Open a seller on Vinted, click **Settings**, paste your token and click **Connect**.
 
-## Goed om te weten
+> Everyone uses their own token. Never share it or put it in this repo.
 
-- Scroll eerst helemaal naar beneden op de pagina van de verkoper. Het script leest alleen wat Vinted al geladen heeft, en toont hoever je bent.
-- Het venster bestaat in het Nederlands, Engels, Duits en Frans. Kies je taal bij "Instellen".
-- Het kijkt naar titels. Een "lot van 50 cd's" met de namen op de foto vindt het niet.
-- Vinted verbiedt in zijn voorwaarden externe software die het niet zelf toelaat. Dit script haalt zelf niets op bij Vinted, maar gebruik is op eigen risico.
-- Gegevens van Discogs worden na zes uur vernieuwd, zoals hun voorwaarden vragen. Data provided by Discogs.
+## Use
 
-## Testen
+- Scroll all the way down first. The window shows how much is loaded and turns green when it has everything.
+- Add keywords and styles in **Settings** to push them to the top.
+- Checking titles on Discogs takes about a second each, so a big closet needs a few minutes.
+- The window speaks English, Dutch, German and French.
 
-`node test/titels.js`, `node test/smaak.js` en `node test/winkel.js` controleren de regels. `python3 test/browser.py` draait het script in een echte browser op een nagebouwde verkoperspagina (Playwright nodig).
+## Good to know
+
+- It only reads titles. Records that are only visible in a photo are not found.
+- It only reads what Vinted has already loaded in your browser and requests nothing extra.
+- Vinted's terms forbid external tools they have not approved, so use it at your own risk.
+- This is a personal project, not connected to Vinted or Discogs. Data provided by Discogs.
+
+## Tests
+
+```
+node test/titels.js
+node test/smaak.js
+node test/winkel.js
+python3 test/browser.py
+```

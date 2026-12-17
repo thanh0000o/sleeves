@@ -1,2 +1,2 @@
-*.png
+test/*.png
 __pycache__/
