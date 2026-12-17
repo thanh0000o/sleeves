@@ -3,7 +3,6 @@
 // @namespace    thanh.sleeves
 // @version      0.10
 // @description  Search a Vinted seller's closet for records and see what fits your Discogs. Only reads what is already loaded on your screen.
-// @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACGklEQVR42u1abbKDIAwMjjcKZyJnkjORM/F+tLQUPwAJaDuPGcdRbNxlA1mZKhBq3jsfXyulFXxL8955g+j3rnu2uUdQpbTy3nnQ5C2zuj2Br0qXMyn1D/6XwU9SgWLgI0koKeCLWz7ukyYAALjtKpQCD4BDexHS5HsSmaWArwA+gfcmosSBC/1OjIAUgF5E1OgXSsdVoyWXfo/as8WjlsGUSLOvMoiXWIGz7532qikA+MHHqSq+J5dfnBuqAGl9yhkcFjJr7RDwzHy9mZMytF9NABGrSdxNgZiEH/ZNzDtzBY1pIQHM7HMTe5YA7hbc7Ndkq4gYY6oXjrkFfAwczZL006tfky0iYa39IIGIWRXmVvABuE0+aDDC6xbsRmJqBW81rcA/nnscMQkuTI9AousqFMDnCd9oVyLN+9p2VoWj+jD1HP1WFUpWJNFCRsxADb5mmBdiS3CXJrq9viAOJzCVWt3U8qKpmTPlcdPK3Ewg+BJEBDQGNJ3PcU38KmZx3JyteJJUogqUqpA+k8bjxklfpUAwZrEKaLaJpPfD6K/ibShQY+qqFWDmzVQKgLcIaWKAt0XOKhCDP0qf7Ed9bhTydpqL7DQzAzCv1MiBL1pG+Rl482wMMPPuxA79uTjd6sAh+Pj8tr2nzzu7FKqJQCuoBvBKZBUaAT7O+1rwWQIXKFC9M3e4ChENNG0nRv+QwEXm8rf+slDS/gBiRE4bxuVDnwAAAABJRU5ErkJggg==
 // @match        https://www.vinted.be/*
 // @match        https://www.vinted.nl/*
 // @match        https://www.vinted.fr/*

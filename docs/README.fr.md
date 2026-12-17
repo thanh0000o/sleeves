@@ -1,17 +1,13 @@
 <div align="center">
 
-<img src="logo.png" width="272" alt="Icône en pixels d'une pochette de disque sur un cintre">
+![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.10-8230fb?labelColor=004b11)
+![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
-<br>
-
-![status](https://img.shields.io/badge/status-in_development-993333)
-![version](https://img.shields.io/badge/version-0.10-cc9933)
-![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-663333)
-
-  <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-993333?style=for-the-badge" alt="Read in English"></a>
-  <a href="README.nl.md"><img src="https://img.shields.io/badge/LEES_IN_HET_NEDERLANDS-336666?style=for-the-badge" alt="Lees in het Nederlands"></a>
-  <a href="README.de.md"><img src="https://img.shields.io/badge/AUF_DEUTSCH_LESEN-336666?style=for-the-badge" alt="Auf Deutsch lesen"></a>
-  <a href="README.fr.md"><img src="https://img.shields.io/badge/LIRE_EN_FRAN%C3%87AIS-336666?style=for-the-badge" alt="Lire en français"></a>
+  <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
+  <a href="README.nl.md"><img src="https://img.shields.io/badge/LEES_IN_HET_NEDERLANDS-195f36?style=for-the-badge" alt="Lees in het Nederlands"></a>
+  <a href="README.de.md"><img src="https://img.shields.io/badge/AUF_DEUTSCH_LESEN-195f36?style=for-the-badge" alt="Auf Deutsch lesen"></a>
+  <a href="README.fr.md"><img src="https://img.shields.io/badge/LIRE_EN_FRAN%C3%87AIS-8230fb?style=for-the-badge" alt="Lire en français"></a>
 
 # Sleeves
 
@@ -67,9 +63,3 @@ node test/taste.js
 node test/shop.js
 python3 test/browser.py
 ```
-
-<div align="center">
-
-<img src="button.gif" width="264" height="93" alt="Dig vinyl">
-
-</div>
