@@ -145,6 +145,10 @@ Een bundelkorting zie je zodra je de kast van de verkoper of een van zijn platen
 - De screenshots tonen voorbeelddata. De verkopers zijn verzonnen.
 - Dit is een persoonlijk project, los van Vinted en Discogs. Data provided by Discogs.
 
+## Klopt er iets niet?
+
+Maak een [issue](https://github.com/thanh0000o/sleeves/issues) met de titel van de plaat, de pagina waar je was en een screenshot. Zet er nooit je token bij. Wat er per versie veranderde, staat in de [changelog](../CHANGELOG.md) (in het Engels).
+
 ## Testen
 
 ```

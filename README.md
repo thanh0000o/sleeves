@@ -145,6 +145,10 @@ A bundle discount is shown once you have opened the seller's closet or one of th
 - The screenshots use example data. The sellers are made up.
 - This is a personal project, not connected to Vinted or Discogs. Data provided by Discogs.
 
+## Something wrong?
+
+Open an [issue](https://github.com/thanh0000o/sleeves/issues) with the title of the record, the page you were on and a screenshot. Never include your token. What changed in each version is in the [changelog](CHANGELOG.md).
+
 ## Tests
 
 ```

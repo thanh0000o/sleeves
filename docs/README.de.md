@@ -145,6 +145,10 @@ Einen Bundle-Rabatt siehst du, sobald du den Kleiderschrank oder eine Platte des
 - Die Screenshots zeigen Beispieldaten. Die Verkäufer sind erfunden.
 - Dies ist ein persönliches Projekt ohne Verbindung zu Vinted oder Discogs. Data provided by Discogs.
 
+## Stimmt etwas nicht?
+
+Erstelle ein [Issue](https://github.com/thanh0000o/sleeves/issues) mit dem Titel der Platte, der Seite, auf der du warst, und einem Screenshot. Füge nie deinen Token hinzu. Was sich pro Version geändert hat, steht im [Changelog](../CHANGELOG.md) (auf Englisch).
+
 ## Tests
 
 ```

@@ -145,6 +145,10 @@ La réduction sur les lots s'affiche dès que tu as ouvert le dressing du vendeu
 - Les captures montrent des données d'exemple. Les vendeurs sont inventés.
 - Projet personnel, sans lien avec Vinted ni Discogs. Data provided by Discogs.
 
+## Quelque chose ne va pas ?
+
+Ouvre une [issue](https://github.com/thanh0000o/sleeves/issues) avec le titre du disque, la page où tu étais et une capture d'écran. N'y mets jamais ton jeton. Les changements de chaque version sont dans le [changelog](../CHANGELOG.md) (en anglais).
+
 ## Tests
 
 ```
