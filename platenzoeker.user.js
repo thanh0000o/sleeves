@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Platenzoeker voor Vinted
 // @namespace    thanh.platenzoeker
-// @version      0.5
+// @version      0.6
 // @description  Zoek in de kast van een Vinted-verkoper en zie wat bij je Discogs past. Leest alleen wat al op je scherm geladen is.
 // @match        https://www.vinted.be/*
 // @match        https://www.vinted.nl/*
@@ -237,9 +237,9 @@
 
     if (artistHit) {
       const a = artistHit;
-      if (a.have.length) offer('artist', `je hebt ${a.have.length} ${a.have.length === 1 ? 'plaat' : 'platen'} van ${a.name}`);
-      else if (a.want.length) offer('artist', `${a.name} staat op je wantlist met een andere titel`);
-      else offer('label', `${a.name} zit ook op ${a.viaLabel}`);
+      if (a.have.length) offer('artist', `Van ${a.name} heb je: ${a.have.slice(0, 3).map((x) => x.title).join('; ')}${a.have.length > 3 ? ` en nog ${a.have.length - 3}` : ''}`);
+      else if (a.want.length) offer('artist', `Van ${a.name} zoek je: ${a.want.slice(0, 3).map((x) => x.title).join('; ')}${a.want.length > 3 ? ` en nog ${a.want.length - 3}` : ''}`);
+      else offer('label', `${a.name} bracht ook iets uit op ${a.viaLabel}`);
     }
     if (!best) {
       for (const l of ix.labels) if (findSeq(tk, l.tk) !== -1) { offer('label', `label ${l.name}`); break; }
@@ -258,7 +258,7 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Platenzoeker/0.5 (persoonlijk gebruik)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Platenzoeker/0.6 (persoonlijk gebruik)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -316,21 +316,23 @@
   function makeTaste(wants, coll) {
     const styles = new Map();
     const labels = new Map();
-    const add = (r, w) => {
+    const add = (r, w, kind) => {
       if (!w) return;
+      const name = `${r.a.map(cleanArtist).join(' & ')} - ${r.t}`;
       for (const x of new Set(r.s)) styles.set(x, (styles.get(x) || 0) + w);
       const seen = new Set();
       for (const l of r.l) {
         const k = labelKey(l.name);
         if (!k || seen.has(k) || k.startsWith('not on label')) continue;
         seen.add(k);
-        const c = labels.get(k) || { id: l.id, name: l.name.replace(/\s*\(\d+\)$/, ''), n: 0 };
+        const c = labels.get(k) || { id: l.id, name: l.name.replace(/\s*\(\d+\)$/, ''), n: 0, have: [], want: [] };
         c.n++;
+        c[kind].push(name);
         labels.set(k, c);
       }
     };
-    wants.forEach((r) => add(r, 1));
-    coll.forEach((r) => add(r, [1, 0, 0, 1, 1.5, 2][r.stars] ?? 1));
+    wants.forEach((r) => add(r, 1, 'want'));
+    coll.forEach((r) => add(r, [1, 0, 0, 1, 1.5, 2][r.stars] ?? 1, 'have'));
     const least = wants.length + coll.length >= 10 ? 2 : 1;
     const top = [...styles].filter(([, w]) => w >= least).sort((a, b) => b[1] - a[1]);
     const max = top.length ? top[0][1] : 1;
@@ -347,6 +349,12 @@
     const base = v.length === 1 ? v[0] * 0.9 : v[0] * 0.65 + v[1] * 0.35;
     const share = v.filter((x) => x >= 0.3).length / v.length;
     return base * (0.7 + 0.3 * share);
+  }
+
+  // "Van Moving Shadow heb je: Foul Play - Open Your Mind. Je zoekt: Omni Trio - ..."
+  function labelInfo(l) {
+    const part = (names, n, lead) => (n ? `${lead}: ${names.join('; ')}${n > names.length ? ` en nog ${n - names.length}` : ''}.` : '');
+    return `Van ${l.name} ${[part(l.have || [], l.haveN, 'heb je'), part(l.want || [], l.wantN, l.haveN ? 'Je zoekt' : 'zoek je')].filter(Boolean).join(' ')}`;
   }
 
   async function fetchDiscogs(token, say) {
@@ -384,7 +392,9 @@
     return {
       user, at: Date.now(), wants: wants.map(strip), coll: coll.map(strip), labels,
       styles: taste.styles,
-      liked: taste.labels.filter((l) => !l.big).slice(0, 200).map((l) => ({ name: l.name, n: l.n })),
+      liked: taste.labels.filter((l) => !l.big).slice(0, 200).map((l) => ({
+        name: l.name, n: l.n, haveN: l.have.length, wantN: l.want.length, have: l.have.slice(0, 3), want: l.want.slice(0, 3),
+      })),
     };
   }
 
@@ -444,16 +454,18 @@
     if (!f.half) {
       if (inList(taste.want)) return { tier: 'want', why: `wantlist: ${f.t}` };
       if (inList(taste.have)) return { tier: 'have', why: `je hebt al: ${f.t}` };
-      for (const l of f.l) {
-        const k = taste.labels.get(labelKey(l));
-        if (k) return { tier: 'label', why: `verschenen op ${k.name}, daar heb of zoek je er ${k.n} van` };
-      }
     }
     const score = tasteScore(f.s, taste.styles) * (f.half ? 0.85 : 1);
+    // Een bekend label telt alleen als de stijl ook klopt, anders tipt het alles van Columbia
+    if (!f.half && (score >= 0.4 || !f.s.length)) {
+      for (const l of f.l) {
+        const k = taste.labels.get(labelKey(l));
+        if (k) return { tier: 'label', score, why: labelInfo(k) };
+      }
+    }
     if (score < 0.5) return null;
     const styles = f.s.filter((x) => taste.styles.has(x)).sort((a, b) => taste.styles.get(b) - taste.styles.get(a)).slice(0, 3).join(', ');
-    const extra = f.half ? [`andere plaat van ${f.artist} gevonden`] : [f.y, f.l[0]].filter(Boolean);
-    return { tier: 'taste', score, why: `${score >= 0.8 ? 'past heel goed' : 'past goed'}: ${styles}${extra.length ? ` (${extra.join(', ')})` : ''}` };
+    return { tier: 'taste', score, why: `${score >= 0.8 ? 'Past heel goed' : 'Past goed'} bij jouw stijlen: ${styles}${f.half ? ` (op basis van een andere plaat van ${f.artist})` : ''}` };
   }
 
   /* ------------------------------------------------------------------ *
@@ -544,6 +556,7 @@
     .row .go:hover { background: rgba(0,0,0,.04); }
     .row .t { display: block; font-weight: 600; overflow-wrap: anywhere; }
     .row .w { display: block; font-size: 12.5px; color: #55534d; overflow-wrap: anywhere; }
+    .row .y { color: #1b1b1a; margin-top: 3px; }
     .row .side { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 2px; padding: 6px 12px; font-size: 13px; white-space: nowrap; }
     .row .side b { font-weight: 600; }
     .row a { color: #1d4fae; text-decoration: none; padding: 2px 0; }
@@ -559,6 +572,8 @@
     .main { background: #1b1b1a !important; color: #fff !important; min-height: 44px; padding: 0 16px !important; border-radius: 4px; font-weight: 600; width: 100%; }
     .main:disabled { opacity: .6; cursor: default; }
     .msg { margin-top: 10px; font-size: 13px; min-height: 20px; }
+    .mine b { display: block; margin: 14px 0 2px; }
+    .mine { font-size: 13px; }
     .msg.bad { color: #b01526; }
     [hidden] { display: none !important; }
     @media (max-width: 560px) {
@@ -616,6 +631,7 @@
   ui.own = el('textarea', { id: 'o', placeholder: 'Omni Trio\nFoul Play - Suspected', spellcheck: false });
   ui.save = el('button', { class: 'main', type: 'button', textContent: 'Bewaren en Discogs ophalen', onclick: () => save() });
   ui.msg = el('div', { class: 'msg', role: 'status' });
+  ui.mine = el('div', { class: 'mine' });
   const ext = (href, text) => el('a', { href, target: '_blank', rel: 'noopener noreferrer', textContent: text });
 
   ui.search = el('div', { style: 'display:contents' },
@@ -626,7 +642,7 @@
       ', klik op "Generate new token" en plak het hier. Het blijft in deze browser en gaat alleen naar Discogs.'),
     el('label', { htmlFor: 'o', textContent: 'Eigen zoeklijst' }), ui.own,
     el('p', {}, 'Eén artiest of plaat per regel. Werkt ook zonder Discogs.'),
-    ui.save, ui.msg);
+    ui.save, ui.msg, ui.mine);
   ui.gear = el('button', { type: 'button', onclick: () => { S.settings = !S.settings; layout(); } });
   ui.panel = el('section', { class: 'panel', 'aria-label': 'Platenzoeker' },
     el('div', { class: 'head' }, el('strong', { textContent: 'Platenzoeker' }), ui.gear,
@@ -698,7 +714,8 @@
       return el('div', { class: `row${it.id === S.now ? ' now' : ''}`, style: `--c:${tier ? tier.color : '#c9c6bd'}` },
         el('button', { class: 'go', type: 'button', onclick: () => jump(it) },
           el('span', { class: 't', textContent: it.title }),
-          it.hit ? el('span', { class: 'w', textContent: it.hit.why }) : null),
+          it.look && !it.look.half ? el('span', { class: 'w', textContent: [it.look.l[0], it.look.y, it.look.s.slice(0, 4).join(', ')].filter(Boolean).join(' | ') }) : null,
+          it.hit ? el('span', { class: 'w y', textContent: it.hit.why }) : null),
         el('div', { class: 'side' },
           it.price ? el('b', { textContent: it.price }) : null,
           el('a', { href: it.href, target: '_blank', rel: 'noopener', 'aria-label': `Open ${it.title} op Vinted`, textContent: 'Vinted' }),
@@ -724,6 +741,10 @@
       ui.foot.replaceChildren(`${st ? `Jouw stijlen: ${st}. ` : ''}${S.data.wants.length} op je wantlist, ${S.data.coll.length} in je collectie (${when}). `,
         ext('https://www.discogs.com', 'Data provided by Discogs.'));
     }
+    ui.mine.replaceChildren(...(S.data ? [
+      el('b', { textContent: 'Jouw stijlen' }), S.data.styles.slice(0, 12).map((x) => x[0]).join(', ') || 'nog geen',
+      el('b', { textContent: 'Jouw labels' }), S.data.liked.slice(0, 25).map((l) => `${l.name} (${l.n})`).join(', ') || 'nog geen',
+    ] : []));
     ui.foot.hidden = !S.data && !ui.foot.textContent;
     status();
     paint();
@@ -753,6 +774,11 @@
     const k = judgeLookup(it.look, S.taste);
     // Discogs herkent soms de exacte plaat waar wij alleen de artiest of het label zagen
     if (j && k && (j.tier === 'artist' || j.tier === 'label') && (k.tier === 'want' || k.tier === 'have')) return k;
+    if (j && j.tier === 'label' && it.look && !it.look.half) {
+      // Nu kennen we de stijl: past die niet bij je, dan is het label alleen geen goede tip
+      if (it.look.s.length && S.taste && tasteScore(it.look.s, S.taste.styles) < 0.4) return null;
+      if (k) return k;
+    }
     return j || k;
   }
 
@@ -850,7 +876,7 @@
     try {
       const d = await fetchDiscogs(S.cfg.token, say);
       S.data = d;
-      await GM.setValue('data2', d);
+      await GM.setValue('data3', d);
       S.busy = false;
       S.pause = false;
       rejudge();
@@ -868,7 +894,7 @@
 
   async function save() {
     const token = ui.token.value.trim();
-    if (token !== S.cfg.token) { S.data = null; ui.foot.textContent = ''; await GM.setValue('data2', null); }
+    if (token !== S.cfg.token) { S.data = null; ui.foot.textContent = ''; await GM.setValue('data3', null); }
     S.cfg = { token, own: ui.own.value };
     await GM.setValue('cfg', S.cfg);
     rejudge();
@@ -927,7 +953,7 @@
   async function start() {
     const cfg = (await GM.getValue('cfg', {})) || {};
     S.cfg = { token: cfg.token || '', own: cfg.own || '' };
-    S.data = (await GM.getValue('data2', null)) || null;
+    S.data = (await GM.getValue('data3', null)) || null;
     S.look = (await GM.getValue('look', null)) || S.look;
     const small = window.matchMedia('(max-width: 560px)').matches;
     S.open = (await GM.getValue('open', !small)) !== false;

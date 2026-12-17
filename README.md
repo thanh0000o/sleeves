@@ -8,7 +8,7 @@ Op de pagina van een verkoper verschijnt rechtsonder een venster met een zoekbal
 | --- | --- | --- |
 | Rood | Gezocht | staat op je wantlist of op je eigen zoeklijst |
 | Blauw | Artiest | een artiest die je al hebt of zoekt, maar een andere plaat |
-| Groen | Label | een label waar je minstens twee platen van hebt of zoekt |
+| Groen | Label | een label waar je minstens twee platen van hebt of zoekt, als de stijl ook past |
 | Paars | Jouw smaak | een plaat in jouw stijlen, ook van iemand die je niet kent |
 | Grijs | Heb je al | zit in je collectie |
 
