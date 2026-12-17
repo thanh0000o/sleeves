@@ -26,7 +26,7 @@ Iedereen gebruikt zijn eigen token. Zet een token nooit in deze repo en stuur he
 
 ## Hoe de tips werken
 
-Het script telt welke stijlen en labels je het meest hebt. Je sterren op Discogs tellen mee: vijf sterren weegt dubbel, een of twee sterren telt niet. Titels die het niet herkent, zoekt het een voor een op bij Discogs. Dat gaat aan ongeveer 55 per minuut, omdat Discogs er hoogstens 60 toelaat.
+Het script telt welke stijlen en labels je het meest hebt. Je sterren op Discogs tellen mee: vijf sterren weegt dubbel, een of twee sterren telt niet. Bij "Instellen" kun je stijlen invullen die altijd zwaar tellen. Verwante stijlen tellen mee: wie veel jungle heeft, ziet ook breakcore. Titels die het niet herkent, zoekt het een voor een op bij Discogs: eerst de volledige titel, dan korter, en anders kijkt het wat de artiest meestal maakt. Dat gaat aan ongeveer 55 per minuut, omdat Discogs er hoogstens 60 toelaat.
 
 ## Goed om te weten
 
@@ -37,4 +37,4 @@ Het script telt welke stijlen en labels je het meest hebt. Je sterren op Discogs
 
 ## Testen
 
-`node test/titels.js` en `node test/smaak.js` controleren de regels. `python3 test/browser.py` draait het script in een echte browser op een nagebouwde verkoperspagina (Playwright nodig).
+`node test/titels.js`, `node test/smaak.js` en `node test/winkel.js` controleren de regels. `python3 test/browser.py` draait het script in een echte browser op een nagebouwde verkoperspagina (Playwright nodig).

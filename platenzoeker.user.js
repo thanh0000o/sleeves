@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Platenzoeker voor Vinted
 // @namespace    thanh.platenzoeker
-// @version      0.6
+// @version      0.7
 // @description  Zoek in de kast van een Vinted-verkoper en zie wat bij je Discogs past. Leest alleen wat al op je scherm geladen is.
 // @match        https://www.vinted.be/*
 // @match        https://www.vinted.nl/*
@@ -86,6 +86,37 @@
     const t = tokens(cleanArtist(name));
     if (t.length > 1 && t[0] === 'the' && t[1] !== 'the') return t.slice(1);
     return t;
+  }
+
+  // "**Near Mint**", "(VG+/VG)" en "NM" zeggen iets over de staat, niet over de plaat
+  function cleanTitle(title) {
+    return String(title || '')
+      .replace(/\*+[^*]*\**\s*$/, ' ')
+      .replace(/[([]\s*(?:near mint|mint|nm|m-|ex|vg|g)\b[^)\]]*[)\]]/gi, ' ')
+      .replace(/\b(?:near mint|nm-?|vg\s?\+*)(?=\W|$)/gi, ' ')
+      .trim();
+  }
+
+  // "Blame & Justice - Essence / Nemesis (Digital Remix)" in stukken: artiesten, kant A en B, remixers
+  function parseTitle(title) {
+    const t = cleanTitle(title);
+    const m = t.match(/^(.+?)\s+[-–—]\s+(.+)$/) || t.match(/^([^:]{2,40}):\s+(.+)$/);
+    if (!m) return { dash: false, artist: '', rest: t, names: null, various: false };
+    const strip = (x) => {
+      const tk = artistTokens(x);
+      while (tk.length > 1 && MUSIC.has(tk[0])) tk.shift();
+      while (tk.length > 1 && MUSIC.has(tk[tk.length - 1])) tk.pop();
+      return tk.join(' ');
+    };
+    const artist = m[1].replace(/\((?:aka|a\.k\.a\.?)[^)]*\)/gi, ' ').trim();
+    const names = new Set();
+    const add = (x) => { const k = strip(x); if (k) names.add(k); };
+    add(m[1]); add(artist); add(artist.replace(/\([^)]*\)/g, ' '));
+    m[1].split(/\s+\/\s+/).forEach(add);
+    m[1].split(/\s*(?:\/|&|,|\+|\(|\)|\b(?:feat|ft|featuring|vs|and|x|aka|with|presents|pres)\b\.?)\s*/i).forEach(add);
+    add(m[2].replace(/\([^)]*\)/g, ' ')); // sommigen schrijven "Titel - Artiest"
+    for (const x of m[2].matchAll(/\(([^)]*?)\s+(?:remix|mix|version|dub|vip|rmx|edit)\b/gi)) add(x[1]);
+    return { dash: true, artist, rest: m[2], names, various: isVarious(artist) };
   }
 
   const isVarious = (n) => /^(various|various artists|unknown artist|no artist|v\/?a)$/i.test(cleanArtist(n));
@@ -190,10 +221,12 @@
     return want.length <= 2 ? wordHit === words.length : hit / want.length >= 0.6;
   }
 
-  const RANK = { want: 0, artist: 1, label: 2, taste: 3, have: 4 };
+  const RANK = { want: 0, artist: 1, label: 2, taste: 2, have: 4 };
 
   function judge(title, ix) {
-    const tk = tokens(title);
+    const parts = parseTitle(title);
+    const tk = tokens(cleanTitle(title));
+    const restTk = new Set(tokens(parts.rest));
     if (!tk.length) return null;
     const tkSet = new Set(tk);
     const music = tk.some((t) => MUSIC.has(t));
@@ -209,6 +242,8 @@
     for (let i = 0; i < tk.length; i++) {
       for (const a of ix.byFirst.get(tk[i]) || []) {
         if (!seqAt(tk, a.tk, i)) continue;
+        // "Burial Squad" is geen plaat van Burial
+        if (parts.names && !parts.names.has(a.tk.join(' '))) continue;
         const rest = tk.slice(0, i).concat(tk.slice(i + a.tk.length));
         const w = a.want.find((r) => titleMatches(r, rest, a.tk));
         if (w) { offer('want', `wantlist: ${a.name}, ${w.title}`, w.id); continue; }
@@ -227,7 +262,9 @@
       }
       for (const c of ix.compsByTok.get(tk[i]) || []) {
         if (!titleMatches(c, tk, [])) continue;
-        if (c.sig.filter((t) => tkSet.has(t)).length < Math.min(c.sig.length, 2)) continue;
+        // Verzamelaars: bijna alle woorden moeten kloppen, en niet de naam van een andere artiest zijn
+        const where = parts.dash && !parts.various ? restTk : tkSet;
+        if (c.sig.filter((t) => where.has(t)).length / c.sig.length < (c.sig.length <= 3 || where === restTk ? 1 : 0.75)) continue;
         if (c.kind === 'want') offer('want', `wantlist: ${c.title}`, c.id);
         else owned = owned || { tier: 'have', why: `je hebt al: ${c.title}`, id: c.id };
       }
@@ -258,7 +295,7 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Platenzoeker/0.6 (persoonlijk gebruik)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Platenzoeker/0.7 (persoonlijk gebruik)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -293,7 +330,7 @@
       m: b.master_id || 0,
       a: (b.artists || []).map((x) => x.name),
       t: b.title || '',
-      s: b.styles || [],
+      s: styleList(b.styles, b.genres),
       l: (b.labels || []).map((x) => ({ id: x.id, name: x.name })),
       stars: r.rating || 0,
     };
@@ -308,6 +345,37 @@
       say(`${out.length} van ${(d.pagination && d.pagination.items) || out.length}`);
     }
     return out;
+  }
+
+  // "Hardcore" is op Discogs zowel rave als punk: alleen de elektronische telt
+  const styleList = (styles, genres) => (styles || []).filter((x) => x !== 'Hardcore' || !(genres || []).length || genres.includes('Electronic'));
+
+  // Stijlen die dicht bij elkaar liggen: wie veel jungle heeft, wil ook breakcore zien
+  const FAMILIES = [
+    ['Drum n Bass', 'Jungle', 'Breakbeat', 'Breakcore', 'Breaks', 'Hardcore', 'Halftime'],
+    ['UK Garage', 'Speed Garage', 'Bassline', 'Dubstep', 'Grime', 'UK Funky', 'Bass Music'],
+    ['Downtempo', 'Trip Hop', 'Future Jazz', 'Broken Beat', 'Illbient', 'Leftfield', 'IDM', 'Ambient'],
+    ['Techno', 'Electro', 'Acid', 'Bleep', 'Tech House'],
+    ['House', 'Deep House', 'Garage House', 'Acid House'],
+    ['Dub', 'Reggae', 'Dancehall', 'Ragga', 'Roots Reggae', 'Dub Techno'],
+  ].map((f) => f.map(norm));
+  const ROUGH = new Set(['Gabber', 'Hardstyle', 'Happy Hardcore', 'Speedcore', 'Hard Trance', 'Jumpstyle'].map(norm));
+  const ALIAS = { dnb: 'drum n bass', 'd n b': 'drum n bass', 'd b': 'drum n bass', 'drum bass': 'drum n bass', garage: 'uk garage', ukg: 'uk garage', '2 step': 'uk garage', triphop: 'trip hop', 'breakbeat hardcore': 'breakbeat', rave: 'hardcore' };
+
+  // Je stijlen uit Discogs, je eigen gekozen stijlen en hun familie
+  function likedStyles(styles, own) {
+    const liked = new Map(styles.map(([n, v]) => [norm(n), v]));
+    for (const x of String(own || '').split(/[,\n;]/)) {
+      let k = tokens(x).join(' ');
+      k = ALIAS[k] || ALIAS[norm(x)] || k;
+      if (k) liked.set(k, 1);
+    }
+    const base = new Map(liked);
+    for (const f of FAMILIES) {
+      const best = Math.max(...f.map((x) => base.get(x) || 0));
+      for (const x of f) liked.set(x, Math.max(liked.get(x) || 0, best * 0.75));
+    }
+    return liked;
   }
 
   const labelKey = (n) => norm(String(n).replace(/\s*\(\d+\)$/, ''));
@@ -335,9 +403,10 @@
     coll.forEach((r) => add(r, [1, 0, 0, 1, 1.5, 2][r.stars] ?? 1, 'have'));
     const least = wants.length + coll.length >= 10 ? 2 : 1;
     const top = [...styles].filter(([, w]) => w >= least).sort((a, b) => b[1] - a[1]);
-    const max = top.length ? top[0][1] : 1;
+    // Een op de acht platen in een stijl is al een echte voorliefde
+    const all = wants.length + coll.length || 1;
     return {
-      styles: top.map(([name, w]) => [name, Math.sqrt(w / max)]),
+      styles: top.map(([name, w]) => [name, Math.min(1, Math.sqrt(w / all / 0.12))]),
       labels: [...labels.values()].filter((l) => l.n >= 2).sort((a, b) => b.n - a.n),
     };
   }
@@ -345,10 +414,11 @@
   // Hoe goed passen deze stijlen bij jou? 0 is niet, 1 is perfect
   function tasteScore(styles, liked) {
     if (!styles.length) return 0;
-    const v = styles.map((x) => liked.get(x) || 0).sort((a, b) => b - a);
-    const base = v.length === 1 ? v[0] * 0.9 : v[0] * 0.65 + v[1] * 0.35;
+    const v = styles.map((x) => liked.get(norm(x)) || 0).sort((a, b) => b - a);
+    const base = v.length === 1 ? v[0] * 0.9 : v[0] * 0.8 + v[1] * 0.2;
     const share = v.filter((x) => x >= 0.3).length / v.length;
-    return base * (0.7 + 0.3 * share);
+    const rough = styles.some((x) => ROUGH.has(norm(x)) && (liked.get(norm(x)) || 0) < 0.3);
+    return base * (0.7 + 0.3 * share) * (rough ? 0.6 : 1);
   }
 
   // "Van Moving Shadow heb je: Foul Play - Open Your Mind. Je zoekt: Omni Trio - ..."
@@ -405,19 +475,65 @@
   ['remix', 'remixes', 'soundtrack', 'ost', 'single'].forEach((x) => DROP.delete(x));
   const BUNDLE = setOf('lot lots pakket bundel bundle collectie collection verzameling');
 
+  function words(text) {
+    const bare = text
+      .replace(/[([][^)\]]*[)\]]/g, (m) => (tokens(m).some((t) => MUSIC.has(t) || t === 'aka') ? ' ' : m)) // "(3x Vinyl Album Lp)" weg
+      .replace(/\b(7|10|12)\s*(["”″]|''|inch)/gi, ' '); // 12" is een formaat, geen titel
+    return tokens(bare).filter((t) => !DROP.has(t) && !/^(x|\d+x|x\d+|vol|volume|pt|part|artists)$/.test(t));
+  }
+
   function queryFor(title) {
-    const bare = title.replace(/[([][^)\]]*[)\]]/g, (m) => (tokens(m).some((t) => MUSIC.has(t)) ? ' ' : m)); // "(3x Vinyl Album Lp)" weg
-    const tk = tokens(bare.replace(/\b(7|10|12)\s*(["”″]|''|inch)/gi, ' ')); // 12" is een formaat, geen titel
-    if (tk.some((t) => BUNDLE.has(t))) return '';
-    const q = tk.filter((t) => !DROP.has(t) && !/^(x|\d+x|x\d+)$/.test(t));
+    if (tokens(title).some((t) => BUNDLE.has(t))) return '';
+    const q = words(cleanTitle(title));
     if (q.length > 2 && isYear(q[q.length - 1])) q.pop();
     return q.length > 1 || (q[0] || '').length > 4 ? q.slice(0, 12).join(' ') : '';
   }
 
+  // Tweede poging: alleen de artiest en kant A, zonder haakjes
+  function shortQuery(title) {
+    const p = parseTitle(title);
+    if (!p.dash) return '';
+    const bare = (x) => x.replace(/[([][^)\]]*[)\]]/g, ' ');
+    return [...words(bare(p.artist)), ...words(bare(p.rest).split(/\s+\/\s+/)[0])].join(' ');
+  }
+
+  // Derde poging: wat maakt deze artiest meestal?
+  function artistStyles(name, results) {
+    const key = artistTokens(name).join(' ');
+    const mine = results.filter((x) => {
+      const cut = String(x.title || '').indexOf(' - ');
+      return cut > 0 && parseTitle(`${x.title.slice(0, cut)} - x`).names.has(key);
+    });
+    if (!mine.length) return null;
+    const n = new Map();
+    mine.forEach((x) => styleList(x.style, x.genre).forEach((g) => n.set(g, (n.get(g) || 0) + 1)));
+    const st = [...n].filter(([, c]) => c / mine.length >= 0.3).sort((a, b) => b[1] - a[1]).slice(0, 3).map((x) => x[0]);
+    return st.length ? { half: true, artist: cleanArtist(name), s: st, l: [], y: '', u: '', t: '' } : null;
+  }
+
+  async function lookup(title, q, ask, memo) {
+    let half = null;
+    for (const x of new Set([q, shortQuery(title)])) {
+      if (!x) continue;
+      const f = pickResult(title, await ask(`q=${encodeURIComponent(x)}`));
+      if (f && !f.half) return f;
+      half = half || f;
+    }
+    const p = parseTitle(title);
+    if (!p.dash || p.various) return half;
+    const name = p.artist.replace(/\([^)]*\)/g, ' ').split(/\s+\/\s+|\s+&\s+|,\s+/)[0].trim();
+    const key = norm(name);
+    if (key.length < 2) return half;
+    if (!(key in memo)) memo[key] = artistStyles(name, await ask(`artist=${encodeURIComponent(name)}`));
+    return memo[key] || half;
+  }
+
   // Is wat Discogs teruggeeft echt deze plaat?
   function pickResult(title, results) {
-    const tk = tokens(title);
+    const p = parseTitle(title);
+    const tk = tokens(cleanTitle(title));
     const has = new Set(tk);
+    const restHas = new Set(tokens(p.rest));
     let half = null;
     for (const x of results) {
       const cut = String(x.title || '').indexOf(' - ');
@@ -425,13 +541,13 @@
       const artist = x.title.slice(0, cut);
       const rel = { tk: tokens(x.title.slice(cut + 3)) };
       const sig = rel.tk.filter((t) => !NOISE.has(t));
-      const out = { id: x.id, m: x.master_id || 0, s: x.style || [], l: [...new Set(x.label || [])].slice(0, 4), y: x.year || '', u: x.uri || '', t: x.title };
+      const out = { id: x.id, m: x.master_id || 0, s: styleList(x.style, x.genre), l: [...new Set(x.label || [])].slice(0, 4), y: x.year || '', u: x.uri || '', t: x.title };
       if (isVarious(artist)) {
-        if (sig.length >= 2 && titleMatches(rel, tk, [])) return out;
+        if (p.dash && !p.various ? sig.length >= 2 && sig.every((t) => restHas.has(t)) : sig.length >= 1 && titleMatches(rel, tk.filter((t) => t !== 'various' && t !== 'artists'), [])) return out;
         continue;
       }
       const a = artistTokens(artist);
-      if (a.length && a.every((t) => has.has(t))) {
+      if (a.length && a.every((t) => has.has(t)) && (!p.names || p.names.has(a.join(' ')) || a.length > 1)) {
         if (titleMatches(rel, tk.filter((t) => !a.includes(t)), a)) return out;
         if (!half && a.length >= 2 && findSeq(tk, a) !== -1) half = { ...out, half: true, artist: cleanArtist(artist) };
       } else if (sig.length >= 3 && sig.every((t) => has.has(t))) return out;
@@ -439,12 +555,12 @@
     return half;
   }
 
-  function buildTaste(data) {
+  function buildTaste(data, own) {
     if (!data) return null;
     const ids = (arr) => ({ id: new Set(arr.map((x) => x.id)), m: new Set(arr.map((x) => x.m).filter(Boolean)) });
     return {
       want: ids(data.wants), have: ids(data.coll),
-      styles: new Map(data.styles), labels: new Map(data.liked.map((l) => [labelKey(l.name), l])),
+      styles: likedStyles(data.styles, own), labels: new Map(data.liked.map((l) => [labelKey(l.name), l])),
     };
   }
 
@@ -464,8 +580,8 @@
       }
     }
     if (score < 0.5) return null;
-    const styles = f.s.filter((x) => taste.styles.has(x)).sort((a, b) => taste.styles.get(b) - taste.styles.get(a)).slice(0, 3).join(', ');
-    return { tier: 'taste', score, why: `${score >= 0.8 ? 'Past heel goed' : 'Past goed'} bij jouw stijlen: ${styles}${f.half ? ` (op basis van een andere plaat van ${f.artist})` : ''}` };
+    const styles = f.s.filter((x) => (taste.styles.get(norm(x)) || 0) >= 0.3).sort((a, b) => taste.styles.get(norm(b)) - taste.styles.get(norm(a))).slice(0, 3).join(', ');
+    return { tier: 'taste', score, why: `${score >= 0.8 ? 'Past heel goed' : 'Past goed'} bij jouw stijlen: ${styles}${f.half ? ` (afgaand op andere platen van ${f.artist})` : ''}` };
   }
 
   /* ------------------------------------------------------------------ *
@@ -597,7 +713,7 @@
 
   const S = {
     items: new Map(), member: '', query: '', filter: null, now: null, open: true, settings: false,
-    cfg: { token: '', own: '' }, data: null, ix: buildIndex(null, ''), taste: null, busy: false, limit: 60,
+    cfg: { token: '', own: '', like: '' }, data: null, ix: buildIndex(null, ''), taste: null, busy: false, limit: 60,
     look: { at: Date.now(), m: {} }, pause: false, running: false, down: false, late: false,
   };
 
@@ -629,6 +745,7 @@
   ui.scan = el('div', { class: 'scan' });
   ui.token = el('input', { type: 'password', id: 't', autocomplete: 'off' });
   ui.own = el('textarea', { id: 'o', placeholder: 'Omni Trio\nFoul Play - Suspected', spellcheck: false });
+  ui.like = el('input', { type: 'text', id: 'l', placeholder: 'Breakbeat, Breakcore, Hardcore', spellcheck: false, autocomplete: 'off' });
   ui.save = el('button', { class: 'main', type: 'button', textContent: 'Bewaren en Discogs ophalen', onclick: () => save() });
   ui.msg = el('div', { class: 'msg', role: 'status' });
   ui.mine = el('div', { class: 'mine' });
@@ -640,6 +757,8 @@
     el('label', { htmlFor: 't', textContent: 'Je token van Discogs' }), ui.token,
     el('p', {}, 'Open ', ext('https://www.discogs.com/settings/developers', 'Developers bij je instellingen op Discogs'),
       ', klik op "Generate new token" en plak het hier. Het blijft in deze browser en gaat alleen naar Discogs.'),
+    el('label', { htmlFor: 'l', textContent: 'Stijlen die je altijd nice vindt' }), ui.like,
+    el('p', {}, 'Met komma\'s ertussen. Deze tellen het zwaarst, ook als je er nog weinig van hebt.'),
     el('label', { htmlFor: 'o', textContent: 'Eigen zoeklijst' }), ui.own,
     el('p', {}, 'Eén artiest of plaat per regel. Werkt ook zonder Discogs.'),
     ui.save, ui.msg, ui.mine);
@@ -792,11 +911,14 @@
 
   function rejudge() {
     S.ix = buildIndex(S.data, S.cfg.own);
-    S.taste = buildTaste(S.data);
+    S.taste = buildTaste(S.data, S.cfg.like);
     for (const it of S.items.values()) it.hit = verdict(it);
     render();
     digest();
   }
+
+  // Eerst nieuwe ontdekkingen zoeken, treffers die je al ziet komen daarna
+  const turn = (it) => (!it.hit || it.hit.tier === 'label' ? 0 : 1);
 
   // Welke titels kan Discogs nog voor je nakijken? Eerst die waar zeker cd of vinyl in staat
   function todo() {
@@ -810,14 +932,14 @@
     }
     const shop = music >= S.items.size * 0.3; // vooral muziek in deze kast?
     return open.filter((it) => it.music || it.hit || shop)
-      .sort((a, b) => !!b.hit - !!a.hit || b.music - a.music || a.order - b.order);
+      .sort((a, b) => turn(a) - turn(b) || (b.music > 0) - (a.music > 0) || a.order - b.order);
   }
 
   function status() {
     const left = new Set(todo().map((it) => it.q)).size;
     ui.scan.hidden = !left;
     if (!left) return;
-    const min = Math.ceil(left * 1.1 / 60);
+    const min = Math.ceil(left * 1.6 / 60);
     const text = S.pause ? `Gepauzeerd, nog ${left} titels na te kijken.`
       : `Discogs kijkt nog ${left} ${left === 1 ? 'titel' : 'titels'} na, ongeveer ${min} ${min === 1 ? 'minuut' : 'minuten'}.`;
     if (!ui.scan.firstChild) {
@@ -840,14 +962,14 @@
         if (!(it.q in S.look.m)) {
           let found = null;
           try {
-            const d = await get(`/database/search?type=release&per_page=15&q=${encodeURIComponent(it.q)}`, S.cfg.token);
-            found = pickResult(it.title, d.results || []);
+            const ask = async (x) => (await get(`/database/search?type=release&per_page=25&${x}`, S.cfg.token)).results || [];
+            found = await lookup(it.title, it.q, ask, S.look.a = S.look.a || {});
             fails = 0;
           } catch (e) {
             if (e.status === 401 || ++fails >= 4) { S.pause = true; say(e.message, true); break; }
           }
           S.look.m[it.q] = found;
-          if (++since % 15 === 0) GM.setValue('look', S.look);
+          if (++since % 15 === 0) GM.setValue('look2', S.look);
         }
         for (const x of S.items.values()) {
           if (x.q !== it.q || x.look !== undefined) continue;
@@ -858,7 +980,7 @@
       }
     } finally {
       S.running = false;
-      if (since) GM.setValue('look', S.look);
+      if (since) GM.setValue('look2', S.look);
       status();
     }
   }
@@ -876,7 +998,7 @@
     try {
       const d = await fetchDiscogs(S.cfg.token, say);
       S.data = d;
-      await GM.setValue('data3', d);
+      await GM.setValue('data4', d);
       S.busy = false;
       S.pause = false;
       rejudge();
@@ -894,8 +1016,8 @@
 
   async function save() {
     const token = ui.token.value.trim();
-    if (token !== S.cfg.token) { S.data = null; ui.foot.textContent = ''; await GM.setValue('data3', null); }
-    S.cfg = { token, own: ui.own.value };
+    if (token !== S.cfg.token) { S.data = null; ui.foot.textContent = ''; await GM.setValue('data4', null); }
+    S.cfg = { token, own: ui.own.value, like: ui.like.value };
     await GM.setValue('cfg', S.cfg);
     rejudge();
     if (token) await load(); else say('Je eigen zoeklijst is bewaard.');
@@ -940,7 +1062,8 @@
       }
       const it = { ...c, norm: norm(c.title), order: old ? old.order : S.items.size, music: 0, q: '' };
       const tk = tokens(c.title);
-      it.music = tk.some((t) => MUSIC.has(t)) ? 1 : 0;
+      // Veel verkopers schrijven gewoon "Artiest - Titel", zonder cd of vinyl erbij
+      it.music = tk.some((t) => MUSIC.has(t)) ? 2 : parseTitle(c.title).dash || cleanTitle(c.title) !== c.title.trim() ? 1 : 0;
       it.q = !it.music && tk.some((t) => CLOTHES.has(t)) ? '' : queryFor(c.title);
       it.look = it.q in S.look.m ? S.look.m[it.q] : undefined;
       it.hit = verdict(it);
@@ -952,16 +1075,16 @@
 
   async function start() {
     const cfg = (await GM.getValue('cfg', {})) || {};
-    S.cfg = { token: cfg.token || '', own: cfg.own || '' };
-    S.data = (await GM.getValue('data3', null)) || null;
-    S.look = (await GM.getValue('look', null)) || S.look;
+    S.cfg = { token: cfg.token || '', own: cfg.own || '', like: cfg.like || '' };
+    S.data = (await GM.getValue('data4', null)) || null;
+    S.look = (await GM.getValue('look2', null)) || S.look;
     const small = window.matchMedia('(max-width: 560px)').matches;
     S.open = (await GM.getValue('open', !small)) !== false;
     if (S.data && Date.now() - S.data.at > MAX_AGE) S.data = null;
     if (Date.now() - S.look.at > MAX_AGE) S.look = { at: Date.now(), m: {} };
-    ui.token.value = S.cfg.token; ui.own.value = S.cfg.own;
+    ui.token.value = S.cfg.token; ui.own.value = S.cfg.own; ui.like.value = S.cfg.like;
     S.ix = buildIndex(S.data, S.cfg.own);
-    S.taste = buildTaste(S.data);
+    S.taste = buildTaste(S.data, S.cfg.like);
     layout();
     scan();
     let t;

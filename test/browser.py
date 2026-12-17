@@ -3,11 +3,11 @@ HIER=os.path.dirname(os.path.abspath(__file__))
 from playwright.sync_api import sync_playwright
 script=open(os.path.join(HIER,'../platenzoeker.user.js')).read()
 random.seed(4)
-real=["Manix Hardcore Junglism 12\"","Nebula II Seance vinyl","Aphex Twin - Selected Ambient Works 85-92 2LP","Aphex Twin Syro vinyl","Cd Goldie Timeless","Foul Play Suspected cd","2 Bad Mice Bombscare 12\"","Moving Shadow 98.1 compilatie cd","Björk – Homogenic CD","Omni Trio The Deepest Cut vol 1","Massive Attack Mezzanine cd","Massive Attack Blue Lines cd"]
+real=["FFF - FR028 **Near Mint**","Manix Hardcore Junglism 12\"","Nebula II Seance vinyl","Aphex Twin - Selected Ambient Works 85-92 2LP","Aphex Twin Syro vinyl","Cd Goldie Timeless","Foul Play Suspected cd","2 Bad Mice Bombscare 12\"","Moving Shadow 98.1 compilatie cd","Björk – Homogenic CD","Omni Trio The Deepest Cut vol 1","Massive Attack Mezzanine cd","Massive Attack Blue Lines cd"]
 fill=["Phil Collins But Seriously cd","Zwarte jurk Zara","Marco Borsato De Bestemming","Lot van 50 cd's","Nirvana t-shirt maat L","Clouseau Adrenaline cd","Harry Potter boek","K3 Alle kleuren cd","Enya Watermark lp","Simply Red Stars cd"]
 items=[]
 for i in range(400):
-    t=real[(i//9)%12] if i%9==4 else random.choice(fill)
+    t=real[(i//9)%13] if i%9==4 else random.choice(fill)
     items.append((8000000+i,t,f"€{random.randint(2,25)},00"))
 page_html="""<!doctype html><html lang=nl><meta name=viewport content="width=device-width,initial-scale=1"><style>body{margin:0;font-family:sans-serif}header{height:60px;border-bottom:1px solid #ddd}.feed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px;padding:16px;max-width:1200px;margin:auto}.box{position:relative}.ph{aspect-ratio:3/4;background:#dfe3e2}.box a{position:absolute;inset:0}</style><body><header></header><div id=c><div class=feed-grid></div><div id=s style=height:1px></div></div>
 <script>const I=%s;let n=0;window.loads=0;const g=document.querySelector('.feed-grid');
@@ -18,14 +18,14 @@ W=[bi(1,["Aphex Twin"],"Selected Ambient Works 85-92",[(1,"R&S Records")],["Ambi
 C=[bi(4,["Goldie"],"Timeless",[(3,"FFRR")],["Jungle","Drum n Bass"],5),bi(5,["Massive Attack"],"Mezzanine",[(4,"Virgin")],["Trip Hop"]),bi(6,["Björk"],"Début",[(5,"One Little Indian")],["Downtempo"]),bi(7,["Acen"],"Trip II The Moon",[(6,"Production House")],["Hardcore","Breakbeat"],5)]
 api={"/users/testuser/wants":("wants",W),"/users/testuser/collection/folders/0/releases":("releases",C),"/labels/2/releases":("releases",[{"artist":"2 Bad Mice"},{"artist":"Omni Trio"},{"artist":"Various"}])}
 def sr(i,t,s,l): return {"id":i,"title":t,"style":s,"label":l,"year":"1992","master_id":i,"uri":"/release/%d"%i}
-DB=[sr(905,"Aphex Twin - Syro",["IDM"],["Warp Records"]),sr(906,"Björk - Homogenic",["Downtempo"],["One Little Indian"]),sr(907,"Massive Attack - Blue Lines",["Trip Hop"],["Wild Bunch Records"]),sr(908,"2 Bad Mice - Bombscare",["Hardcore"],["Moving Shadow"]),sr(900,"Manix - Hardcore Junglism",["Hardcore","Breakbeat"],["Reinforced Records"]),sr(901,"Nebula II - Seance",["Hardcore","Breakbeat"],["Reinforced Records"]),sr(902,"Phil Collins - ...But Seriously",["Pop Rock"],["WEA"]),sr(903,"Enya - Watermark",["New Age"],["WEA"]),sr(904,"Simply Red - Stars",["Soul","Pop Rock"],["EastWest"])]
+DB=[sr(909,"FFF - FR028",["Breakcore","Jungle"],["Future Retro London"]),sr(905,"Aphex Twin - Syro",["IDM"],["Warp Records"]),sr(906,"Björk - Homogenic",["Downtempo"],["One Little Indian"]),sr(907,"Massive Attack - Blue Lines",["Trip Hop"],["Wild Bunch Records"]),sr(908,"2 Bad Mice - Bombscare",["Hardcore"],["Moving Shadow"]),sr(900,"Manix - Hardcore Junglism",["Hardcore","Breakbeat"],["Reinforced Records"]),sr(901,"Nebula II - Seance",["Hardcore","Breakbeat"],["Reinforced Records"]),sr(902,"Phil Collins - ...But Seriously",["Pop Rock"],["WEA"]),sr(903,"Enya - Watermark",["New Age"],["WEA"]),sr(904,"Simply Red - Stars",["Soul","Pop Rock"],["EastWest"])]
 gm="""window.__calls=[];const API=%s,DB=%s;
 window.GM={getValue:async(k,d)=>{const v=localStorage.getItem('gm_'+k);return v==null?d:JSON.parse(v)},setValue:async(k,v)=>localStorage.setItem('gm_'+k,JSON.stringify(v)),
-xmlHttpRequest:o=>{const u=new URL(o.url);window.__calls.push({path:u.pathname,q:u.searchParams.get('q'),t:Date.now()});const R=(st,b)=>setTimeout(()=>o.onload({status:st,responseText:JSON.stringify(b)}),30);
+xmlHttpRequest:o=>{const u=new URL(o.url);window.__calls.push({path:u.pathname,q:u.searchParams.get('q')||('artiest: '+u.searchParams.get('artist')),t:Date.now()});const R=(st,b)=>setTimeout(()=>o.onload({status:st,responseText:JSON.stringify(b)}),30);
 if(o.headers.Authorization!=='Discogs token=goed'&&o.headers.Authorization!=='Discogs token=leeg'){R(401,{});return Promise.resolve()}
 if(u.pathname==='/oauth/identity') R(200,{username:o.headers.Authorization.endsWith('leeg')?'leegman':'testuser'});
 else if(u.pathname.startsWith('/users/leegman')) R(200,{pagination:{pages:1,items:0},wants:[],releases:[]});
-else if(u.pathname==='/database/search'){const w=u.searchParams.get('q').split(' ');R(200,{results:DB.filter(x=>w.filter(t=>x.title.toLowerCase().includes(t)).length>=2)})}
+else if(u.pathname==='/database/search'){const w=(u.searchParams.get('q')||u.searchParams.get('artist')||'').toLowerCase().split(' ');R(200,{results:DB.filter(x=>w.filter(t=>x.title.toLowerCase().includes(t)).length>=2)})}
 else {const u2=API[u.pathname]; u2?R(200,{pagination:{pages:1,items:u2[1].length},[u2[0]]:u2[1]}):R(404,{})} return Promise.resolve()}};"""%(json.dumps(api),json.dumps(DB))
 with sync_playwright() as p:
     b=p.chromium.launch()
