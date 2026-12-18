@@ -1,13 +1,13 @@
 <div align="center">
 
-![status](https://img.shields.io/badge/status-in_development-6b6a66?labelColor=3a3a38)
-![version](https://img.shields.io/badge/version-0.18-6b6a66?labelColor=3a3a38)
-![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-6b6a66?labelColor=3a3a38)
+![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.18-8230fb?labelColor=004b11)
+![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
-  <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-6b6a66?style=for-the-badge" alt="Read in English"></a>
-  <a href="README.nl.md"><img src="https://img.shields.io/badge/LEES_IN_HET_NEDERLANDS-6b6a66?style=for-the-badge" alt="Lees in het Nederlands"></a>
-  <a href="README.de.md"><img src="https://img.shields.io/badge/AUF_DEUTSCH_LESEN-6b6a66?style=for-the-badge" alt="Auf Deutsch lesen"></a>
-  <a href="README.fr.md"><img src="https://img.shields.io/badge/LIRE_EN_FRAN%C3%87AIS-1d5fd1?style=for-the-badge" alt="Lire en français"></a>
+  <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
+  <a href="README.nl.md"><img src="https://img.shields.io/badge/LEES_IN_HET_NEDERLANDS-195f36?style=for-the-badge" alt="Lees in het Nederlands"></a>
+  <a href="README.de.md"><img src="https://img.shields.io/badge/AUF_DEUTSCH_LESEN-195f36?style=for-the-badge" alt="Auf Deutsch lesen"></a>
+  <a href="README.fr.md"><img src="https://img.shields.io/badge/LIRE_EN_FRAN%C3%87AIS-8230fb?style=for-the-badge" alt="Lire en français"></a>
 
 # Sleeves
 
