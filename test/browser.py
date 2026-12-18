@@ -216,12 +216,23 @@ with sync_playwright() as p:
         lines = "[...document.querySelectorAll('[data-testid=grid-item]')].filter(x=>x.style.outline||x.style.opacity).length"
         spot = lambda: [round(v) for v in pg.locator('.power').bounding_box().values()]
         colored = pg.evaluate(lines); where = spot(); pg.locator('.power').click(); pg.wait_for_timeout(400)
-        check('off: only the bar is left, colours gone', colored > 0 and pg.evaluate(lines) == 0 and not pg.locator('.tabs').is_visible() and 'Sleeves uit' in txt('.head'), (colored, txt('.head'))); shot('12_off')
+        check('off: only the bar is left, colours gone', colored > 0 and pg.evaluate(lines) == 0 and not pg.locator('.tabs').is_visible() and not pg.locator('.gear').is_visible(), colored); shot('12_off')
         check('the button does not move', spot() == where, (where, spot()))
-        check('page below can be clicked', pg.evaluate("(()=>{const b=document.querySelector('#sleeves-panel').shadowRoot.querySelector('.panel').getBoundingClientRect();return document.elementFromPoint(b.left+80,b.bottom+150).id!=='sleeves-panel'})()"))
+        check('page below can be clicked', pg.evaluate("(()=>{const b=document.querySelector('#sleeves-panel').shadowRoot.querySelector('.panel').getBoundingClientRect();return document.elementFromPoint(b.left-80,b.top+20).id!=='sleeves-panel'})()"))
         pg.locator('.power').click(); pg.wait_for_timeout(600); check('same spot turns it on', pg.locator('.row').count() > 0 and pg.locator('.power').get_attribute('aria-label') == 'Zet Sleeves uit'); pg.locator('.power').click()
-        pg.goto("https://www.vinted.be/member/501"); pg.wait_for_timeout(1500); check('stays off on the next page, asks nothing', pg.evaluate(lines) == 0 and len(calls()) == 0 and 'Sleeves uit' in txt('.head'))
-        pg.locator('.fold').click(); pg.wait_for_timeout(200); check('can be folded while off', 'Sleeves uit' in txt('.pill')); shot('12_off_folded'); pg.locator('.pill').click(); pg.locator('.power').click(); pg.wait_for_timeout(900); check('on again', pg.evaluate(lines) > 0 and pg.locator('.row').count() > 0)
+        pg.goto("https://www.vinted.be/member/501"); pg.wait_for_timeout(1500); check('stays off on the next page, asks nothing', pg.evaluate(lines) == 0 and len(calls()) == 0 and pg.locator('.power').get_attribute('aria-label') == 'Zet Sleeves aan')
+        pg.locator('.power').click(); pg.wait_for_timeout(900); check('on again', pg.evaluate(lines) > 0 and pg.locator('.row').count() > 0)
+        if name == 'desktop':
+            box = lambda q: pg.locator(q).bounding_box()
+            def pull(q, dx, dy):
+                b0 = box(q); x, y = b0['x'] + 20, b0['y'] + b0['height'] / 2; pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + dx / 2, y + dy / 2); pg.mouse.move(x + dx, y + dy); pg.mouse.up(); pg.wait_for_timeout(200)
+            a0 = box('.panel'); pull('.head', -300, 100); a1 = box('.panel')
+            check('window moves', round(a1['x'] - a0['x']) == -300 and round(a1['y'] - a0['y']) == 100, (a0, a1)); check('still fits on the screen', a1['y'] + a1['height'] <= 860, a1); shot('12_moved')
+            w = spot(); pg.locator('.power').click(); pg.wait_for_timeout(300); check('off in the new place', spot() == w, (w, spot())); pull('.power', 200, -50)
+            check('moving the button does not press it', pg.locator('.power').get_attribute('aria-label') == 'Zet Sleeves aan' and spot() != w); pg.locator('.power').click(); pg.wait_for_timeout(400)
+            a2 = box('.panel'); pg.reload(); pg.wait_for_timeout(1500); check('place is remembered', box('.panel') == a2, (a2, box('.panel')))
+            pull('.head', 2000, 2000); a3 = box('.panel'); check('cannot leave the screen', a3['x'] + a3['width'] <= 1280 and a3['y'] + a3['height'] <= 860 and a3['height'] >= 250, a3)
+            pg.locator('.head strong').dblclick(); pg.wait_for_timeout(200); check('double-click puts it back', box('.panel') == a0, (a0, box('.panel')))
         pg.goto("https://www.vinted.be/member/123-platenman"); pg.wait_for_timeout(1500)
         n = len(pg.evaluate("localStorage.gm_sellers")); pg.reload(); pg.wait_for_timeout(2500)
         check('no new Discogs requests after a reload', len(calls()) == 0, calls()); check('sellers kept', abs(len(pg.evaluate("localStorage.gm_sellers")) - n) < 400)

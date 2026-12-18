@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.17-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.18-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
@@ -42,7 +42,7 @@ Ouvre une recherche ou le dressing d'un vendeur. Tape un nom ou regarde les sugg
 
 <p align="center"><img src="images/fr-page.png" width="480" alt="Cette page: Capture d'écran avec des données d'exemple"></p>
 
-1. Désactiver Sleeves, relire la page, ouvrir les réglages ou réduire la fenêtre. Désactivé veut dire que rien n'est lu ni coloré jusqu'à ce que tu recliques sur le même bouton.
+1. Relire la page, ouvrir les réglages, réduire la fenêtre ou désactiver Sleeves. Désactivé veut dire que rien n'est lu ni coloré, et seul le bouton marche/arrêt reste. Fais glisser la barre noire pour déplacer la fenêtre, double-clique dessus pour la remettre en place.
 2. Tape un nom pour chercher sur cette page.
 3. Ce qui est chargé. Dans un dressing, fais défiler jusqu'à ce que tout y soit.
 4. Ce que veulent dire les couleurs, et combien il y en a. Clique pour ne voir que celles-là.

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Sleeves for Vinted
 // @namespace    thanh.sleeves
-// @version      0.17
+// @version      0.18
 // @description  Find the records you want on Vinted and the sellers who have most of them, based on your Discogs. Only reads what is already loaded on your screen.
 // @homepageURL  https://github.com/thanh0000o/sleeves
 // @updateURL    https://raw.githubusercontent.com/thanh0000o/sleeves/main/sleeves.user.js
@@ -203,8 +203,8 @@
     putback: ["Zet terug", "Put back", "Zurücksetzen", "Remettre"],
     allback: ["Zet alles terug", "Put all back", "Alle zurücksetzen", "Tout remettre"],
     turnoff: ["Zet Sleeves uit", "Turn Sleeves off", "Sleeves ausschalten", "Désactiver Sleeves"],
-    isoff: ["Sleeves uit", "Sleeves off", "Sleeves aus", "Sleeves éteint"],
     turnon: ["Zet Sleeves aan", "Turn Sleeves on", "Sleeves einschalten", "Activer Sleeves"],
+    move: ["Sleep om te verplaatsen, dubbelklik om terug te zetten", "Drag to move, double-click to put back", "Ziehen zum Verschieben, Doppelklick zum Zurücksetzen", "Glisse pour déplacer, double-clique pour remettre"],
   };
 
   // {0} becomes the value, {0|match|matches} becomes "1 match" or "5 matches"
@@ -516,7 +516,7 @@
 
   function rawGet(url, token) {
     return new Promise((resolve, reject) => {
-      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.17 (personal use)' };
+      const headers = { Accept: 'application/json', 'User-Agent': 'Sleeves/0.18 (personal use)' };
       if (token) headers.Authorization = `Discogs token=${token}`;
       const p = GM.xmlHttpRequest({
         method: 'GET', url, headers, timeout: 20000,
@@ -891,7 +891,6 @@
     :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
     .pill { display: flex; align-items: center; gap: 10px; color: #fff; padding: 0 16px; height: 48px; border-radius: 4px; font-size: 15px; font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.25); background: var(--ink); }
     .pill b { background: #fff; color: var(--ink); border-radius: 12px; padding: 1px 9px; font-size: 14px; }
-    .pill.off { background: #6b6a66; }
     .panel { --h: min(700px, calc(100vh - 32px)); width: 404px; height: var(--h); display: flex; flex-direction: column; background: #fff; border: 1px solid var(--ink); border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.28); overflow: hidden; }
     .head { display: flex; align-items: center; padding-left: 16px; flex: none; background: var(--ink); color: #fff; }
     .head strong { flex: 1; font-size: 17px; font-weight: 700; }
@@ -903,13 +902,17 @@
     .head button:hover { background: #fff; color: var(--ink); border-color: #fff; }
     .redo.spin svg { transform: rotate(360deg); transition: transform .5s; }
     @media (prefers-reduced-motion: reduce) { .redo.spin svg { transition: none; } }
-    /* Off: only the bar is left, in the same place, so the same button turns it on again */
-    .panel.off { height: 54px; margin-bottom: calc(var(--h) - 54px); border-color: #6b6a66; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
-    .panel.off > :not(.head) { display: none !important; }
-    .off .head { background: #6b6a66; }
-    .off .head strong { white-space: nowrap; }
-    .off .head button:disabled { opacity: .35; cursor: default; background: none; color: #fff; border-color: #fff; }
-    .off .head .power { background: #fff; border-color: #fff; color: var(--ink); }
+    /* Off: only the power button is left, in the same corner */
+    .panel.off { width: 54px; height: 54px; margin: 0 0 calc(var(--h) - 54px) auto; border-color: transparent; background: none; box-shadow: none; overflow: visible; pointer-events: none; }
+    .panel.off > :not(.head), .off .head > :not(.power) { display: none !important; }
+    .off .head { justify-content: flex-end; padding-left: 0; background: none; }
+    .off .head .power { pointer-events: auto; background: #fff; border-color: #8f8e89; color: #6b6a66; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+    .off .head .power:hover { color: #fff; background: var(--ink); border-color: var(--ink); }
+    @media (min-width: 561px) {
+      .head { cursor: move; touch-action: none; user-select: none; }
+      .head button, .pill { cursor: pointer; }
+      .pill { margin-left: auto; touch-action: none; }
+    }
     .wrap.up { bottom: 88px; }
     .wrap.up .panel { --h: min(640px, calc(100vh - 170px)); }
     .head button:focus-visible { outline-color: #fff; }
@@ -1116,7 +1119,7 @@
     cfg: { token: '', own: '', like: '' }, data: null, ix: buildIndex(null, ''), taste: null, busy: false, limit: 60,
     look: { at: Date.now(), m: {} }, pause: false, running: false, edit: false, down: false, late: false,
     sellers: {}, hide: {}, done: {}, back: {}, sent: new Map(), wide: new Set(), all: false, sure: false,
-    likes: {}, names: {}, deals: {}, mode: 'you', drawn: false, bundle: false, off: false, list: 'want', ask: '', many: 12,
+    likes: {}, names: {}, deals: {}, mode: 'you', drawn: false, bundle: false, off: false, pos: null, list: 'want', ask: '', many: 12,
   };
 
   const host = el('div', { id: 'sleeves-panel' });
@@ -1245,12 +1248,12 @@
   ui.title = el('strong');
   ui.redo = el('button', { class: 'redo', type: 'button', onclick: () => refresh() }, icon('redo'));
   ui.power = el('button', { class: 'power', type: 'button', onclick: () => power(S.off) }, icon('power'));
-  ui.fold = el('button', { class: 'fold', type: 'button', textContent: '✕', onclick: () => setOpen(false) });
+  ui.fold = el('button', { class: 'fold', type: 'button', textContent: '–', onclick: () => setOpen(false) });
   ui.tabs = el('div', { class: 'tabs', role: 'tablist' }, ...['page', 'find', 'sellers'].map((k) => el('button', {
     type: 'button', role: 'tab', 'data-t': k, onclick: () => setTab(k),
   })));
   ui.panel = el('section', { class: 'panel', 'aria-label': 'Sleeves' },
-    el('div', { class: 'head' }, ui.title, ui.power, ui.redo, ui.gear, ui.fold),
+    ui.head = el('div', { class: 'head' }, ui.title, ui.redo, ui.gear, ui.fold, ui.power),
     ui.tabs, ui.find, ui.page, ui.sellers, ui.set, ui.scan, ui.foot);
   ui.wrap = el('div', { class: 'wrap' }, ui.pill, ui.panel);
   root.append(ui.wrap);
@@ -1284,6 +1287,7 @@
     ui.redo.setAttribute('aria-label', tr('refresh'));
     ui.redo.title = tr('refresh');
     ui.fold.title = tr('fold');
+    ui.title.title = tr('move');
     host.setAttribute('lang', lang);
     layout();
   }
@@ -1341,22 +1345,82 @@
     render();
   }
 
+  // The window can be dragged by its bar. We keep the top right corner, so the power button stays put
+  const phone = window.matchMedia('(max-width: 560px)');
+
+  function place() {
+    const w = ui.wrap.style;
+    if (!S.pos || phone.matches) {
+      w.right = w.top = w.bottom = '';
+      ui.panel.style.removeProperty('--h');
+      return;
+    }
+    const open = S.open && !S.off;
+    const between = (v, max) => Math.round(Math.min(Math.max(0, v), Math.max(0, max)));
+    const right = between(S.pos.r, document.documentElement.clientWidth - (open ? 404 : 60));
+    const top = between(S.pos.t, window.innerHeight - (open ? 300 : 60));
+    w.right = `${right}px`;
+    w.top = `${top}px`;
+    w.bottom = 'auto';
+    // Lower on the screen means a shorter window, so it always fits
+    ui.panel.style.setProperty('--h', `min(700px, calc(100vh - ${top + (S.bundle ? 88 : 16)}px))`);
+  }
+
+  function drag(e) {
+    if (e.button || phone.matches) return;
+    const b = e.target.closest('button');
+    if (b && b !== ui.pill && !(S.off && b === ui.power)) return;
+    const box = ui.wrap.getBoundingClientRect();
+    const from = { x: e.clientX, y: e.clientY, r: document.documentElement.clientWidth - box.right, t: box.top };
+    let moved = false;
+    const move = (ev) => {
+      if (!moved && Math.hypot(ev.clientX - from.x, ev.clientY - from.y) < 5) return; // still a click
+      moved = true;
+      ev.preventDefault();
+      S.pos = { r: from.r - (ev.clientX - from.x), t: from.t + (ev.clientY - from.y) };
+      place();
+    };
+    const stop = () => {
+      window.removeEventListener('pointermove', move, true);
+      window.removeEventListener('pointerup', stop, true);
+      window.removeEventListener('pointercancel', stop, true);
+      if (!moved) return;
+      const now = ui.wrap.getBoundingClientRect();
+      S.pos = { r: document.documentElement.clientWidth - now.right, t: now.top };
+      GM.setValue('pos', S.pos);
+      // Letting go is not a click on the button
+      const skip = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
+      root.addEventListener('click', skip, true);
+      setTimeout(() => root.removeEventListener('click', skip, true), 50);
+    };
+    window.addEventListener('pointermove', move, true);
+    window.addEventListener('pointerup', stop, true);
+    window.addEventListener('pointercancel', stop, true);
+  }
+  ui.head.addEventListener('pointerdown', drag);
+  ui.pill.addEventListener('pointerdown', drag);
+  ui.head.addEventListener('dblclick', (e) => {
+    if (e.target.closest('button')) return;
+    S.pos = null;
+    GM.setValue('pos', null);
+    place();
+  });
+  window.addEventListener('resize', () => place());
+
   function layout() {
     ui.wrap.className = S.bundle ? 'wrap up' : 'wrap'; // stay clear of Vinted's own bar on the bundle page
-    ui.panel.hidden = !S.open;
+    ui.panel.hidden = !S.open && !S.off;
     ui.panel.className = S.off ? 'panel off' : 'panel';
-    ui.pill.hidden = S.open;
-    ui.pill.className = S.off ? 'pill off' : 'pill';
-    if (S.off) ui.pill.replaceChildren(tr('isoff'));
+    ui.pill.hidden = S.open || S.off;
     const label = tr(S.off ? 'turnon' : 'turnoff');
     ui.power.setAttribute('aria-label', label);
     ui.power.title = label;
-    ui.redo.disabled = ui.gear.disabled = S.off;
+    place();
     ui.set.hidden = !S.settings;
     for (const k of ['find', 'page', 'sellers']) ui[k].hidden = S.settings || S.tab !== k;
     for (const b of ui.tabs.children) b.setAttribute('aria-selected', String(!S.settings && b.getAttribute('data-t') === S.tab));
     // Settings is a screen of its own, with one way back
-    ui.title.textContent = S.off ? tr('isoff') : S.settings ? tr('settings') : 'Sleeves';
+    ui.title.textContent = S.settings ? tr('settings') : 'Sleeves';
     ui.gear.replaceChildren(icon(S.settings ? 'back' : 'cog'), tr(S.settings ? 'back' : 'settings'));
     ui.redo.hidden = ui.power.hidden = S.settings;
     ui.tabs.hidden = S.settings || simple();
@@ -2400,6 +2464,7 @@
     S.mode = (await GM.getValue('mode', null)) || 'you';
     S.list = { want: 1, new: 1, have: 1, label: 1, style: 1 }[await GM.getValue('list', null)] ? await GM.getValue('list', null) : 'want';
     S.off = !!(await GM.getValue('off', false));
+    S.pos = (await GM.getValue('pos', null)) || null;
     S.hide = (await GM.getValue('hide', null)) || {};
     S.done = (await GM.getValue('done', null)) || {};
     S.back = (await GM.getValue('back', null)) || {};
@@ -2411,7 +2476,6 @@
     ui.token.value = S.cfg.token;
     S.ix = buildIndex(S.data, S.cfg.own);
     S.taste = buildTaste(S.data, S.cfg.like);
-    if (S.off && pageKind() === 'item') S.open = false; // keep the buy button free here too
     relabel();
     if (Object.keys(S.sellers).length && !(await GM.getValue('checked', false))) await recheck();
     scan();

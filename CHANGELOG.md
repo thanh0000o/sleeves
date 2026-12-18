@@ -1,5 +1,10 @@
 # Changes
 
+## 0.18, 18 December 2026
+
+- Drag the window by its bar to move it. Double-click the bar to put it back.
+- Turned off, only a small power button is left in the corner.
+
 ## 0.17, 17 December 2026
 
 - The same button turns Sleeves off and on, and it stays in the same place.

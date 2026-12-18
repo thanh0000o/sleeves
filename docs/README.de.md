@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.17-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.18-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="../README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-195f36?style=for-the-badge" alt="Read in English"></a>
@@ -42,7 +42,7 @@ In den **Einstellungen** wählst du, wie viel du siehst:
 
 <p align="center"><img src="images/de-page.png" width="480" alt="Diese Seite: Screenshot mit Beispieldaten"></p>
 
-1. Sleeves ausschalten, Seite neu lesen, Einstellungen öffnen oder das Fenster minimieren. Aus heißt: Nichts wird gelesen oder gefärbt, bis du wieder auf denselben Knopf klickst.
+1. Seite neu lesen, Einstellungen öffnen, das Fenster minimieren oder Sleeves ausschalten. Aus heißt: Nichts wird gelesen oder gefärbt, nur der Ein/Aus-Knopf bleibt. Ziehe an der schwarzen Leiste, um das Fenster zu verschieben, ein Doppelklick setzt es zurück.
 2. Tippe einen Namen ein, um auf dieser Seite zu suchen.
 3. Wie viel von der Seite geladen ist. Scrolle in einem Kleiderschrank, bis alles da ist.
 4. Was die Farben bedeuten und wie viele es gibt. Klicke darauf, um nur diese zu sehen.

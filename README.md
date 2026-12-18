@@ -1,7 +1,7 @@
 <div align="center">
 
 ![status](https://img.shields.io/badge/status-in_development-2f9563?labelColor=004b11)
-![version](https://img.shields.io/badge/version-0.17-8230fb?labelColor=004b11)
+![version](https://img.shields.io/badge/version-0.18-8230fb?labelColor=004b11)
 ![runs on](https://img.shields.io/badge/runs_on-Tampermonkey-2f9563?labelColor=004b11)
 
   <a href="README.md"><img src="https://img.shields.io/badge/READ_IN_ENGLISH-8230fb?style=for-the-badge" alt="Read in English"></a>
@@ -42,7 +42,7 @@ Open a search or a seller's closet. Type a name to find it, or look at the tips.
 
 <p align="center"><img src="docs/images/en-page.png" width="480" alt="This page: Screenshot with example data"></p>
 
-1. Turn Sleeves off, read the page again, open the settings or fold the window. Off means nothing is read or coloured until you click the same button again.
+1. Read the page again, open the settings, fold the window or turn Sleeves off. Off means nothing is read or coloured, and only the power button stays. Drag the black bar to move the window, double-click it to put it back.
 2. Type a name to search this page.
 3. How much of the page is loaded. In a closet, scroll until everything is in.
 4. What the colours mean and how many there are. Click one to see only those.
