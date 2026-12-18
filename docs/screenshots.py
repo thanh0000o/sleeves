@@ -1,6 +1,7 @@
 # Makes the numbered screenshots in docs/images, with made-up sellers on a copy of Vinted's pages.
 # python docs/screenshots.py
-import json, os, time
+import io, json, os, time
+from PIL import Image
 from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'images'); os.makedirs(OUT, exist_ok=True)
 src = open(os.path.join(HERE, '../test/browser.py')).read().split('# --- the test')[0]
@@ -44,6 +45,7 @@ return {x:p.left-56,y:p.top-12,width:p.width+68,height:p.height+24}}"""
 with sync_playwright() as p:
     b = p.chromium.launch()
     for lang in ('en', 'nl', 'de', 'fr'):
+        hero = []
         cx = b.new_context(viewport=dict(width=700, height=720), device_scale_factor=2)
         cx.add_init_script(ns['INIT'] + "if(location.hostname.includes('vinted')&&!localStorage.gm_cfg){const s=%s;for(const k in s)localStorage['gm_'+k]=JSON.stringify(s[k]);localStorage.gm_cfg=JSON.stringify({token:'goed',own:'LTJ Bukem',like:'Jungle, Breakbeat',lang:'%s',view:'all'})}" % (json.dumps(STORE), lang))
         cx.route('**/*', ns['serve']); pg = cx.new_page()
@@ -59,6 +61,13 @@ with sync_playwright() as p:
             pg.mouse.move(5, 5); pg.wait_for_timeout(300)
             if name == 'sellers': pg.locator('.modes [data-m=likes]').click(); pg.mouse.move(5, 5); pg.wait_for_timeout(300)
             if name == 'wantlist': pg.evaluate("document.querySelector('#sleeves-panel').shadowRoot.querySelectorAll('details').forEach(x=>x.open=false)")
+            if name != 'settings': # the three windows at the top of the README, without numbers
+                pg.evaluate("c=>{document.querySelectorAll('.mark').forEach(x=>x.remove());document.documentElement.style.background=c}", '#efeeea'); pg.wait_for_timeout(100)
+                clip = pg.evaluate("()=>{const b=document.querySelector('#sleeves-panel').shadowRoot.querySelector('.panel').getBoundingClientRect();return {x:b.left-12,y:0,width:b.width+24,height:720}}")
+                hero.append(Image.open(io.BytesIO(pg.screenshot(clip=clip))).convert('RGB')); pg.evaluate("()=>{document.documentElement.style.background=''}")
             pg.screenshot(path=f'{OUT}/{lang}-{name}.png', clip=pg.evaluate(DRAW, marks))
+        pic = Image.new('RGB', (sum(i.width for i in hero), hero[0].height)); x = 0
+        for i in hero: pic.paste(i, (x, 0)); x += i.width
+        pic.resize((1800, round(1800 * pic.height / pic.width)), Image.LANCZOS).save(f'{OUT}/{lang}-hero.png')
         cx.close()
     b.close()
