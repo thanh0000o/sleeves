@@ -56,4 +56,4 @@ Open an [issue](https://github.com/thanh0000o/sleeves/issues) with the title of 
 
 <sub>Data provided by [Discogs](https://www.discogs.com). Not connected to Vinted either. The sellers in the screenshots are made up.</sub>
 
-Made by [thanh0000o](https://github.com/thanh0000o), with Claude.
+Made by [thanh0000o](https://github.com/thanh0000o)
